@@ -15,7 +15,7 @@ The version lives in `VERSION` near the top of the script in `src/ui.html`. It i
 - **Each card shows its cost.** The smallest hit you would take from a monster and what a potion would heal are written on the card.
 - A monster is cut down on your blade and stays there, a bare-handed fight is a real punch, a new weapon sweeps the old one and its kills away, and a potion pours into your health. The bigger the monster, the heavier the blow (with a buzz on Android).
 - The pile, Flee and the pouch moved to the side of the room, so the cards stay big. Very short phones drop the names to keep the pictures.
-- The tutorial and tips say to drag on upright phones.
+- **A simpler tutorial, in bigger type (upright phones).** One short line at a time, about a third bigger, while a hand shows you the drag. A third guided move teaches why you hit the biggest monster first. Every other tip is shorter and bigger too.
 - Fixed: a stashed card drew a giant gauntlet on phones, a card with many plays opened a menu that ran off the top of the screen, and the health preview treated the off hand as fists.
 - Laptops, desktops and sideways phones are unchanged.
 

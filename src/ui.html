@@ -1771,7 +1771,7 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 @media (max-width: 899px) and (orientation: portrait) {
   main.play.handy .cols { gap: 6px; }
   main.play.handy .side { gap: 6px; }
-  main.play.handy .side .coach { padding: 7px 14px 8px; border-image-width: 14px; } main.play.handy .side .coach p { font-size: 14px; line-height: 1.22; } main.play.handy .side .coach p.sub { display: none; }
+  main.play.handy .side .coach { padding: 7px 14px 8px; border-image-width: 14px; } main.play.handy .side .coach p { font-size: calc(16px * var(--ts)); line-height: 1.2; } main.play.handy .side .coach.guided p { font-size: calc(19px * var(--ts)); } main.play.handy .side .coach.goalonly p { font-size: 15px; } main.play.handy .side .coach p.sub { display: none; }
   main.play.handy .side .coach.goalonly { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px 8px; height: auto; overflow: visible; } main.play.handy .side .coach.goalonly .tipback { flex: none; padding: 4px 0; }
   main.play.handy .side .coach .link { color: #4a2f08; } main.play.handy .side .coach:not(.goalonly) { height: auto; overflow: visible; } main.play.handy .side .coach:not(.goalonly) .link { padding: 0; min-height: 0; line-height: 1.2; }
   main.play.handy .stage { gap: 6px; overflow: hidden; }
@@ -1792,7 +1792,7 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
   .room > .card.lifted { opacity: 0; } main.play.handy .room .slot small { display: none; }
   @media (max-height: 700px) { /* short phones: the table gets the height, so names and spare lines go */
     .hand { --hh: 78px; }
-    main.play.handy .side:has(.contract.paper) .coach.goalonly { display: none; } main.play.handy .side .coach p { font-size: 13px; } main.play.handy .side .coach p.retort { display: none; }
+    main.play.handy .side:has(.contract.paper) .coach.goalonly { display: none; } main.play.handy .side .coach p { font-size: calc(15px * var(--ts)); } main.play.handy .side .coach.guided p { font-size: calc(17px * var(--ts)); } main.play.handy .side .coach p.retort { display: none; }
     main.play.handy .side .boss { padding: 4px 12px; } main.play.handy .side .boss img { width: 30px; height: 30px; } main.play.handy .side .boss :is(p, span, div) { line-height: 1.15; }
     main.play.handy .stage .chamber-head { padding: 5px 4px; gap: 4px; }
     main.play.handy .chamber .pile { width: 32px; height: 42px; margin: 0 auto 2px; } main.play.handy .chamber .pile img { width: 28px; height: 39px; } main.play.handy .chamber-title h2 { font-size: 13px; } main.play.handy .chamber-title h2 .muted { display: inline; font-size: 12px; }
@@ -1836,6 +1836,7 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 .dragghost .says.bad { box-shadow: 0 0 0 1.5px #d0545b; color: #ffb3a6; } .dragghost.slain .says, .dragghost.land .says, .dragghost.drop .says { display: none; }
 .dragghost.land { filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
 .cutline { position: fixed; left: 0; top: 0; z-index: 61; height: 7px; border-radius: 4px; pointer-events: none; transform-origin: 0 50%; background: linear-gradient(90deg, transparent, #fff8e4 60%, #fff); box-shadow: 0 0 14px #ffe9b0; }
+.guidehand { position: fixed; z-index: 30; width: 58px; margin: -6px 0 0 -26px; pointer-events: none; filter: drop-shadow(0 5px 6px rgba(0,0,0,.55)); }
 .redrop { position: fixed; z-index: 61; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 65% 65% 38% 38%; background: #d3242a; pointer-events: none; }
 .pickbox { max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; }
 </style>
@@ -2678,12 +2679,14 @@ document.addEventListener('change', e => { if (e.target.matches && e.target.matc
 // The first two moves are guided, one allowed action each. After that you play freely and the goat only reacts to
 // what happens, through hints that reset each tutorial run. Floor 1 can't kill you, and clearing the tutorial's
 // rooms gets a short recap.
+// `phone` is what an upright phone says: one short line, with a hand that shows the drag (guideHand).
 const TUTORIAL = [
-  { allow: { v: 7, mode: null }, focus: '.stat.hp', text: 'Keep your <b>health</b> above 0. First, <span class="offphone">tap the <b>gauntlet</b> under the sword to equip it</span><span class="onphone">drag the <b>sword</b> down to your weapon spot</span>.' },
-  { allow: { v: 9, mode: 'weapon' }, focus: '.stat.weapon', text: 'Monsters hit as hard as their number. Your sword blocks most of it. <span class="offphone">Tap the <b>sword</b> under the Owlbear.</span><span class="onphone">Drag the <b>Owlbear</b> onto your sword.</span>' },
+  { allow: { v: 7, mode: null }, focus: '.stat.weapon', text: 'Keep your <b>health</b> above 0. First, tap the <b>gauntlet</b> under the sword to equip it.', phone: 'You need a weapon. <b>Drag the sword down here.</b>' },
+  { allow: { v: 9, mode: 'weapon' }, focus: '.stat.weapon', text: 'Monsters hit as hard as their number. Your sword blocks most of it. Tap the <b>sword</b> under the Owlbear.', phone: 'The Owlbear hits for 9. Your sword blocks 7. <b>Drag it onto your sword.</b>' },
+  { allow: { v: 5, mode: 'weapon' }, focus: '.stat.weapon', text: 'You lost only <b>2</b>. Your sword is dull now: it only hits monsters up to <b>9</b>, so always hit the <b>biggest first</b>. The Ghost is a 5. Tap the <b>sword</b> under it.', phone: 'You only lost 2! Now your sword hits <b>9 or lower</b>. <b>Get the Ghost.</b>' },
 ];
-const TUTORIAL_HINTS = ['survive', 'spared', 'lastpick', 'fists', 'flee', 'limit', 'potion', 'tutdone'];
-const TUTORIAL_ONLY = ['spared', 'lastpick', 'fists', 'tutdone']; // skipping the tutorial skips these; the rest are for everyone
+const TUTORIAL_HINTS = ['survive', 'room2', 'spared', 'lastpick', 'fists', 'flee', 'limit', 'potion', 'tutdone'];
+const TUTORIAL_ONLY = ['room2', 'spared', 'lastpick', 'fists', 'tutdone']; // skipping the tutorial skips these; the rest are for everyone
 let tut = null; // { step } during the tutorial's guided moves
 // The story, before the tutorial: three paintings, one line each, told by the goat. Tap through or skip.
 const INTRO = [
@@ -2862,6 +2865,40 @@ function afterAction(prevPhase) {
 }
 
 // ---------- hints (one-time tips for real runs) ----------
+// Upright phones get the same tips in fewer words, so the type can be big.
+const PHONE_TIPS = {
+  spared: 'That should have killed you. You have <b>1 health</b>. Next time, <b>flee</b>.',
+  patched: 'You\'re patched up. From here on, <b>you can die</b>.',
+  room2: 'New room, and they\'re all too big for your sword. <b>Run! Tap Flee room.</b>',
+  tutdone: '<b>That\'s the game!</b> Get through 9 floors and beat 3 bosses.',
+  fists: 'Fists block <b>nothing</b>. Save them for small monsters.',
+  flee: 'Too big for your weapon! Tap <b>Flee room</b> to run.',
+  limit: 'Your weapon only hits as high as its <b>last kill</b>. Hit the <b>biggest first</b>.',
+  potion: '<b>Drag the potion</b> onto your health. Only 1 works per room.',
+  survive: '<b>Stay alive</b> for 4 rooms.',
+  gold: '<b>You got paid!</b> Buy something, or tap <b>Leave shop</b>.',
+  contracts: 'The guild pays you to kill. Tap a <b>contract</b> to sign it.',
+  strikes: 'Miss a contract and you get a <b>strike</b>. Three ends your run.',
+  met: '<b>Contract met!</b> Now just protect your health.',
+  relics: '<b>Pick a relic.</b> It works for the rest of the run.',
+  dues: 'After the next floor the guild <b>collects a fee</b>. Save some gold.',
+  tiers: '<b>Bolder contracts</b> pay more, but a miss is a strike.',
+  newmove: 'A relic gives you a <b>new move</b>. Lift a card to see it.',
+  drawback: 'Some relics have a <b>catch</b>. Read past the <b>but</b>.',
+  bossfight: '<b>The boss is here.</b> Kill it to leave. You can\'t flee.',
+};
+// During the guided moves on an upright phone, a hand picks up the right card and carries it to the right place, over and over.
+let guideEl = null;
+function guideHand() {
+  if (guideEl) { guideEl.remove(); guideEl = null; }
+  const st = tut && TUTORIAL[tut.step]; if (!st || !app0Handy() || paused) return;
+  const card = app.querySelector('.room > .card.lit'), to = app.querySelector('.hz.blade'), room = card && card.parentElement; if (!card || !to) return;
+  const r = room.getBoundingClientRect(), z = to.getBoundingClientRect(), x0 = r.left + card.offsetLeft + card.offsetWidth / 2, y0 = r.top + card.offsetTop + card.offsetHeight * .55, dx = z.left + z.width / 2 - x0, dy = z.top + z.height * .62 - y0;
+  const g = guideEl = document.createElement('div'); g.className = 'guidehand'; g.setAttribute('aria-hidden', 'true'); g.style.left = x0 + 'px'; g.style.top = y0 + 'px';
+  g.innerHTML = '<svg viewBox="0 0 48 60"><path d="M17 33V8a5 5 0 0 1 10 0v17l1-1a4.500 4.500 0 0 1 8 2 4.500 4.500 0 0 1 8 4v11c0 10-6 16-15 16-8 0-12-4-16-11L5 34c-2-4 3-8 7-5z" fill="#fff8e8" stroke="#1a120a" stroke-width="2.500" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(g);
+  if (!reduceMotion) g.animate([{ transform: 'none', opacity: 0 }, { transform: 'scale(.86)', opacity: 1, offset: .16 }, { transform: 'scale(.86)', opacity: 1, offset: .26, easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: `translate(${dx}px, ${dy}px) scale(.86)`, opacity: 1, offset: .72 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: 1, offset: .84 }, { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }], { duration: 2300, delay: 700, iterations: Infinity, fill: 'backwards' });
+}
 function currentHint() {
   if (tut) return null;
   const multi = s.offers && s.offers.length > 1;
@@ -2869,6 +2906,7 @@ function currentHint() {
   const list = [
     ['spared', s.phase === 'room' && s.spared, 'That should have killed you. You\'re at <b>1 health</b> because the goat begged us to go easy on floor 1. Next time, flee or use your weapon.', '.stat.hp', 'I did not beg.'],
     ['patched', s.phase === 'room' && s.patched && s.floor === 1 && s.roomsCleared === 0 && s.handled === 0, 'The goat patched you up after floor 1. <b>From here on, the dungeon can kill you.</b>', '.stat.hp', 'Don\'t make me do it again.'],
+    ['room2', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 1 && s.handled === 0 && E.canFlee(s) && !s.room.some(c => c.kind === 'monster' && E.canUseWeapon(s, c)), 'You use <b>3 cards</b> in each room, and the last one comes with you. These are all too big for your sword, so <b>run</b>: tap <b>Flee room</b>.', '[data-flee]'],
     ['tutdone', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 2 && s.handled === 0, '<b>You\'ve got the basics.</b> Use 3 cards a room, hit the biggest monsters first, drink potions when hurt, and flee rooms you can\'t win. <b>The whole run:</b> get through 9 floors and beat 3 bosses.', null, 'Took you long enough.'],
     ['lastpick', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 0 && s.handled === 2, 'Your sword blocked 7, so you only lost <b>2</b>. Now it only hits monsters up to <b>9</b>, which is why you always hit the <b>biggest first</b>. One more card ends the room.', '.stat.weapon'],
     ['fists', s.phase === 'room' && s.tutorial && s.floor === 0 && s.floorBare && !s.spared, 'Fists block nothing, so you took the <b>full hit</b>. Save them for small monsters.', '.stat.hp'],
@@ -2895,7 +2933,7 @@ function currentHint() {
     ['onedeck', s.oneDeck && s.phase === 'room' && s.floor === 0, '<b>One deck.</b> The dungeon won\'t reshuffle between floors here. What you deal stays gone until the next act. Tap the <b>pile</b> to count what\'s left.', '.chamber .pile', 'I count it in my head. Show-offs use the pile.'],
   ];
   const h = list.find(([k, cond]) => cond && !seenHints[k]);
-  return h ? { key: h[0], text: h[2], focus: h[3], goat: h[4] } : null;
+  return h ? { key: h[0], text: phoneUp() && PHONE_TIPS[h[0]] || h[2], focus: h[3], goat: h[4] } : null;
 }
 // A card with a button only a relic gives it (Alchemy Kit, Twin Blades, Mimic's Tongue, Stash Pouch, Blood Price).
 const relicMove = c => { const ms = E.modes(s, c); return ms.includes('equip') || ms.includes('weapon2') || ms.includes('drink') || (c.kind !== 'monster' && ms.includes('bare')) || E.canStash(s, c.id) || E.canSwap(s, c.id); };
@@ -3199,7 +3237,7 @@ function historyHTML(open = false) {
   return `<details class="rules lb hist" ${open ? 'open' : ''}><summary>Past runs</summary><div class="hbody">${body}</div></details>`;
 }
 function coachHTML() {
-  if (tut && TUTORIAL[tut.step]) { shownHint = null; return `<aside class="coach">${clerk('neutral')}<span class="label">Azazel says</span><p>${TUTORIAL[tut.step].text}</p><button class="link" data-skiptut>Skip tutorial</button></aside>`; }
+  if (tut && TUTORIAL[tut.step]) { shownHint = null; return `<aside class="coach guided">${clerk('neutral')}<span class="label">Azazel says</span><p>${app0Handy() ? TUTORIAL[tut.step].phone : TUTORIAL[tut.step].text}</p><button class="link" data-skiptut>Skip tutorial</button></aside>`; }
   let h = currentHint(); const g = goal();
   shownHint = h ? h.key : null;
   if (h) { lastTip = h; recall = false; } else if (recall && lastTip) h = lastTip; // "Last tip" brings back the one you just passed
@@ -3213,7 +3251,7 @@ function coachHTML() {
 // A tip stays up until your next move, then it's done. No "Got it" tap.
 let shownHint = null;
 let lastTip = null, recall = false; // the last tip shown, which you can bring back once it's gone
-const hintCovers = { contract2: ['strikes'], lastpick: ['limit'] }; // tips that also teach another one
+const hintCovers = { room2: ['flee'], contract2: ['strikes'], lastpick: ['limit'] }; // tips that also teach another one
 function retireHint(key) {
   if (!key) return;
   [key, ...(hintCovers[key] || [])].forEach(k => { seenHints[k] = true; });
@@ -3628,7 +3666,7 @@ function fitDead() { // the death panel shrinks (zoom) just enough that nothing 
   }
 }
 addEventListener('resize', () => { fitDead(); laySpots(); });
-function render() { const snap = motionSnap(); drawScreen(); clearGhosts(); fitDead(); motionPlay(snap); smallTouches(); SFX.music(musicFor()); }
+function render() { const snap = motionSnap(); drawScreen(); clearGhosts(); guideHand(); fitDead(); motionPlay(snap); smallTouches(); SFX.music(musicFor()); }
 function drawScreen() {
   hideTip();
   if (titleOn) { renderTitle(); return; }
@@ -4033,6 +4071,7 @@ app.addEventListener('pointerdown', e => {
   const plays = playsOf(el, c); if (Object.keys(plays).length) drag = { el, c, plays, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
 });
 function liftCard() {
+  if (guideEl) guideEl.style.visibility = 'hidden';
   const d = drag, r = d.el.getBoundingClientRect(), w = Math.max(96, Math.min(r.width, r.height * 2 / 3)), g = document.createElement('div');
   clearTimeout(holdTimer); holdAt = null; hideTip(); swallowUntil = 0; closePicker(); clearPreview();
   g.className = 'dragghost'; g.style.width = w + 'px'; g.style.height = w * 1.5 + 'px'; g.innerHTML = img(cardArt(d.c)) + (d.c.base != null || !isVintage(d.c) || d.c.v > 14 ? `<b class="plate">${d.c.v}</b>` : '') + '<span class="says"></span>';
@@ -4082,6 +4121,7 @@ async function endDrag(e, cancel) {
     else dropped = d;
     b.click(); if (dropped === d) { dropped = null; d.g.remove(); d.el.classList.remove('lifted'); }
   } else { // back to its place, or to a choice between two plays
+    if (guideEl) guideEl.style.visibility = '';
     const r = d.el.getBoundingClientRect(); await flyGhost(d, r.left + r.width / 2, r.top + r.height / 2, 0, 1, 200); d.g.remove(); d.el.classList.remove('lifted');
     if (bs && bs.length > 1 && d.el.isConnected && !busy) openPicker(d.el, bs);
   }
