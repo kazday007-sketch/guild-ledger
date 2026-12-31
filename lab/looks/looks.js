@@ -21,7 +21,7 @@
   const set = k => {
     look = k; try { localStorage.setItem('sg-look', k); } catch {}
     bar.innerHTML = LOOKS.map(([v, n]) => `<button data-k="${v}" aria-pressed="${v === k}">${n}</button>`).join('');
-    if (typeof s !== 'undefined' && !busy) render();
+    if (!busy) render();
   };
   bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !busy) set(b.dataset.k); });
   document.body.appendChild(bar);
