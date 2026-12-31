@@ -235,10 +235,13 @@
     return [null, ...(has(s, 'alchemykit') ? ['equip'] : []), ...(has(s, 'mimic') ? fight(c) : [])];
   }
   // `src` is the card the weapon came from, so Living Steel can grow that card in the deck.
-  function equip(s, v, src) {
+  // `from` is that card, and `kills` the monsters it slays: the hand on phones shows both. No rule reads them.
+  const asFace = c => { const o = {}; for (const k of ['kind', 'v', 'base', 'suit', 'face', 'name', 'bossKey', 'trophy']) if (c[k] != null) o[k] = c[k]; return o; };
+  function equip(s, v, src, from) {
     const glass = has(s, 'glassblade');
     if (has(s, 'twinblades') && s.weapon) { s.weapon2 = s.weapon; fire(s, 'twinblades'); } // the old one moves to your off hand
     s.weapon = { v: Math.max(1, v + (glass ? 3 : 0) - (bossIs(s, 'mummy') ? 3 : 0)), limit: null, src: src == null ? null : src };
+    if (from) s.weapon.card = asFace(from);
     if (glass) { s.weapon.glass = 3; fire(s, 'glassblade', '+3'); }
     s.topWeapon = Math.max(s.topWeapon || 0, s.weapon.v); // the end screen's engine report: your best blade
   }
@@ -276,6 +279,7 @@
         const lim = Math.max(0, c.v - (bossIs(s, 'golem') ? 3 : 0));
         s.weapon.limit = s.weapon.limit == null ? lim : Math.min(s.weapon.limit, lim);
       }
+      if (useWeapon) s.weapon.kills = [...(s.weapon.kills || []), asFace(c)];
       if (s.hp > 0) {
         out.points = contractPoints(s, c, !useWeapon); s.slain += out.points;
         if (useWeapon) s.weaponKills = (s.weaponKills || 0) + 1; else s.bareKills = (s.bareKills || 0) + 1;
@@ -294,7 +298,7 @@
       if (has(s, 'unbreaking') && s.weapon) { out.discarded = true; fire(s, 'unbreaking', 'thrown away'); } // the unbreaking blade won't be put down
       else {
         if (mode === 'equip') fire(s, 'alchemykit', c.v);
-        equip(s, c.v, c.kind === 'weapon' ? c.id : null);
+        equip(s, c.v, c.kind === 'weapon' ? c.id : null, c);
       }
     } else { // drink a potion, or (Mimic's Tongue) a little monster
       const h = potionHeal(s, c);

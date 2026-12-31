@@ -1764,6 +1764,80 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 @keyframes pickrise { from { translate: 0 24px; opacity: 0; } }
 @keyframes pickdrop { from { translate: 0 -24px; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .picker, .pickbox { animation: none; } }
+/* ---------- 2.40.0: your hand (upright phones) ----------
+   Your weapon lies at the bottom of the screen with everything it has killed on top of it, beside your fists. Cards
+   are dragged there: a monster onto the weapon or the fists, a weapon to its place, a potion onto you, a card into the
+   Stash Pouch or under the pile. Dropping a card presses the same button the card's menu has (see "dragging" below). */
+@media (max-width: 899px) and (orientation: portrait) {
+  main.play.handy .cols { gap: 6px; }
+  main.play.handy .side { gap: 6px; }
+  main.play.handy .side .coach { padding: 7px 14px 8px; border-image-width: 14px; } main.play.handy .side .coach p { font-size: 14px; line-height: 1.22; } main.play.handy .side .coach p.sub { display: none; }
+  main.play.handy .side .coach.goalonly { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 14px 8px; height: auto; overflow: visible; } main.play.handy .side .coach.goalonly .tipback { flex: none; padding: 4px 0; }
+  main.play.handy .side .coach .link { color: #4a2f08; } main.play.handy .side .coach:not(.goalonly) { height: auto; overflow: visible; } main.play.handy .side .coach:not(.goalonly) .link { padding: 0; min-height: 0; line-height: 1.2; }
+  main.play.handy .stage { gap: 6px; overflow: hidden; }
+  main.play.handy .stage section.chamber:not(.preview) { flex-direction: row; gap: 8px; min-height: 0; }
+  main.play.handy .stage .chamber-head { flex: 0 0 76px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 8px 5px; min-height: 0; overflow: hidden; }
+  main.play.handy .chamber .pile { width: 46px; height: 62px; margin: 2px auto 4px; flex: none; } main.play.handy .chamber .pile img { display: block; width: 42px; height: 58px; border-radius: 4px; } main.play.handy .chamber .pile > b { font-size: 13px; right: -10px; bottom: -4px; }
+  main.play.handy .chamber-title { flex: none; justify-content: center; } main.play.handy .chamber-title h2 { font-size: 15px; line-height: 1.1; text-align: center; white-space: nowrap; } main.play.handy .chamber-title h2 .muted { display: block; font-size: 13px; }
+  main.play.handy .chamber-actions { display: grid; gap: 5px; flex: none; } main.play.handy .chamber-actions button { min-width: 0; min-height: 40px; padding: 3px 2px; font-size: 13px; line-height: 1.05; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; white-space: normal; }
+  main.play.handy .chamber-actions .bi { width: 20px; height: 20px; margin: 0; } main.play.handy .chamber-actions:has(> :nth-child(3)) .bi { display: none; } main.play.handy .chamber-actions:has(> :nth-child(3)) button { min-height: 32px; }
+  main.play.handy .stage .chamber:not(.preview) div.room { --x: 0px; --px: 0px; --ar: 1.5; --minw: 0px; }
+  main.play.handy .stage .chamber:not(.preview) .room > .card { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  main.play.handy .stage .chamber:not(.preview) .room > .card.vint { position: relative; padding: 0; }
+  main.play.handy .stage .chamber:not(.preview) .room > .card.vint .name { position: absolute; left: 0; right: 0; bottom: 3%; margin: 0; padding: 0; background: none; pointer-events: none; }
+  main.play.handy .stage .chamber:not(.preview) .room > .card .name { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+  main.play.handy .stage .chamber:not(.preview) .room > .card.vint .name .face { display: inline-block; max-width: 80%; padding: 1px 7px; border-radius: 4px; background: rgba(12,9,6,.82); font-size: calc(12.5px * var(--ts)); }
+  .card .cost { display: inline-block; padding: 1px 7px 2px; border-radius: 4px; background: rgba(12,9,6,.9); color: #ffb59a; font: 700 calc(12.5px * var(--ts))/1.1 var(--body); white-space: nowrap; font-variant-numeric: lining-nums; }
+  .card .cost.free { color: #e8e2d0; } .card .cost.good { color: #9fe0a0; } .card .cost.none { color: #b5a996; } .card .cost.dead { background: #8e1512; color: #fff; }
+  .room > .card.lifted { opacity: 0; } main.play.handy .room .slot small { display: none; }
+  @media (max-height: 700px) { /* short phones: the table gets the height, so names and spare lines go */
+    .hand { --hh: 78px; }
+    main.play.handy .side:has(.contract.paper) .coach.goalonly { display: none; } main.play.handy .side .coach p { font-size: 13px; } main.play.handy .side .coach p.retort { display: none; }
+    main.play.handy .side .boss { padding: 4px 12px; } main.play.handy .side .boss img { width: 30px; height: 30px; } main.play.handy .side .boss :is(p, span, div) { line-height: 1.15; }
+    main.play.handy .stage .chamber-head { padding: 5px 4px; gap: 4px; }
+    main.play.handy .chamber .pile { width: 32px; height: 42px; margin: 0 auto 2px; } main.play.handy .chamber .pile img { width: 28px; height: 39px; } main.play.handy .chamber-title h2 { font-size: 13px; } main.play.handy .chamber-title h2 .muted { display: inline; font-size: 12px; }
+    main.play.handy .chamber-actions .bi { display: none; } main.play.handy .chamber-actions button { min-height: 32px; font-size: 12.5px; padding: 2px; }
+    main.play.handy .stage .chamber:not(.preview) .room > .card.vint .name .face { display: none; }
+    .pouch { flex: 1 1 40px; min-height: 36px; max-height: 74px; }
+  }
+  main.play.handy .belt { flex: none; min-height: 0; } main.play.handy .belt .relics { flex-wrap: nowrap; }
+}
+.card .cost { display: none; }
+@media (max-width: 899px) and (orientation: portrait) { .handy .card .cost { display: inline-block; } }
+.hand { flex: none; display: grid; gap: 5px; --hh: clamp(84px, 13.5dvh, 124px); --hw: calc(var(--hh) * 2 / 3); }
+.hand .hrow { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.hand .stat { background: none; padding: 0; }
+.hand .stat.hp, .hand .stat.gold { display: flex; align-items: center; gap: 6px; } .hand .stat.hp { flex: 1 1 0; min-width: 0; }
+.hand .stat.hp .hpbar { flex: 1 1 0; height: 18px; } .hand .stat .label { font-size: 0; } .hand .stat .label img { width: 20px; height: 20px; }
+.hand .stat .num { font-size: 18px; white-space: nowrap; } .hand .stat .num .muted { font-size: 12px !important; }
+.hand .stat.guild { display: flex; align-items: center; gap: 6px; } .hand .stat.guild .label { display: none; } .hand .stat.guild .pips { height: auto; gap: 3px; } .hand .stat.guild .pip { width: 11px; height: 11px; } .hand .dues { font-size: 13px; white-space: nowrap; }
+.hzones { display: flex; gap: 6px; }
+.hand .hz { position: relative; flex: 0 0 calc(var(--hw) + 22px); min-width: 0; display: grid; grid-template-rows: auto auto; gap: 3px; padding: 4px 6px 6px; border-radius: 8px; background: rgba(12,9,6,.55); box-shadow: inset 0 0 0 1.5px rgba(217,178,122,.28); transition: box-shadow .12s, background .12s, opacity .12s; }
+.hand .hz.blade { flex: 1 1 0; }
+.hz .hlab { font: 600 calc(13px * var(--ts))/1.15 var(--body); color: var(--bone); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: lining-nums; } .hz .hlab.worn { color: #ffc58a; }
+.hcards { position: relative; height: var(--hh); }
+.hcard { position: absolute; top: 0; left: min(calc((var(--i) * .27 + min(var(--i), 1) * .12) * var(--hh)), calc((100% - var(--hw)) * var(--i) / max(1, var(--n)))); width: var(--hw); height: var(--hh); transform: rotate(var(--r, 0deg)); }
+.hcard img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.hcard.slain img { filter: brightness(.74) sepia(.25) drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.hcard.slain::after, .dragghost.slain::after { content: ''; position: absolute; left: 4%; right: 4%; top: 50%; height: 3px; background: #9c1a12; border-radius: 2px; transform: rotate(-52deg); }
+.hcard .plate, .dragghost .plate { position: absolute; left: 50%; bottom: -3px; translate: -50% 0; min-width: 1.5em; padding: 1px 6px 2px; border-radius: 5px; background: rgba(12,9,6,.92); color: #fff3d8; font: 700 17px/1.1 var(--display); text-align: center; box-shadow: 0 0 0 1px rgba(241,212,136,.5); } .hcard .plate { left: 6px; bottom: 6px; translate: 0 0; }
+.hempty { position: absolute; inset: 0; display: grid; place-items: center; } .hempty img { height: calc(var(--hh) * .62); opacity: .28; filter: grayscale(.6); }
+.hz.you .hcards { display: grid; place-items: center; } .hz.you .hcards img { width: 86%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); } .hz.you .drinkpic { display: none; } .hz.you.drinks .fistpic { display: none; } .hz.you.drinks .drinkpic { display: block; }
+.dragging .hz:not(.can) { opacity: .5; }
+.hz.can, .pouch.can { box-shadow: inset 0 0 0 2px rgba(241,212,136,.8) !important; }
+.hz.hot, .pouch.hot { background: rgba(224,150,60,.34) !important; box-shadow: inset 0 0 0 3px #ffd07a, 0 0 18px rgba(255,190,90,.45) !important; opacity: 1; }
+.hz.no { box-shadow: inset 0 0 0 2px #a8382c !important; opacity: 1; } .hz.no .hlab { color: #ff9a86; }
+.pile.can img { outline: 2px solid rgba(241,212,136,.8); } .pile.hot { scale: 1.12; } .pile[data-say]::after { content: attr(data-say); position: absolute; left: 50%; bottom: 4px; translate: -50% 0; z-index: 3; padding: 2px 5px; border-radius: 4px; background: rgba(12,9,6,.95); color: var(--bone); font: 600 12px/1.15 var(--body); white-space: nowrap; }
+.pouch { position: relative; flex: 0 1 74px; min-height: 48px; display: grid; place-items: center; border-radius: 6px; background: rgba(0,0,0,.25); box-shadow: inset 0 0 0 1.5px rgba(217,178,122,.35); touch-action: none; overflow: hidden; }
+.pouch > img, .pouch > svg { max-width: 90%; max-height: 100%; min-height: 0; object-fit: contain; } .pouch > .ico { width: 30px; height: 30px; opacity: .65; } .pouch.lifted > img { opacity: 0; } .pouch .sacts { display: none; }
+.dragghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; will-change: transform; filter: drop-shadow(0 16px 12px rgba(0,0,0,.5)); }
+.dragghost img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dragghost .says { position: absolute; left: 50%; top: -14px; translate: -50% -100%; padding: 4px 12px 5px; border-radius: 6px; background: rgba(12,9,6,.95); box-shadow: 0 0 0 1.5px #ffd07a; color: #fff3d8; font: 700 calc(23px * var(--ts))/1.1 var(--body); white-space: nowrap; font-variant-numeric: lining-nums; } .dragghost .says:empty { display: none; }
+.dragghost .says.bad { box-shadow: 0 0 0 1.5px #d0545b; color: #ffb3a6; } .dragghost.slain .says, .dragghost.land .says, .dragghost.drop .says { display: none; }
+.dragghost.land { filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.cutline { position: fixed; left: 0; top: 0; z-index: 61; height: 7px; border-radius: 4px; pointer-events: none; transform-origin: 0 50%; background: linear-gradient(90deg, transparent, #fff8e4 60%, #fff); box-shadow: 0 0 14px #ffe9b0; }
+.redrop { position: fixed; z-index: 61; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 65% 65% 38% 38%; background: #d3242a; pointer-events: none; }
+.pickbox { max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -1777,7 +1851,7 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 const E = window.Engine;
 // Semantic version: MAJOR = overhaul or redesign, MINOR = update, PATCH = bug fix. Bump it in every change and add a CHANGELOG.md entry.
 // Runs from before versioning carry the old tags 'v3' (first public playtest) and 'v4'.
-const VERSION = '2.38.0';
+const VERSION = '2.40.0';
 // Web build only: where run reports go (a Google Form). Empty in the Claude-hosted build.
 const REPORT = { url: '', entry: '' }; /*REPORT_CONFIG*/
 const BOARD_CSV = ''; /*BOARD_CONFIG*/ // the Sheet's published Leaderboard tab; empty hides the board
@@ -2435,8 +2509,10 @@ async function playCard(c, mode, el) {
   const fought = mode === 'weapon' || mode === 'weapon2' || mode === 'bare';
   const kind = fought ? 'monster' : mode === 'equip' || c.kind === 'weapon' ? 'weapon' : 'potion';
   const name = kind === 'monster' ? (mode === 'bare' ? 'punch' : 'slash') : kind === 'potion' && E.potionHeal(s, c) > 0 && s.hp < s.maxHp ? 'heal' : null;
-  SFX.play(kind === 'weapon' ? 'equip' : name === 'heal' ? 'potion' : name || 'flip');
-  if (el && !reduceMotion) {
+  const dr = dropped; dropped = null; // the card was dragged: it's acted out where it was dropped
+  if (!dr) SFX.play(kind === 'weapon' ? 'equip' : name === 'heal' ? 'potion' : name || 'flip');
+  if (dr) { busy = true; await dropAnim(dr, c, mode, kind, name, el); busy = false; }
+  else if (el && !reduceMotion) {
     busy = true; if (name) fx(name, el.getBoundingClientRect());
     await (isBossCard(c) && fought ? bossFalls(el) : leaveCard(el, { ...c, kind }, mode === 'weapon2' ? 'weapon' : mode)); busy = false;
   }
@@ -2445,7 +2521,7 @@ async function playCard(c, mode, el) {
     const w = mode !== 'bare' && E.canUseWeapon(st, c);
     lastHit = { name: cardName(c), v: c.v, mode: w ? 'weapon' : 'bare', dmg: E.monsterDamage(st, c, w), card: { ...c } };
   }
-  if (kind === 'weapon' && s.weapon && !s.relics.includes('twinblades')) { const at = rectOf('.stat.weapon'); return () => fx('weapon-break', at); } // the old weapon is dropped
+  if (kind === 'weapon' && !dr && s.weapon && !s.relics.includes('twinblades')) { const at = rectOf('.stat.weapon'); return () => fx('weapon-break', at); } // the old weapon is dropped
   return null;
 }
 // Every place on the table keeps its stone spot for the whole room: one sits under each card, so a card lifts off it
@@ -2603,8 +2679,8 @@ document.addEventListener('change', e => { if (e.target.matches && e.target.matc
 // what happens, through hints that reset each tutorial run. Floor 1 can't kill you, and clearing the tutorial's
 // rooms gets a short recap.
 const TUTORIAL = [
-  { allow: { v: 7, mode: null }, focus: '.stat.hp', text: 'Keep your <b>health</b> above 0. First, <span class="offphone">tap the <b>gauntlet</b> under the sword to equip it</span><span class="onphone">tap the <b>sword</b> card and choose <b>Equip</b></span>.' },
-  { allow: { v: 9, mode: 'weapon' }, focus: '.stat.weapon', text: 'Monsters hit as hard as their number. Your sword blocks most of it. <span class="offphone">Tap the <b>sword</b> under the Owlbear.</span><span class="onphone">Tap the <b>Owlbear</b> and choose <b>Fight with weapon</b>.</span>' },
+  { allow: { v: 7, mode: null }, focus: '.stat.hp', text: 'Keep your <b>health</b> above 0. First, <span class="offphone">tap the <b>gauntlet</b> under the sword to equip it</span><span class="onphone">drag the <b>sword</b> down to your weapon spot</span>.' },
+  { allow: { v: 9, mode: 'weapon' }, focus: '.stat.weapon', text: 'Monsters hit as hard as their number. Your sword blocks most of it. <span class="offphone">Tap the <b>sword</b> under the Owlbear.</span><span class="onphone">Drag the <b>Owlbear</b> onto your sword.</span>' },
 ];
 const TUTORIAL_HINTS = ['survive', 'spared', 'lastpick', 'fists', 'flee', 'limit', 'potion', 'tutdone'];
 const TUTORIAL_ONLY = ['spared', 'lastpick', 'fists', 'tutdone']; // skipping the tutorial skips these; the rest are for everyone
@@ -2797,8 +2873,8 @@ function currentHint() {
     ['lastpick', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 0 && s.handled === 2, 'Your sword blocked 7, so you only lost <b>2</b>. Now it only hits monsters up to <b>9</b>, which is why you always hit the <b>biggest first</b>. One more card ends the room.', '.stat.weapon'],
     ['fists', s.phase === 'room' && s.tutorial && s.floor === 0 && s.floorBare && !s.spared, 'Fists block nothing, so you took the <b>full hit</b>. Save them for small monsters.', '.stat.hp'],
     ['flee', s.phase === 'room' && s.handled === 0 && E.canFlee(s) && s.room.filter(c => c.kind === 'monster' && c.v >= 10 && !E.canUseWeapon(s, c)).length >= 2, 'These are too big for your weapon. Tap <b>Flee room</b> to run. You can\'t flee 2 rooms in a row. The goat calls it a tactical retreat. He retreats a lot.', '[data-flee]'],
-    ['limit', s.phase === 'room' && s.weapon && s.weapon.limit != null, 'Your weapon is dull now. It only hits monsters up to the number under <b>Weapon</b>, so hit the <b>biggest first</b>. Bigger ones need your <b>fist</b>.', '.stat.weapon'],
-    ['potion', s.phase === 'room' && !s.potionUsed && s.hp < s.maxHp && s.room.some(c => c.kind === 'potion'), 'That\'s a <b>potion</b>. Tap the <b>potion</b> button to heal. Only 1 potion works per room.', '.stat.hp'],
+    ['limit', s.phase === 'room' && s.weapon && s.weapon.limit != null, 'Your weapon is dull now. <span class="offphone">It only hits monsters up to the number under <b>Weapon</b>, so hit the <b>biggest first</b>. Bigger ones need your <b>fist</b>.</span><span class="onphone">It only hits as high as its <b>last kill</b>, so hit the <b>biggest first</b>. Drag bigger ones to your <b>fists</b>.</span>', '.stat.weapon'],
+    ['potion', s.phase === 'room' && !s.potionUsed && s.hp < s.maxHp && s.room.some(c => c.kind === 'potion'), 'That\'s a <b>potion</b>. <span class="offphone">Click it</span><span class="onphone">Drag it onto <b>your health</b></span> to heal. Only 1 potion works per room.', '.stat.hp'],
     ['survive', s.phase === 'room' && survival() && s.floor === 0, '<b>Stay alive</b> for 4 rooms. Use 3 of the 4 cards in each room.', null, 'I do this in my sleep.'],
     ['gold', shopNow && s.floor === 0, '<b>New! Gold.</b> The guild pays you after every floor. Spend it here, then tap <b>Leave shop</b>.', '.stat.gold, .shop .services'],
     ['contracts', s.phase === 'bid' && !multi, '<b>New! Contracts.</b> From now on, the guild pays you to kill monsters. Tap the <b>contract</b> to sign it.', '.offers'],
@@ -2808,7 +2884,7 @@ function currentHint() {
     ['relics', s.phase === 'shop' && !!s.pick && !payoutView, '<b>New! Relics.</b> Your real power down here. Pick one; it works for the rest of the run.', '.picks'],
     ['dues', shopNow && !(s.guided && s.floor + 1 < E.UNLOCK.dues) && s.floor % 3 === 1, '<b>Guild dues.</b> After the next floor, the guild collects this fee. Keep enough gold, or it\'s a strike.', '.stat.guild'],
     ['tiers', s.phase === 'bid' && multi && !s.boss, '<b>New! Bold and Reckless contracts.</b> A bigger target pays more gold, but a miss is a strike. When in doubt, Safe is fine.', '.offers'],
-    ['newmove', s.phase === 'room' && s.room.some(relicMove), '<b>New button.</b> One of your relics gives this card another way to play it.', null],
+    ['newmove', s.phase === 'room' && s.room.some(relicMove), '<b>New <span class="offphone">button</span><span class="onphone">move</span>.</b> One of your relics gives this card another way to play it.<span class="onphone"> Lift it and see what lights up.</span>', null],
     ['drawback', s.phase === 'shop' && !!s.pick && !payoutView && s.pick.options.some(k => hasCatch(k)), 'Some relics have a <b>catch</b>. Read past the <b>but</b> before you pick.', '.picks', 'I never read the catch. Look how I turned out.'],
     ['raise', s.phase === 'room' && E.canRaise(s), '<b>Raise.</b> Your relic lets you raise your contract one step between rooms, for more gold. Only if the floor is going well.', '[data-raise]'],
     ['bossroom', s.phase === 'room' && survival() && s.boss, `<b>Boss floor!</b> ${s.boss ? `${esc(s.boss.name)}: ${esc(s.boss.rule)}` : ''}`, '.boss'],
@@ -2855,7 +2931,7 @@ function roomHTML(active, actions = '') {
   return `<section class="chamber ${active ? '' : 'preview'}" aria-label="Room ${s.roomsCleared + 1}">
     <div class="chamber-head"><button class="pile" data-deck aria-label="The pile: ${s.draw.length} cards left. Open the deck."${tipAttr('The pile', `<b>${s.draw.length}</b> cards left. Tap to see what's in it.`)}>${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}<b class="num">${s.draw.length}</b></button>
       <div class="chamber-title"${tipAttr(`Room ${s.roomsCleared + 1} of ${roomsOnFloor()}`, say)}><h2>${img(crestOf(place()), 'crest')}Room ${s.roomsCleared + 1} <span class="muted">of ${roomsOnFloor()}</span></h2></div>
-      ${actions ? `<div class="chamber-actions">${actions}</div>` : ''}</div>
+      ${actions ? `<div class="chamber-actions">${actions}</div>` : ''}${active && phoneUp() ? pouchHTML() : ''}</div>
     <div class="room">${slots}</div></section>`;
 }
 // Cards on the table sit as if a hand put them there: a slight tilt, a nudge, the number stamped a little off
@@ -3013,7 +3089,7 @@ function cardShell(c, active, acts, extras = '') {
   const lit = tut && TUTORIAL[tut.step] && TUTORIAL[tut.step].allow && TUTORIAL[tut.step].allow.v === c.v && s.phase === 'room';
   return `<article class="card ${c.kind} ${isVintage(c) ? 'vint' : ''} ${vintageBoss(c) ? 'vboss' : ''} ${c.v >= 15 || c.bossKey ? 'elite' : ''} ${c.boss ? 'bosscard' : ''} ${c.base != null ? 'up' : ''} ${c.trophy ? 'trophy' : ''} ${active ? '' : 'idle'} ${lit ? 'lit' : ''} ${active && soleAct(acts) ? 'tap' : ''}" data-card="${c.id}" style="${handPlaced(c.id)};--nl:${cardName(c).length}"${isBossCard(c) && !c.trophy ? ' data-boss="1"' : ''}${c.boss && AURA[c.bossKey] && c.name !== 'Spiderling' ? ` data-aura="${c.bossKey}"` : ''}${c.boss ? tipAttr(cardName(c), 'Must die before you can leave this room.') : c.trophy ? tipAttr(cardName(c), `A trophy: this boss fights for you now, as a <b>${c.v}</b> weapon.`) : c.base != null ? tipAttr(cardName(c), `Upgraded from <b>${c.base}</b> to <b>${c.v}</b> for the rest of the run.`) : ''}>
     <div class="art">${hasRig(c) ? img(`cards/vintage/boss-${c.bossKey}-lair.webp`, 'lair') + rigHTML(c.bossKey) : img(cardArt(c))}<span class="rank" role="img" aria-label="${c.v}">${digits(c.v)}</span></div>
-    <div class="name ${extras ? 'withx' : ''}"><span class="face">${cardName(c)}</span>${extras}</div>
+    <div class="name ${extras ? 'withx' : ''}"><span class="face">${cardName(c)}</span>${active && phoneUp() ? costTag(c) : ''}${extras}</div>
     <div class="acts ${(acts.match(/data-act=/g) || []).length > 2 ? 'many' : ''}">${acts}</div></article>`;
 }
 // The Guild box's dues: the next dues ahead (in the shop, the coming act's), or none once the last are paid.
@@ -3034,6 +3110,44 @@ function statusHTML() {
   ].filter(Boolean);
   return `<section class="status n${cells.length}" aria-label="Status">${cells.join('')}</section>`;
 }
+// ---------- your hand (upright phones) ----------
+// The weapon you hold, with the monsters it has killed laid over it (the last one is as high as it still reaches), your
+// off hand if you have one, and your fists. Each place is somewhere to drop a card: see "dragging" further down.
+const app0Handy = () => !!(s && s.phase === 'room' && !titleOn && introStep == null && !mapView && phoneUp());
+const heldCard = w => w.card || { kind: 'weapon', v: w.v, suit: '♦' };
+function handPile(w) {
+  if (!w) return `<div class="hcards"><span class="hempty">${img('icons/hit-weapon.webp')}</span></div>`;
+  const k = w.kills || [], one = (c, i, extra = '', cls = '') => `<div class="hcard ${cls}" style="--i:${i};--n:${k.length};--r:${((i * 37) % 5 - 2) * .7}deg">${img(cardArt(c))}${extra}</div>`;
+  return `<div class="hcards">${one(heldCard(w), 0, `<b class="plate">${w.v}</b>`, 'held')}${k.map((c, i) => one(c, i + 1, '', 'slain')).join('')}</div>`;
+}
+const reachText = (w, reach) => !w ? 'No weapon' : reach == null ? (w.kills && w.kills.length ? 'Never dulls' : 'Fresh: hits anything') : `Hits ${reach} or lower`;
+function handHTML() {
+  const w = s.weapon, off = s.weapon2, reach = E.weaponReach(s), zone = (k, cls, lab, inner, worn, title, tip) => `<div class="hz ${cls}" data-zone="${k}" data-lab="${esc(lab)}"${tipAttr(title, tip)}><span class="label sr">${title}</span><span class="hlab ${worn ? 'worn' : ''}">${lab}</span>${inner}</div>`;
+  return `<section class="hand" aria-label="Your hand"><div class="hrow">
+      <div class="stat hp" data-zone="you"><span class="label">${img('icons/hud-hp.webp')}Health</span><span class="num">${s.hp}<span class="muted">/${s.maxHp}</span></span><div class="hpbar"><i style="width:${100 * s.hp / s.maxHp}%"></i></div></div>
+      ${goldOpen() ? `<div class="stat gold"><span class="label">${img('icons/hud-gold.webp')}Gold</span><span class="num price">${s.gold}</span></div>` : ''}
+      ${contractsOpen() ? `<div class="stat guild"><span class="label">Strikes</span><div class="pips" title="${s.strikes} of 3 strikes">${[0, 1, 2].map(i => `<span class="pip ${i < s.strikes ? 'on' : ''}"></span>`).join('')}</div>${duesCell()}</div>` : ''}
+    </div><div class="hzones">
+      ${zone('blade', 'blade stat weapon', reachText(w, reach), handPile(w), reach != null, 'Weapon', w ? `Blocks <b>${w.v}</b> damage. The monsters it killed lie on top: it only hits as high as the last one.` : 'Drag a weapon here to equip it.')}
+      ${off ? zone('off', 'off', off.limit == null ? 'Off hand' : `Hits ${off.limit}`, handPile(off), off.limit != null, 'Off hand', `Twin Blades: your other weapon blocks <b>${off.v}</b>.`) : ''}
+      ${zone('you', 'you', 'Fists', `<div class="hcards">${img('icons/hit-fist.webp', 'fistpic')}${img('icons/hit-heal.webp', 'drinkpic')}</div>`, false, 'Fists', 'Drag a monster here to fight bare-handed. Fists block nothing. Potions go here too.')}
+    </div></section>`;
+}
+// The Stash Pouch, under the pile: drop a card in, drag it out in a later room.
+function pouchHTML() {
+  if (!s.relics.includes('stash') && !s.stash) return '';
+  const c = s.stash; if (!c) return `<div class="pouch" data-zone="pouch"${tipAttr('Stash Pouch', 'Empty. Drag a card here to keep it for a later room on this floor.')}>${relicIcon('stash')}</div>`;
+  return `<div class="stashbox pouch" data-zone="pouch" data-stashed="${c.id}" role="button" aria-label="Stashed: ${cardName(c)} ${c.v}">${img(cardArt(c))}<span class="sacts">${cardActs(c, 'sact')}</span></div>`;
+}
+// What a card would cost you, on the card itself: the cheapest way to fight it, or what a potion gives.
+function costTag(c) {
+  const ms = E.modes(s, c);
+  if (c.kind === 'potion') { const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return `<span class="cost ${h ? 'good' : 'none'}">${h ? `Heals ${h}` : s.hp >= s.maxHp && !s.potionUsed ? 'Full health' : 'No healing'}</span>`; }
+  if (c.kind !== 'monster') return '';
+  const best = ms.filter(m => m !== 'drink').map(m => ({ m, d: fightCost(c, m) })).sort((a, b) => a.d - b.d)[0], dead = best.d >= s.hp && !E.safeFloor(s);
+  return `<span class="cost ${dead ? 'dead' : best.d ? '' : 'free'}">${dead ? 'Kills you' : best.d ? `${best.m === 'bare' ? 'Fists' : 'Weapon'} −${best.d}` : 'No damage'}</span>`;
+}
+const fightCost = (c, mode) => E.monsterDamage(mode === 'weapon2' ? { ...s, weapon: s.weapon2 } : s, c, mode === 'weapon' || mode === 'weapon2');
 const bossCard = (b, label) => `<div class="boss"${tipAttr(b.name, b.rule)}>${bossImg(b)}<div class="who"><span class="label">${label}</span><b>${b.name}</b><span>${b.rule}</span></div></div>`;
 const bossHTML = () => s.boss ? bossCard(s.boss, s.boss.kind) : '';
 function relicsHTML(withDrop, slots = withDrop) {
@@ -3514,7 +3628,7 @@ function fitDead() { // the death panel shrinks (zoom) just enough that nothing 
   }
 }
 addEventListener('resize', () => { fitDead(); laySpots(); });
-function render() { const snap = motionSnap(); drawScreen(); fitDead(); motionPlay(snap); smallTouches(); SFX.music(musicFor()); }
+function render() { const snap = motionSnap(); drawScreen(); clearGhosts(); fitDead(); motionPlay(snap); smallTouches(); SFX.music(musicFor()); }
 function drawScreen() {
   hideTip();
   if (titleOn) { renderTitle(); return; }
@@ -3550,9 +3664,10 @@ function drawScreen() {
   } else if (s.phase === 'room') {
     const up = E.canRaise(s) && { tier: s.contract.tier + 1, target: E.target(s, s.contract.tier + 1), pay: E.payout(s, s.contract.tier + 1, s.contract.clause) };
     const fleeOk = E.canFlee(s) && !tut; // the tutorial's guided moves come first
-    body = cols(`${coachHTML()}${statusHTML()}${bossHTML()}${survival() ? '' : contractHTML()}${duesWarning()}`, `
+    const handy = phoneUp(); // upright phones: your health, gold, weapon and fists sit in a hand at the bottom
+    body = cols(`${coachHTML()}${handy ? '' : statusHTML()}${bossHTML()}${survival() ? '' : contractHTML()}${duesWarning()}`, `
       ${roomHTML(true, `${up ? `<button data-raise${tipAttr('Raise your contract', `Kill <b>${up.target}</b> points instead, for <b>${up.pay}</b> gold. Between rooms, once per floor (your War Drum). Meet it and it pays half again.`)}>${img('icons/hud-raise.webp', 'bi')}${s.contract.clause ? 'Raise' : `Raise<span class="rto"> to ${E.TIERS[up.tier]}</span>`}</button>` : ''}
-        ${E.canRedraw(s) ? `<button data-redraw${tipAttr('Fortune Teller', 'Redraw this room. Once per floor, before you pick a card.')}>Redraw room</button>` : ''}${E.canUndo(s) ? `<button data-undo${tipAttr('Hourglass', 'Take back the last card you played. Twice per floor.')}>Undo</button>` : ''}<button data-flee ${fleeOk ? '' : 'disabled'}>${img(fleeOk ? 'icons/hud-flee.webp' : 'icons/hud-locked.webp', 'bi')}Flee room</button>`)}<div class="belt">${relicsHTML(false)}${stashHTML()}${peekHTML()}</div>`);
+        ${E.canRedraw(s) ? `<button data-redraw${tipAttr('Fortune Teller', 'Redraw this room. Once per floor, before you pick a card.')}>Redraw room</button>` : ''}${E.canUndo(s) ? `<button data-undo${tipAttr('Hourglass', 'Take back the last card you played. Twice per floor.')}>Undo</button>` : ''}<button data-flee ${fleeOk ? '' : 'disabled'}>${img(fleeOk ? 'icons/hud-flee.webp' : 'icons/hud-locked.webp', 'bi')}Flee room</button>`)}<div class="belt">${relicsHTML(false)}${handy ? '' : stashHTML()}${peekHTML()}</div>${handy ? handHTML() : ''}`);
   } else if (s.phase === 'shop' && payoutView && s.payout) {
     body = payoutHTML();
   } else if (s.phase === 'shop' && s.pick) {
@@ -3591,7 +3706,7 @@ function drawScreen() {
     body = endHTML() + boardHTML(!narrow() && innerHeight > 1100) + logHTML() + statsHTML();
   }
   const framed = body.startsWith('<div class="cols">');
-  app.className = (framed ? 'play' : 'solo') + (mapView ? ' map' : '');
+  app.className = (framed ? 'play' : 'solo') + (mapView ? ' map' : '') + (app0Handy() ? ' handy' : '');
   const endForm = (s.phase === 'won' || s.phase === 'lost') && webReports() && rec; // its own note already says the report is sent
   app.innerHTML = head + body + (framed ? '' : (endForm ? '' : syncNote()) + `<p class="muted version">v${VERSION}</p>`) + (paused && !mapView ? pauseHTML() : '') + (deckOpen ? deckHTML() : '');
   if ((paused && !mapView) || deckOpen) { // only the menu takes clicks and focus while paused or reading the deck
@@ -3723,10 +3838,12 @@ function playPayout() {
 // Pointing at (or pressing) a card's button shows what it would do to your health: the lost part of the bar
 // flashes red, healing shows in green, and the number shows where you'd end up.
 function hpChange(b) {
-  const c = s && s.phase === 'room' && s.room.find(x => x.id === +b.dataset.id);
+  const c = s && s.phase === 'room' && [...s.room, s.stash].find(x => x && x.id === +b.dataset.id);
   if (!c) return 0;
-  if (c.kind === 'monster') return -E.monsterDamage(s, c, b.dataset.act === 'weapon');
-  if (c.kind === 'potion') return Math.min(E.potionHeal(s, c), s.maxHp - s.hp);
+  const m = b.dataset.act;
+  if (m === 'equip') return 0;
+  if (['weapon', 'weapon2', 'bare'].includes(m)) return -fightCost(c, m);
+  if (c.kind === 'potion' || m === 'drink') return Math.min(E.potionHeal(s, c), s.maxHp - s.hp);
   return 0;
 }
 function previewHP(b) {
@@ -3845,6 +3962,7 @@ let busy = false; // true while a card's leave animation plays
 const QUIET_BUTTONS = ['act', 'bid', 'flee', 'buy', 'forge', 'recruit', 'choose', 'skip', 'reroll', 'raise', 'pause', 'resume', 'deck', 'deckclose', 'soundtoggle'];
 // Clicking a card plays it when it has one way to play; with several, its buttons give a little nudge instead.
 function cardButton(e) {
+  const sb = !busy && phoneUp() && e.target.closest && e.target.closest('[data-stashed]'); if (sb) { openPicker(sb); return null; }
   const card = !busy && e.target.closest && e.target.closest('.chamber:not(.preview) .room > .card:not(.idle):not(.hidden)');
   if (!card) return null;
   const bs = card.querySelectorAll('.acts button[data-act]:not(:disabled)');
@@ -3859,14 +3977,15 @@ const PLAY_WORDS = { weapon: 'Fight with weapon', weapon2: 'Fight with off hand'
 function playWord(c, b) {
   if (b.dataset.stash) return 'Stash for later';
   if (b.dataset.swap) return 'Swap it (−1 health)';
-  if (b.dataset.act !== 'take') return PLAY_WORDS[b.dataset.act] || '';
+  const m = b.dataset.act || b.dataset.sact;
+  if (m !== 'take') return PLAY_WORDS[m] || '';
   if (c.kind === 'weapon') return s.relics.includes('unbreaking') && s.weapon ? 'Throw away' : 'Equip';
   return E.potionHeal(s, c) ? 'Drink' : 'Discard (no healing)';
 }
-function openPicker(card) {
+function openPicker(card, only) { // `only`: just these buttons (a card dropped where it could be played two ways)
   closePicker();
-  const c = s && s.room.find(x => x.id === +card.dataset.card); if (!c) return;
-  const rows = [...card.querySelectorAll('.acts button[data-act]'), ...card.querySelectorAll('.name .xact')].map(b => {
+  const c = heldBy(card); if (!c) return;
+  const rows = (only || [...card.querySelectorAll('.acts button[data-act], .sacts button'), ...card.querySelectorAll('.name .xact')]).map(b => {
     const n = b.cloneNode(true); n.classList.remove('link', 'xact');
     n.innerHTML = `<span class="pw">${playWord(c, b)}</span>${b.querySelector('img.hit') ? `<span class="pv">${b.innerHTML}</span>` : ''}`;
     return n.outerHTML;
@@ -3877,6 +3996,7 @@ function openPicker(card) {
   el.style[low ? 'paddingBottom' : 'paddingTop'] = Math.round(low ? innerHeight - r.top + 6 : r.bottom + 6) + 'px';
   el.innerHTML = `<div class="pickbox" role="dialog" aria-label="${cardName(c)}"><b class="pname">${cardName(c)}</b>${rows}<button class="link" data-pickclose>Cancel</button></div>`;
   app.appendChild(el); card.classList.add('picked'); SFX.play('click');
+  const bx = el.firstElementChild.getBoundingClientRect(); if (el.firstElementChild.scrollHeight > bx.height + 2 || bx.top < 8 || bx.bottom > innerHeight - 8) { el.style.padding = '16px 12px'; el.style.alignItems = 'center'; } // too many plays to fit beside the card
   const f = el.querySelector('.pickbox button:not(:disabled)'); if (f) f.focus({ preventScroll: true });
 }
 function closePicker() {
@@ -3885,7 +4005,127 @@ function closePicker() {
   clearPreview();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.querySelector('.picker')) { e.stopImmediatePropagation(); closePicker(); } }, true);
-addEventListener('resize', () => { if (!phoneUp()) closePicker(); });
+addEventListener('resize', () => { if (!phoneUp()) closePicker(); if (s && s.phase === 'room' && !busy && app.classList.contains('play') && app.classList.contains('handy') !== app0Handy()) render(); });
+// ---------- dragging (upright phones) ----------
+// Pick a card up and drop it where it should go. A drop never decides anything itself: it presses the button that play
+// already has, so every relic, contract and boss works as it does from the menu. Where a play goes:
+const heldBy = el => s && (el.dataset.stashed ? s.stash : s.room.find(x => x.id === +el.dataset.card));
+function zoneOf(b, c) {
+  if (b.dataset.stash) return 'pouch'; if (b.dataset.swap) return 'pile';
+  const m = b.dataset.act || b.dataset.sact;
+  return m === 'weapon2' ? 'off' : m === 'weapon' || m === 'equip' ? 'blade' : m === 'take' && c.kind === 'weapon' ? 'blade' : 'you';
+}
+function playsOf(el, c) {
+  const z = {}; el.querySelectorAll('.acts button:not(:disabled), .sacts button:not(:disabled), .name .xact').forEach(b => { (z[zoneOf(b, c)] = z[zoneOf(b, c)] || []).push(b); }); return z;
+}
+function playSays(b, c) { // what a drop would do, in a few words
+  if (b.dataset.stash) return 'Keep it'; if (b.dataset.swap) return 'Swap −1';
+  const m = b.dataset.act || b.dataset.sact;
+  if (['weapon', 'weapon2', 'bare'].includes(m)) { const d = fightCost(c, m); return d >= s.hp && !E.safeFloor(s) ? 'Kills you' : d ? `−${d} health` : 'No damage'; }
+  if (m === 'equip' || c.kind === 'weapon') return s.weapon && !s.relics.includes('twinblades') && !s.relics.includes('unbreaking') ? `Swap your ${s.weapon.v} for this ${c.v}` : 'Equip';
+  const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return h ? `+${h} health` : 'No healing';
+}
+let drag = null, dropped = null;
+const zones = k => app.querySelectorAll(k === 'pile' ? '.chamber .pile' : `[data-zone="${k}"]`);
+app.addEventListener('pointerdown', e => {
+  if (!app0Handy() || busy || drag || paused || deckOpen || !e.isPrimary || e.button || e.target.closest('.picker')) return;
+  const el = e.target.closest('.chamber .room > .card:not(.idle):not(.hidden), [data-stashed]'), c = el && heldBy(el); if (!c) return;
+  const plays = playsOf(el, c); if (Object.keys(plays).length) drag = { el, c, plays, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+});
+function liftCard() {
+  const d = drag, r = d.el.getBoundingClientRect(), w = Math.max(96, Math.min(r.width, r.height * 2 / 3)), g = document.createElement('div');
+  clearTimeout(holdTimer); holdAt = null; hideTip(); swallowUntil = 0; closePicker(); clearPreview();
+  g.className = 'dragghost'; g.style.width = w + 'px'; g.style.height = w * 1.5 + 'px'; g.innerHTML = img(cardArt(d.c)) + (d.c.base != null || !isVintage(d.c) || d.c.v > 14 ? `<b class="plate">${d.c.v}</b>` : '') + '<span class="says"></span>';
+  document.body.appendChild(g); Object.assign(d, { g, w, h: w * 1.5, gx: r.left + r.width / 2, gy: r.top + r.height / 2, rot: 0, k: 1.05 });
+  d.el.classList.add('lifted'); app.classList.add('dragging'); SFX.play('flip', { gain: .3, rate: 1.3 }); shortBuzz(8);
+  for (const k in d.plays) zones(k).forEach(z => { z.classList.add('can'); const say = d.plays[k].map(b => playSays(b, d.c)), lab = z.querySelector('.hlab'), t = say[0] + (say.length > 1 ? ` / ${say[1].replace(' health', '')}` : ''); if (lab) lab.textContent = t; else if (k === 'pile') z.dataset.say = t; });
+  if (d.plays.you && d.plays.you.some(b => !['bare'].includes(b.dataset.act || b.dataset.sact))) app.querySelectorAll('.hz.you').forEach(z => z.classList.add('drinks'));
+  if (d.c.kind === 'monster' && !d.plays.blade) zones('blade').forEach(z => { z.classList.add('no'); z.querySelector('.hlab').textContent = s.weapon ? `Too big: hits ${E.weaponReach(s)} or lower` : 'No weapon'; });
+  place1(); d.raf = requestAnimationFrame(dragTick);
+}
+const ghostAt = (d, x, y, rot, k) => `translate(${x - d.w / 2}px, ${y - d.h / 2}px) rotate(${rot}deg) scale(${k})`;
+function place1() { const d = drag; d.g.style.transform = ghostAt(d, d.gx, d.gy, d.rot, d.k); }
+let dragT = 0;
+function dragTick(t) { // the card trails the finger a little and leans into the move
+  const d = drag; if (!d || !d.g) return; const dt = Math.min(.034, (t - (dragT || t - 16)) / 1000); dragT = t;
+  const f = reduceMotion ? 1 : 1 - Math.exp(-24 * dt), ox = d.gx; d.gx += (d.x - d.gx) * f; d.gy += (d.y - 34 - d.gy) * f; d.k += ((d.over ? .68 : 1.05) - d.k) * (reduceMotion ? 1 : 1 - Math.exp(-16 * dt)); // over a spot it shrinks, so you can see where it's going
+  if (!reduceMotion) d.rot += (Math.max(-16, Math.min(16, (d.gx - ox) / Math.max(dt, .008) / 60)) - d.rot) * (1 - Math.exp(-14 * dt));
+  place1(); d.raf = requestAnimationFrame(dragTick);
+}
+function overZone() {
+  const d = drag, pad = 8; let best = null;
+  for (const k in d.plays) zones(k).forEach(z => { const r = z.getBoundingClientRect(); if (d.x > r.left - pad && d.x < r.right + pad && d.y > r.top - pad && d.y < r.bottom + pad + (k === 'pile' || k === 'pouch' ? 0 : 40)) best = best || k; });
+  return best;
+}
+document.addEventListener('pointermove', e => {
+  const d = drag; if (!d || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY;
+  if (!d.g) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 9) return; if (busy || !d.el.isConnected) { drag = null; return; } dragT = 0; liftCard(); }
+  const z = overZone(), no = !z && d.c.kind === 'monster' && !d.plays.blade && [...zones('blade')].some(b => { const r = b.getBoundingClientRect(); return d.x > r.left && d.x < r.right && d.y > r.top; }), says = d.g.querySelector('.says');
+  says.classList.toggle('bad', no || !!z && d.plays[z].length === 1 && playSays(d.plays[z][0], d.c) === 'Kills you'); says.textContent = z ? (d.plays[z].length > 1 ? 'Choose' : playSays(d.plays[z][0], d.c)) : no ? (s.weapon ? 'Too big' : 'No weapon') : '';
+  if (z === d.over) return; d.over = z; app.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); clearPreview();
+  if (z) { zones(z).forEach(x => { if (!x.classList.contains('hp')) x.classList.add('hot'); }); shortBuzz(5); const b = d.plays[z][0], b2 = b.cloneNode(); if (b.dataset.sact) b2.dataset.act = b.dataset.sact; if (b2.dataset.act) previewHP(b2); }
+});
+const shortBuzz = ms => { try { if (navigator.vibrate && !reduceMotion) navigator.vibrate(ms); } catch {} };
+function clearDrag() {
+  app.classList.remove('dragging'); clearPreview();
+  app.querySelectorAll('.can, .hot, .no, .drinks').forEach(z => z.classList.remove('can', 'hot', 'no', 'drinks'));
+  app.querySelectorAll('.hz').forEach(z => { z.querySelector('.hlab').textContent = z.dataset.lab; }); app.querySelectorAll('.pile[data-say]').forEach(p => { delete p.dataset.say; });
+}
+const clearGhosts = () => { if (drag) { cancelAnimationFrame(drag.raf); drag = null; app.classList.remove('dragging'); } document.querySelectorAll('.dragghost, .cutline').forEach(g => g.remove()); }; // the table was redrawn: whatever was held is back on it
+app.addEventListener('contextmenu', e => { if (app0Handy() && e.target.closest('.room > .card, .pouch')) e.preventDefault(); }); // a long press would end the drag
+async function endDrag(e, cancel) {
+  const d = drag; if (!d || (e && e.pointerId !== d.id)) return; drag = null; if (!d.g) return; // it never moved: that's a tap
+  cancelAnimationFrame(d.raf); d.g.classList.add('drop'); const z = cancel ? null : d.over, bs = z && d.plays[z]; clearDrag();
+  if (bs && bs.length === 1 && d.el.isConnected && !busy) {
+    const b = bs[0];
+    if (z === 'pouch' || z === 'pile') { const r = zones(z)[0].getBoundingClientRect(); busy = true; await flyGhost(d, r.left + r.width / 2, r.top + r.height / 2, 0, Math.min(1, r.height / d.h), 170); busy = false; d.g.remove(); }
+    else dropped = d;
+    b.click(); if (dropped === d) { dropped = null; d.g.remove(); d.el.classList.remove('lifted'); }
+  } else { // back to its place, or to a choice between two plays
+    const r = d.el.getBoundingClientRect(); await flyGhost(d, r.left + r.width / 2, r.top + r.height / 2, 0, 1, 200); d.g.remove(); d.el.classList.remove('lifted');
+    if (bs && bs.length > 1 && d.el.isConnected && !busy) openPicker(d.el, bs);
+  }
+  swallowUntil = Date.now() + 80; // the finger lifting isn't also a tap
+}
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+const pause0 = ms => new Promise(r => setTimeout(r, ms * PACE));
+function flyGhost(d, x, y, rot, k, ms, easing = 'cubic-bezier(.3,.7,.3,1)', opacity) {
+  const from = d.g.style.transform, to = ghostAt(d, x, y, rot, k); d.gx = x; d.gy = y; d.rot = rot; d.k = k; d.g.style.transform = to;
+  const a = anim(d.g, [{ transform: from }, { transform: to, ...(opacity != null && { opacity }) }], { duration: ms, easing, fill: opacity != null ? 'forwards' : 'none' });
+  return a ? a.finished.catch(() => {}) : Promise.resolve();
+}
+// A dropped card is acted out where it lands. Resolves when the move can be scored.
+async function dropAnim(d, c, mode, kind, name, el) {
+  const off = mode === 'weapon2', zone = app.querySelector(`.hz.${off ? 'off' : 'blade'} .hcards`), you = app.querySelector('.hz.you .hcards'), mid = r => [r.left + r.width / 2, r.top + r.height / 2];
+  const hit = 45 + Math.min(14, c.v) * 6; // the bigger the monster, the longer the blow holds
+  const boss = isBossCard(c) && kind === 'monster' && !c.trophy;
+  if (reduceMotion || !zone || !you) { SFX.play(kind === 'weapon' ? 'equip' : name === 'heal' ? 'potion' : name || 'flip'); d.g.remove(); return; }
+  if (kind === 'monster' && mode !== 'bare') { // onto the blade: cut, and it stays there
+    const r = zone.getBoundingClientRect(), w = off ? s.weapon2 : s.weapon, n = ((w && w.kills) || []).length + 1, hh = r.height, hw = hh * 2 / 3, x = r.left + Math.min((n * .27 + .12) * hh, r.width - hw) + hw / 2, y = r.top + hh / 2, held = zone.querySelector('.held');
+    anim(held, [{ transform: 'none' }, { transform: 'translateY(-12px) rotate(-9deg)', offset: .4 }, { transform: 'none' }], { duration: 260 });
+    await flyGhost(d, x, y, 0, hh / d.h, 100, 'ease-in'); SFX.play('slash', { rate: 1.2 - Math.min(14, c.v) * .03 });
+    const L = hh * 1.5, cut = document.createElement('div'); cut.className = 'cutline'; cut.style.width = L + 'px'; document.body.appendChild(cut);
+    const at = k => `translate(${x - L * .42}px, ${y + L * .36}px) rotate(-41deg) scaleX(${k})`; cut.style.transform = at(1); await (anim(cut, [{ transform: at(0) }, { transform: at(1) }], { duration: 90, easing: 'ease-out' }) || {}).finished;
+    d.g.style.filter = 'brightness(3)'; fx('slash', { left: x - hw / 2, top: y - hh / 2, width: hw, height: hh, right: x + hw / 2, bottom: y + hh / 2 }); shortBuzz(12 + c.v * 4); await pause0(hit); d.g.style.filter = '';
+    d.g.classList.add('slain', 'land'); anim(cut, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' });
+    if (boss) { d.g.remove(); if (el) { el.classList.remove('lifted'); await bossFalls(el); } } else await pause0(90);
+  } else if (kind === 'monster') { // bare hands: it comes at you, and you hit it away
+    const [x, y] = mid(you.getBoundingClientRect()), fist = you.querySelector('.fistpic');
+    await flyGhost(d, x - 26, y - 92, -8, .9, 120); await flyGhost(d, x, y - 14, 6, .92, 80, 'ease-in'); SFX.play('punch', { rate: 1.2 - Math.min(14, c.v) * .03 });
+    anim(fist, [{ transform: 'none' }, { transform: 'translate(-10px,-22px) scale(1.35) rotate(-14deg)', offset: .3 }, { transform: 'none' }], { duration: 300 }); d.g.style.filter = 'brightness(2.4)'; fx('punch', you.getBoundingClientRect()); shortBuzz(20 + c.v * 8); await pause0(hit); d.g.style.filter = '';
+    if (boss) { d.g.remove(); if (el) { el.classList.remove('lifted'); await bossFalls(el); } } else await flyGhost(d, x + 60, innerHeight + d.h, 95, .8, 260, 'cubic-bezier(.4,0,.9,.6)');
+  } else if (kind === 'weapon') { // a new weapon: the old one goes, and its kills go with it
+    const keep = s.relics.includes('unbreaking') && s.weapon, r = zone.getBoundingClientRect(), hh = r.height;
+    if (keep) { SFX.play('flip'); await flyGhost(d, -d.w, innerHeight * .9, -80, .8, 280, 'ease-in'); return; }
+    if (s.weapon && !s.relics.includes('twinblades')) { SFX.play('break', { gain: .3 }); zone.querySelectorAll('.hcard').forEach((h, i) => anim(h, [{ transform: 'none', opacity: 1 }, { transform: `translate(${-r.right - 60}px, 60px) rotate(-50deg)`, opacity: .6 }], { duration: 260, delay: i * 22, easing: 'ease-in', fill: 'forwards' })); await pause0(150); }
+    await flyGhost(d, r.left + hh / 3, r.top + hh / 2, 0, hh / d.h, 140, 'ease-in'); d.g.classList.add('land'); SFX.play('equip'); shortBuzz(25); await pause0(90);
+  } else { // a potion pours into your health
+    const bar = rectOf('.stat.hp .hpbar'), x = bar.left + bar.width * Math.min(.9, s.hp / s.maxHp), y = bar.top; await flyGhost(d, x - 26, y - 58, 112, .62, 190, 'cubic-bezier(.3,1.3,.5,1)'); SFX.play(name === 'heal' ? 'potion' : 'flip');
+    if (name === 'heal') { for (let i = 0; i < 12; i++) { const p = document.createElement('i'); p.className = 'redrop'; p.style.left = x + rnd(4, 22) + 'px'; p.style.top = y - 34 + 'px'; document.body.appendChild(p); const a = anim(p, [{ transform: 'none' }, { transform: `translate(${rnd(-8, 8)}px, 40px)` }], { duration: 230, delay: i * 26, easing: 'ease-in', fill: 'both' }); if (a) a.finished.then(() => p.remove(), () => p.remove()); else p.remove(); } await pause0(240); }
+    await flyGhost(d, innerWidth + d.w, y + 60, 200, .5, 130, 'ease-in');
+  }
+}
 app.addEventListener('click', async e => {
   if (e.target.classList.contains('picker') || e.target.closest('[data-pickclose]')) { closePicker(); return; }
   const b = e.target.closest('button') || cardButton(e); if (!b || b.disabled || busy) return;
@@ -4106,7 +4346,7 @@ render();
     const tips = { Health: 'Reach 0 and the run ends.', Gold: 'Earned on each floor. Pays for relics, services and dues.', Weapon: 'Softens monster hits. After a kill it can only hit monsters up to that size.', Strikes: 'Missed contracts and unpaid dues give a strike. 3 strikes ends the run. Dues are paid at the end of each act.' };
     const d = E.duesAhead(s);
     tips.Strikes = `${s.strikes} of 3. A missed contract or unpaid dues is a strike, and 3 ends the run.${d ? ` Dues: <b>${d.due}</b> gold after floor ${d.floor}.` : ' No more dues this run.'}`;
-    app.querySelectorAll('.status .stat').forEach(el => { const k = Object.keys(tips).find(k => el.querySelector('.label').textContent.includes(k)); if (k) { el.dataset.tipTitle = k === 'Strikes' ? 'Strikes and dues' : k; el.dataset.tip = tips[k]; } });
+    app.querySelectorAll('.status .stat, .hand .stat').forEach(el => { const k = Object.keys(tips).find(k => el.querySelector('.label').textContent.includes(k)); if (k) { el.dataset.tipTitle = k === 'Strikes' ? 'Strikes and dues' : k; el.dataset.tip = tips[k]; } });
     if (s.phase === 'room') { // a disabled button gets no pointer events in some browsers, so it keeps a plain title too
       const fb = app.querySelector('[data-flee]');
       if (fb) { fb.dataset.tipTitle = 'Flee room'; fb.dataset.tip = fleeReason(); fb.title = fb.disabled ? fleeReason() : ''; }

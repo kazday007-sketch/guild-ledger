@@ -8,6 +8,17 @@ Scapegrace (called Guild Ledger before 1.20.0) uses a three-part version number,
 
 The version lives in `VERSION` near the top of the script in `src/ui.html`. It is shown at the bottom of every screen and sent with every run report, so feedback can be matched to the build that produced it.
 
+## 2.40.0
+
+- **Drag your cards (upright phones).** Pick a card up and drop it where it goes: a monster onto your weapon or your fists, a weapon onto your weapon spot, a potion onto your health or your fists. The places it can go light up, and the card tells you what will happen before you let go: "-2 health", "Swap your 7 for this 5", "Too big". Let go anywhere else and it goes back. Relic moves work the same way: the off hand (Twin Blades), the Stash Pouch, the pile (Blood Price), a potion onto your weapon spot (Alchemy Kit). If a drop could mean two things, it asks. Tapping a card still opens its menu.
+- **Your hand.** Your weapon lies at the bottom of the screen with the monsters it has killed laid over it; the last one is as high as it still reaches. Health, gold and strikes sit just above it.
+- **Each card shows its cost.** The smallest hit you would take from a monster and what a potion would heal are written on the card.
+- A monster is cut down on your blade and stays there, a bare-handed fight is a real punch, a new weapon sweeps the old one and its kills away, and a potion pours into your health. The bigger the monster, the heavier the blow (with a buzz on Android).
+- The pile, Flee and the pouch moved to the side of the room, so the cards stay big. Very short phones drop the names to keep the pictures.
+- The tutorial and tips say to drag on upright phones.
+- Fixed: a stashed card drew a giant gauntlet on phones, a card with many plays opened a menu that ran off the top of the screen, and the health preview treated the off hand as fists.
+- Laptops, desktops and sideways phones are unchanged.
+
 ## 2.38.0
 
 - **Bigger cards on upright phones.** The room's 2 by 2 cards now fill the table: there are no buttons under them any more, so each card gets that space. When the table is short, the card's name sits on the foot of the picture so the picture can use the card's whole height. Nothing scrolls.

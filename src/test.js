@@ -374,5 +374,14 @@ for (const [seed, at] of [[7, 5], [11, 30], [23, 60], [31, 70]]) {
 { const s = E.newGame(3); E.devJump(s, 9); E.bid(s, 0); const t9 = E.targetRow(9)[0], t12 = E.targetRow(12)[0], t15 = E.targetRow(15)[0];
   ok(t15 - t12 > t12 - t9, 'Endless: targets climb faster each act (' + t9 + ', ' + t12 + ', ' + t15 + ')'); eq(E.ENDLESS_GROWTH, 1.2, 'Endless: x1.2 an act'); }
 
+// The weapon remembers its card and its kills, for the hand on phones
+{ const c = W(7), a = M(9), b = M(5), f = M(3), s = game({ room: [c, a, b, f], hp: 20 });
+  E.handle(s, c.id, null); eq(s.weapon.card.v, 7, 'Hand: the weapon keeps its card'); ok(!s.weapon.kills, 'Hand: a new weapon has no kills');
+  const sim = E.loadGame(E.saveGame(s)); E.handle(s, a.id, 'weapon'); E.handle(s, f.id, 'bare');
+  eq(s.weapon.kills.map(k => k.v).join(), '9', 'Hand: weapon kills are kept, bare-handed ones are not'); ok(!sim.weapon.kills, 'Hand: a copy of the run is untouched');
+  eq(E.loadGame(E.saveGame(s)).weapon.kills.length, 1, 'Hand: kills are saved with the run'); }
+{ const c = W(5), a = M(4), s = game({ relics: ['twinblades'], room: [c, a, M(3), M(2)], hp: 20, weapon: [8, 9] }); s.weapon.kills = [{ kind: 'monster', v: 9 }];
+  E.handle(s, c.id, null); eq(s.weapon2.kills.length, 1, 'Hand: the off hand keeps its kills'); E.handle(s, a.id, 'weapon2'); eq(s.weapon2.kills.length, 2, 'Hand: off-hand kills go on the off hand'); ok(!s.weapon.kills, 'Hand: and not on the main one'); }
+
 console.log(`${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);
