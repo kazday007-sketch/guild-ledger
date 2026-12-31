@@ -1,16 +1,17 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scapegrace animation lab</title>
-<meta name="claude:search" content="A playable animation test for a dungeon card game, made for phones. Drag swords and a potion onto living playing cards: skeletons crumble, a ghost burns away, a dragon tears out of its card, and a burned ledger page restores itself. Dark crypt look with engraved vintage cards.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scapegrace: one dungeon</title>
+<meta name="claude:search" content="A playable solo dungeon card game for phones, following the rules of Scoundrel. Take three of every four cards, fight monsters with a blade or bare hands, and empty a 44-card pile alive. Engraved vintage cards on a dark stone table, with a goat as the hero.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 html,body{margin:0;height:100%;background:#0d0a10;color:#efe3cc;overflow:hidden;font-family:Alegreya,Georgia,serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 body{display:flex;flex-direction:column;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#say{box-sizing:border-box;height:58px;padding:6px 16px 0;display:grid;place-items:center;text-align:center;font-size:min(18px,4.5vw);line-height:1.22;text-wrap:balance;transition:opacity .15s}#say b{color:#ffc58a;font-weight:400}
 #game{flex:1;min-height:0;position:relative;touch-action:none}#game canvas{display:block;margin:auto}
-#say{position:absolute;z-index:2;left:0;right:0;top:0;padding:10px 18px;text-align:center;font-size:18px;line-height:1.3;pointer-events:none;text-shadow:0 2px 6px #000,0 0 14px #000;transition:opacity .3s;text-wrap:balance}
-nav{display:flex;gap:6px;padding:8px;background:#0d0a10;justify-content:center}
-nav button{flex:1;max-width:150px;min-height:46px;border:1px solid #6a5640;border-radius:6px;background:#221a22;color:#efe3cc;font:600 19px Grenze,Georgia,serif;padding:0 4px}
-nav button[aria-pressed=true]{background:#7d1d1a;border-color:#d08a4a}nav button:focus-visible{outline:2px solid #ffb26b}
-#load{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:8px;padding:6px 10px 8px;justify-content:center}
+button{min-height:48px;border:1px solid #6a5640;border-radius:6px;background:#221a22;color:#efe3cc;font:600 20px Grenze,Georgia,serif;padding:0 14px}
+#flee{flex:1;max-width:340px;background:#5c1a18;border-color:#d08a4a}button:disabled{background:#1a161b!important;color:#9a8d7c;border-color:#3a322c!important}button:focus-visible{outline:2px solid #ffb26b}
+#end{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px;background:#0a060cd9;font-size:19px;line-height:1.35;text-wrap:balance}#end[hidden]{display:none}#end h1{font:600 48px/1.05 Grenze,Georgia,serif;margin:0}#end p{margin:0;max-width:20em}#end button{background:#7d1d1a;border-color:#d08a4a;min-width:200px;margin-top:8px}
 </style></head><body>
-<div id="game"><div id="say" role="status"></div><div id="load">Opening the crypt…</div></div>
-<nav><button data-go="fight">Fight</button><button data-go="dragon">Dragon</button><button data-go="ledger">Ledger</button><button data-sound aria-pressed="true">Sound</button></nav>
-<script src="phaser.min.js"></script><script src="lab.js"></script></body></html>
+<div id="say" role="status">Shuffling…</div>
+<div id="game"><div id="end" hidden></div></div>
+<nav><button id="flee" disabled>Flee this room</button><button id="new">New</button><button id="sound" aria-pressed="true">Sound on</button></nav>
+<script src="phaser.min.js"></script><script src="rules.js"></script><script src="lab.js"></script></body></html>
