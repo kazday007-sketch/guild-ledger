@@ -8,13 +8,27 @@ Scapegrace (called Guild Ledger before 1.20.0) uses a three-part version number,
 
 The version lives in `VERSION` near the top of the script in `src/ui.html`. It is shown at the bottom of every screen and sent with every run report, so feedback can be matched to the build that produced it.
 
-## 2.37.0
+## 2.39.0
 
 - **Every relic says what it does in plain words.** All relic text is rewritten to be short and concrete, with a real number where it helps ("Punching only hurts half as much (a 9 hits you for 4)"), and no jargon like "overkill", "interest cap" or "dulls" without saying what it means.
 - **Two relics replaced.** Rulebreaker (ignore Wildcard rules) is gone; **Sanguine Seal** (common) takes its place: between rooms, pay 3 health to cut this floor's target by 5, once a room, and a raise keeps the cut. Hourglass (undo) is gone; **Echo** (epic) takes its place: the first card you take in each room counts twice (a kill scores double, a potion heals double, a weapon is 3 stronger). A saved run holding Rulebreaker or Hourglass simply loses it.
 - **Executioner** now works on every kill of 12 or higher, bare-handed too. **Cleave**'s leftover weapon strength carries to your next fight even in the next room. **Unbreaking Edge** no longer throws new weapons away: each one melts into your blade for +1.
 - **Three relics reworked.** **Vampire Fang** heals half the value of a monster you punch to death (was 2), and is now rare. **Buckler** makes the first monster you fight in each room harmless, but that kill scores only half (was 2 less damage). **Lich's Ledger** pays interest with no limit after every room, not only at the end of the floor (was no cap, half dues and +1 a kill).
+- On upright phones, the tap menu says "Melt into your blade" for a weapon taken with Unbreaking Edge (it said "Throw away").
 - Simulator wins: cautious 29%, balanced 28%, greedy 26%.
+
+## 2.38.0
+
+- **Bigger cards on upright phones.** The room's 2 by 2 cards now fill the table: there are no buttons under them any more, so each card gets that space. When the table is short, the card's name sits on the foot of the picture so the picture can use the card's whole height. Nothing scrolls.
+- **Tap a card to choose what to do.** On an upright phone, tapping a card opens a small menu over the other row of cards with every way to play it in words: Fight with weapon, Fight bare-handed, Drink, Equip, plus Stash or Swap when a relic allows it. Each choice still shows its damage or healing, and the health bar previews the result. Tap outside the menu or Cancel to close it. The tutorial's first two steps say "tap the card and choose" on phones.
+- Laptops, desktops and sideways phones are unchanged.
+
+## 2.37.0
+
+- **The Dread Dragon makes an entrance.** Its floor opens in the dark: the music drops away, the ground rumbles, two huge footfalls shake the screen and shake grit down, a great winged shadow sweeps over you, then silence and two ember eyes open. It roars, a wall of fire pours out at you, and its card slams down out of the flames while its name burns in letter by letter. The first tap skips to the card, the next goes on.
+- **The Dragon's card is alive.** A new engraved boss card (drawn by Dude): the Dragon flies loops around it over its hoard, beating its wings, big and low across the front and small and far across the back, turning at the edges with its wingtips and tail swinging past the card. Every other loop it breathes fire as it passes, smoke curls from its jaws, embers drift up off the card, and the card's glow flickers like firelight. It shows on the table and in its entrance. The boss box, map and deck show the still card.
+- New sounds for it, all made in code like the rest: a rumble, a footfall, wings passing over, a roar and a rush of fire.
+- Built so other bosses can get their own entrance and living card by adding a recipe. With reduced motion turned on, the card stays still and nothing flies or burns.
 
 ## 2.36.0
 
