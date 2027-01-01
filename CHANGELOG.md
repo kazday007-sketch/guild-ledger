@@ -8,6 +8,16 @@ Scapegrace (called Guild Ledger before 1.20.0) uses a three-part version number,
 
 The version lives in `VERSION` near the top of the script in `src/ui.html`. It is shown at the bottom of every screen and sent with every run report, so feedback can be matched to the build that produced it.
 
+## 2.41.0
+
+Three looks for the whole game.
+
+- **Table, Ledger or Lantern.** Pick a look on the title screen or in the pause menu; the game remembers it. Table (a cloth card table, in each act's colour) is the default. Ledger is ink on paper. Lantern is the dungeon by lamplight.
+- Every screen follows the look: title, map, contracts, room, menus, pile, payout, relics, shop, forge, tips, win and lose. Flat surfaces and one clear main button replace the metal plates and wooden shelves.
+- **Numbers are printed on the cards.** No more circle around them, in the room, in your hand, and on the card that killed you.
+- Sharper card art and icons.
+- The pause menu's pages are bigger buttons, two to a row, on phones.
+
 ## 2.40.0
 
 - **Drag your cards (upright phones).** Pick a card up and drop it where it goes: a monster onto your weapon or your fists, a weapon onto your weapon spot, a potion onto your health or your fists. The places it can go light up, and the card tells you what will happen before you let go: "-2 health", "Swap your 7 for this 5", "Too big". Let go anywhere else and it goes back. Relic moves work the same way: the off hand (Twin Blades), the Stash Pouch, the pile (Blood Price), a potion onto your weapon spot (Alchemy Kit). If a drop could mean two things, it asks. Tapping a card still opens its menu.

@@ -1108,11 +1108,11 @@ main.solo:has(> .end) > details.lb { margin: 0; max-width: none; }
 .torn { position: relative; display: grid; justify-items: center; }
 .torn .stamp { top: 26px; left: 50%; margin-left: -66px; }
 @media (min-width: 621px) { /* the death panel steps left so the painted scene stays in view; everything scales with the window */
-  main.solo:has(> .end.dead) { --dw: clamp(330px, 50vw, 540px); --dp: clamp(14px, 3.4vh, 52px); --dg: clamp(4px, 1.4vh, 14px); grid-template-columns: calc(4vw + var(--dw) / 2) calc(var(--dw) / 2) minmax(0, 1fr); column-gap: 0; --z: 1; } /* the two bars sit under the panel, half its width each */
-  main.solo .end.dead { grid-template-columns: 1fr; width: calc(var(--dw) / var(--z)); zoom: var(--z); justify-self: start; margin-left: calc(4vw / var(--z)); padding: var(--dp) calc(var(--dp) * 1.1); row-gap: var(--dg); border-image: url(assets/ui/frame-dead.webp) 170 fill / clamp(30px, 8vh, 64px) stretch; }
+  main.solo:has(> .end.dead) { --dw: clamp(330px, 50vw, 540px); --dp: clamp(14px, 3.4vh, 52px); --dg: clamp(4px, 1.4vh, 14px); grid-template-columns: calc(var(--lead, 4vw) + var(--dw) / 2) calc(var(--dw) / 2) minmax(0, 1fr); column-gap: 0; --z: 1; } /* the two bars sit under the panel, half its width each */
+  main.solo .end.dead { grid-template-columns: 1fr; width: calc(var(--dw) / var(--z)); zoom: var(--z); justify-self: start; margin-left: calc(var(--lead, 4vw) / var(--z)); padding: var(--dp) calc(var(--dp) * 1.1); row-gap: var(--dg); border-image: url(assets/ui/frame-dead.webp) 170 fill / clamp(30px, 8vh, 64px) stretch; }
   main.solo:has(> .end.dead) > details { grid-column: 2; width: calc(var(--dw) / 2); max-width: none; margin: 0; box-sizing: border-box; }
-  main.solo:has(> .end.dead) > details:nth-of-type(1) { grid-column: 1; margin-left: 4vw; width: calc(var(--dw) / 2); }
-  main.solo:has(> .end.dead) > details[open] { grid-column: 1 / 3; width: var(--dw); margin-left: 4vw; }
+  main.solo:has(> .end.dead) > details:nth-of-type(1) { grid-column: 1; margin-left: var(--lead, 4vw); width: calc(var(--dw) / 2); }
+  main.solo:has(> .end.dead) > details[open] { grid-column: 1 / 3; width: var(--dw); margin-left: var(--lead, 4vw); }
   main.solo section.end.dead h2 { font-size: clamp(24px, 7vh, 56px); letter-spacing: .04em; }
   .end.dead .epitaph { font-size: clamp(14px, 2.9vh, 24px); }
   .end.dead .endform { border-top: 1px solid rgba(201,87,92,.35); padding-top: var(--dg); }
@@ -1572,7 +1572,7 @@ main.play .stage .shop .shelf .ware.relicware .desc { display: block; font-size:
 .deckbox button.chip:disabled { opacity: .45; cursor: default; }
 .recruits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .recruits button { display: grid; gap: 6px; justify-items: center; padding: 8px; }
-.recruits button img.rcard { width: 100%; max-width: 120px; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.recruits button .rcard { width: 100%; max-width: 120px; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
 .recruits button span { font-size: 14px; }
 .pickopt.trophy .pico { object-fit: cover; border-radius: 4px; }
 .card.vint.bosscard .art img { filter: drop-shadow(0 0 3px rgba(208,84,91,.95)) drop-shadow(0 0 14px rgba(208,84,91,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
@@ -1840,6 +1840,130 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 .guidehand { position: fixed; z-index: 30; width: 58px; margin: -6px 0 0 -26px; pointer-events: none; filter: drop-shadow(0 5px 6px rgba(0,0,0,.55)); }
 .redrop { position: fixed; z-index: 61; width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 65% 65% 38% 38%; background: #d3242a; pointer-events: none; }
 .pickbox { max-height: calc(100dvh - 40px); overflow-y: auto; box-sizing: border-box; }
+
+/* ---------- 2.41.0: looks ----------
+   Three looks for the whole game: the card table (cloth), the guild's ledger (paper) and the lantern-lit dungeon.
+   Each one is a handful of colours and a ground; everything here reads them, on every screen and size. */
+body[data-look] { --line2: #fff3; --good: #a5e8a8; --bad: #ffb199; --tagbg: #14100ce8; --tagink: #fff; --bone: var(--txt); --ash: var(--dim); --verdigris: var(--gold2); --line: var(--line2); color: var(--txt); }
+body[data-look] main { position: relative; z-index: 1; isolation: isolate; } .killer { isolation: isolate; }
+body[data-look]::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--ground); background-blend-mode: overlay, normal, normal; }
+body[data-look] { background: none !important; }
+html { background: #0d2a21; } html:has(body[data-look=ledger]) { background: #eee3c9; } html:has(body[data-look=lantern]) { background: #0b0a0c; } html:has([data-look=cloth] main:is([data-act=crypt], [data-act=training])) { background: #300d14; } html:has([data-look=cloth] main[data-act=vault]) { background: #0f1c38; }
+body[data-look] header h1 { color: var(--txt); text-shadow: none; } body[data-look] header .where { color: var(--dim); }
+/* the number is printed on the card: big, crisp, no plate */
+.cface { position: relative; display: block; container-type: size; width: 100%; height: 100%; } .cface > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+body[data-look] .chamber .card.vint .art { container-type: size; }
+body[data-look] .card.vint .rank, .cface .cnum { --cd: min(100cqw, 66.667cqh); display: block !important; position: absolute; z-index: 1; left: calc(50cqw - var(--cd) / 2 + var(--cd) * .055); top: calc(50cqh - var(--cd) * .75 + var(--cd) * .018); width: auto; height: auto; min-width: 0; margin: 0; padding: 0; background: none; box-shadow: none; filter: none; border-radius: 0; rotate: 0deg; font: 700 calc(var(--cd) * .195)/1 var(--num, Cinzel); letter-spacing: .01em; color: #1c1712; text-shadow: 0 0 .06em #f1e4c6, 0 0 .06em #f1e4c6, 0 0 .1em #f1e4c6; }
+body[data-look] .card.vint .rank .dg { display: none; } body[data-look] .card.vint .rank::before { content: attr(aria-label); } body[data-look] .card.vint:is(.weapon, .potion) .rank, .cface .cnum.red { color: #b0261c; } body[data-look] .card.hidden .rank { display: none !important; }
+body[data-look] .chamber button.pile > b { background: none; box-shadow: none; color: var(--txt); font: 700 19px/1 var(--num); right: auto; left: 50%; translate: -50% 0; bottom: -24px; padding: 0; z-index: 2; } body[data-look] .chamber button.pile { margin-bottom: 24px !important; }
+/* surfaces */
+body[data-look] :is(.shop, .stage .shop, .end, .end.dead, .payout, .pickview, .pausebox, .actmap .dues, details.rules, .settle, .pagebox) { background: var(--sheet); border: 1px solid var(--line2) !important; border-image: none !important; border-radius: 14px; box-shadow: 0 10px 34px var(--sh); }
+body[data-look] main.solo .end.dead { background: var(--sheet); } body[data-look] .end::before, body[data-look] .end::after { opacity: .5; }
+body[data-look] :is(.floor, .floor.next, .shop .ware, .shop .ware.relicware, .shop .ware.relicware.epic, .pickopt, .pickopt.epic, .shop .settle, .boss, .side .boss, .stage > .boss, .shop .boss, .pboss, .side .sidedues .warn, .warn, .runtrack .tact) { background: var(--item) !important; border: 1px solid var(--line2) !important; border-image: none !important; border-radius: 12px; filter: none; box-shadow: none; }
+body[data-look] :is(.floor.next, .pickopt.epic, .ware.relicware.epic) { border-color: var(--gold2) !important; box-shadow: inset 0 0 0 1px var(--gold2) !important; }
+body[data-look] :is(.floor, .ware, .pickopt, .shop, .end, .payout, .pickview, .pausebox, .boss, .warn, .pboss, details.rules, .actmap, .titlecard, .settle) :is(p, span, b, h2, li, .label, .desc, .ptext, .sdesc, .state, .muted, summary, td, th):not(.chip):not(.cnum):not(button *):not(.fnum) { color: inherit; text-shadow: none; }
+body[data-look] :is(.floor, .ware, .pickopt, .shop, .end, .payout, .pickview, .pausebox, .boss, .warn, .pboss, details.rules, .actmap, .titlecard, .settle, .contract.board) { color: var(--txt); text-shadow: none; }
+body[data-look] .pickopt :is(b, span, .ptext) { color: var(--txt) !important; text-shadow: none; } body[data-look] .pickopt .rtag { color: var(--dim) !important; border-color: var(--line2); } body[data-look] .pickopt.epic .rtag { color: var(--gold2) !important; }
+body[data-look] :is(.label, .muted, .sub):not(button *) { color: var(--dim) !important; } body[data-look] .price, body[data-look] .ptotal .num { color: var(--gold2) !important; } body[data-look] :is(.boss b, .boss .label, .pboss b) { color: var(--bad) !important; }
+body[data-look] .shop .ware::before, body[data-look] .shop .ware::after, body[data-look] .shelf > .label { background: none; } body[data-look] .shop .ware.sold::after { background: url(assets/ui/seal-sold.webp) center / contain no-repeat; }
+body[data-look] .shelf, body[data-look] .shopsign h2, body[data-look] .stage .contract.board, body[data-look] .contract.board, body[data-look] .floors::before { background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; } body[data-look] .shopsign h2 { color: var(--txt); text-shadow: none; }
+body[data-look] .shop .ware .tag { background: none !important; border: 0 !important; border-image: none !important; box-shadow: none; }
+body[data-look] .floor .state { background: none !important; color: var(--dim) !important; box-shadow: none; } body[data-look] .floor.next .state { color: var(--gold2) !important; }
+body[data-look] .shop .shelf::after { display: none; } body[data-look] .shop .shelf { padding: 6px 4px; }
+body[data-look] .plines { background: var(--item); border-radius: 12px; } body[data-look] .pline.carry, body[data-look] .payout .plines::after { color: var(--dim); } body[data-look] .pline b { color: var(--gold2) !important; } body[data-look] .pline.neg b, body[data-look] .short, body[data-look] .short b, body[data-look] .floor.bossfloor h3 { color: var(--bad) !important; } body[data-look] .pline.carry b { color: var(--txt) !important; }
+body[data-look] .pickopt::before { background: none; } body[data-look] .shop :is(.ware, .ware b, .ware .desc, .ware .sdesc):not(button *) { color: var(--txt) !important; text-shadow: none; } body[data-look] .shop .ware .tag, body[data-look] .shop .ware .price { color: var(--gold2) !important; }
+body[data-look] .relic { background: none; border: 1px solid var(--line2); border-image: none; border-radius: 9px; box-shadow: none; } body[data-look] .relic.empty { border: 1.5px dashed var(--line2); } body[data-look] .relic.empty > * { opacity: 0; }
+body[data-look] .chip { border-radius: 7px; } body[data-look] .kcard { border: 0; border-image: none; background: none; }
+body:is([data-look=cloth], [data-look=ledger]) #ambient { display: none; }
+body[data-look] .shopsign { background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; }
+body:is([data-look=cloth], [data-look=ledger]) main.solo:has(> .end.dead) { --lead: calc((100vw - 32px - var(--dw)) / 2); }
+body[data-look] main .stage .shop .shopexit, body[data-look] main .shop .shopexit { background: var(--sheet) !important; border: 0 !important; border-image: none !important; box-shadow: none !important; }
+body[data-look] .contract.board h2 { background: none !important; border: 0; box-shadow: none; color: var(--txt) !important; text-shadow: none; padding-left: 4px; }
+body[data-look] .ware.relicware .rtag { color: var(--dim) !important; } body[data-look] .ware.relicware.epic .rtag { color: var(--gold2) !important; }
+body[data-look] #tip { background: var(--sheet); border: 1px solid var(--line2); border-image: none; border-radius: 10px; color: var(--txt); box-shadow: 0 6px 20px var(--sh); } body[data-look] #tip :is(b, i) { color: var(--gold2); }
+body:is([data-look=cloth], [data-look=ledger]) main.title { grid-template-columns: minmax(0, 1fr); } body:is([data-look=cloth], [data-look=ledger]) .titlecard { justify-self: center !important; margin-inline: auto !important; }
+body[data-look] .log { background: var(--item); border: 1px solid var(--line2); border-radius: 12px; } body[data-look] .log p { color: var(--dim); border-color: var(--line2); } body[data-look] .log p:first-child { color: var(--txt); }
+body[data-look] .pagebox .ppage details.rules { background: none; border: 0 !important; border-radius: 0; box-shadow: none; }
+body[data-look] .hrun { border-color: var(--line2); }
+/* buttons: flat and quiet, with one solid button for the main thing to do */
+body[data-look] button:not(.link):not(.offer):not(.pickopt):not(.pile):not(.chip) { background: var(--btn); border: 1px solid var(--line2); border-image: none; border-radius: 9px; box-shadow: none; color: var(--txt); text-shadow: none; filter: none; }
+body[data-look] button:not(.link):not(.offer):not(.pickopt):not(.pile):not(.chip):disabled { opacity: .42; }
+body[data-look] button.primary:not(.link):not(.offer), body[data-look] button.primary:not(.link):not(.offer):hover:not(:disabled), body[data-look] .mode button[aria-pressed="true"]:not(.link) { background: var(--main) !important; border-color: transparent !important; color: var(--mainink) !important; } body[data-look] button.primary :is(b, span) { color: inherit; } body[data-look] button.primary::before, body[data-look] button.primary::after { display: none; }
+body[data-look] button.fatal:not(:disabled) { background: var(--blood2) !important; color: #fff !important; } body[data-look] button.link { color: var(--dim); } body[data-look] :focus-visible { outline-color: var(--gold2); }
+body[data-look] header button.pause { background: none !important; border: 0 !important; } body[data-look] header .pause img { filter: var(--iconf, none); }
+body[data-look] summary { color: var(--txt); } body[data-look] :is(textarea, input#pname) { background: var(--item); border: 1px solid var(--line2); border-image: none; color: var(--txt); } body[data-look] input[type=range] { accent-color: var(--main); }
+body[data-look] .pickbox { background: var(--sheet); border-color: var(--line2); }
+body[data-look] main.play:not(.handy) .side .coach { padding: 8px 14px; } body[data-look] .shelf + .shelf { border-top: 1px solid var(--line2) !important; padding-top: 8px; }
+/* the side column on wide screens */
+body[data-look] main:not(.handy) :is(.coach, .coach.hint, .coach.done, .status, .contract.paper) { background: var(--item) !important; border: 1px solid var(--line2) !important; border-image: none !important; border-radius: 12px; box-shadow: none; } body[data-look] main:not(.handy) .status .stat { background: none; }
+body[data-look] main:not(.handy) .coach :is(p, p b, p.sub, p.sub b, p.retort) { color: var(--txt); text-shadow: none; } body[data-look] main:not(.handy) .contract.paper :is(h2, span, .num) { color: var(--txt); text-shadow: none; } body[data-look] main:not(.handy) :is(.stat .num) { color: var(--txt); } body[data-look] main:not(.handy) section.chamber { background: none; border: 0; border-image: none; box-shadow: none; } body[data-look] main:not(.handy) .chamber-head { background: var(--item); }
+body[data-look] main:not(.handy) .slot { background: none; } body[data-look] main:not(.handy) .slot > .spot { display: block; position: absolute; inset: 4%; width: auto; height: auto; background: none; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--line2); } body[data-look] main:not(.handy) .slot:not(.under) { position: relative; }
+body[data-look] main:not(.handy) .card .name .face { color: var(--txt); text-shadow: none; }
+body[data-look] main:not(.handy) :is(.progress, .hpbar) { background: var(--track) !important; border-radius: 7px; border: 0; box-shadow: none; } body[data-look] main:not(.handy) .hpbar i { background: var(--blood2) !important; border-radius: 7px; } body[data-look] main:not(.handy) .progress i { background: var(--gold2) !important; border-radius: 7px; }
+body[data-look] .pip:not(.room) { background: none !important; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dim); } body[data-look] .pip.on:not(.room) { background: var(--blood2) !important; box-shadow: none; }
+/* paintings and boss entrances keep their own light text */
+body[data-look] :is(.intro, .bossintro, .bicard) { --txt: #f6ecd6; --bone: #f6ecd6; --dim: #d2c5aa; --ash: #d2c5aa; --bad: #f08a8f; color: #f6ecd6; }
+body[data-look] .contract.board .offer { --txt: #1d1813; --dim: #5d5140; --gold2: #8d6410; } body[data-look] .contract.board > h2, body[data-look] .contract.board > .label { background: none; color: var(--txt) !important; }
+body[data-look] .chip { box-shadow: none; }
+/* the choice of look: three swatches */
+.lookpick { display: flex; align-items: center; gap: 8px; justify-content: center; } .lookpick > span { width: 54px; text-align: left; } .titlecard .lookpick > span { display: none; }
+body[data-look] .lookpick button[data-setlook] { --s: #1d4d3b; --i: #f4ecd8; flex: 1 1 0; max-width: 112px; min-height: 44px; padding: 6px 4px; font: 600 15px/1.1 var(--body); background: var(--s) !important; color: var(--i) !important; border: 1px solid #0006 !important; box-shadow: inset 0 0 0 1px #fff3; } body[data-look] .lookpick button[data-setlook=ledger] { --s: #eee3c9; --i: #1d1813; } body[data-look] .lookpick button[data-setlook=lantern] { --s: radial-gradient(circle at 50% 40%, #6d4216, #120d0b 85%); --i: #ffdc9a; }
+body[data-look] .lookpick button[aria-pressed=true] { outline: 3px solid var(--gold2); outline-offset: 2px; }
+@media (max-height: 519px) { .titlecard .lookpick { display: none; } }
+@media (max-width: 899px) and (orientation: portrait) {
+body[data-look] .pausebox .prow { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-auto-columns: auto; } body[data-look] .pausebox .prow button { min-height: 44px; font-size: 16px; }
+body[data-look] main.play.handy .chamber .pile > b { font-size: 18px; right: auto; bottom: -22px; }
+/* the room on upright phones: one surface, no boxes, big numbers */
+body[data-look] main.handy { --bone: var(--txt); --ash: var(--dim); color: var(--txt); }
+body[data-look] main.handy header .emblem { filter: none; } body[data-look] main.handy header .where { color: var(--dim); } body[data-look] main.handy header .where .crest { display: none; }
+body[data-look] main.handy header .pause { background: none; border-image: none; border: 0; box-shadow: none; } body[data-look] main.handy header .pause img { filter: var(--iconf, none); }
+body[data-look] main.handy .side .coach, body[data-look] main.handy .side .coach.goalonly { background: none; border: 0; border-image: none; box-shadow: none; padding: 4px 8px 6px; min-height: 48px; align-content: center; }
+body[data-look] main.handy .side .coach :is(p, p b, p.sub, .label, p.retort) { color: var(--txt); text-shadow: none; } body[data-look] main.handy .side .coach p { text-wrap: balance; text-align: center; } body[data-look] main.handy .side .coach .link { color: var(--dim); justify-self: center; }
+body[data-look] main.handy .side .coach.goalonly { display: none; } body[data-look] main.handy .side .coach::before, body[data-look] main.handy .side .coach::after { display: none; }
+body[data-look] main.handy .side .contract.paper { background: none; border: 0; border-image: none; box-shadow: none; padding: 2px 8px !important; } body[data-look] main.handy .side .contract.paper :is(h2, span, .num, .muted, .pts) { color: var(--txt); text-shadow: none; } body[data-look] main.handy .side .contract.paper h2 { font-size: 0; gap: 0; } body[data-look] main.handy .side .contract.paper .price, body[data-look] main.handy .hand .gold .num { color: var(--gold2); }
+body[data-look] main.handy .side .contract .seals img { width: 26px; height: 26px; }
+body[data-look] main.handy :is(.progress, .hpbar) { height: 10px !important; background: var(--track) !important; border-radius: 5px; box-shadow: none; border: 0; overflow: hidden; } body[data-look] main.handy .progress i { background: var(--gold2) !important; border-radius: 5px; } body[data-look] main.handy .hpbar i { background: var(--blood2) !important; border-radius: 5px; } body[data-look] main.handy .hand .hpbar { height: 14px !important; border-radius: 7px; } body[data-look] main.handy .hpbar :is(.loss, .gain, .chip) { top: 0; bottom: 0; }
+body[data-look] main.handy .side .boss { background: none; border: 0; border-image: none; box-shadow: none; filter: none; padding: 2px 8px; } body[data-look] main.handy .side .boss :is(p, span, div) { color: var(--txt); } body[data-look] main.handy .side .boss b { color: var(--bad); text-shadow: none; }
+body[data-look] main.handy section.chamber { background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; padding: 4px 0 !important; } body[data-look] main.handy section.chamber::before, body[data-look] main.handy section.chamber::after { display: none !important; }
+body[data-look] main.handy .chamber-head { background: none !important; flex-basis: 64px !important; padding-inline: 0 !important; } body[data-look] main.handy .chamber-title h2, body[data-look] main.handy .chamber-title h2 .muted { color: var(--txt); text-shadow: none; }
+body[data-look] main.handy .chamber-actions button { background: none; border: 0; border-image: none; box-shadow: none; color: var(--txt); text-shadow: none; } body[data-look] main.handy .chamber-actions .bi { display: block !important; width: 34px; height: 34px; filter: none; } body[data-look] main.handy .chamber-actions button:disabled { opacity: .35; filter: none; }
+body[data-look] main.handy { position: relative; z-index: 1; }
+body[data-look] main.handy .slot, body[data-look] main.handy .slot.under { background: none; } body[data-look] main.handy .slot > .spot { display: block; position: absolute; inset: 4%; width: auto; height: auto; background: none; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--line2); }
+body[data-look] main.handy .slot:not(.under) { position: relative; }
+body[data-look] main.handy .room > .card .art img { filter: var(--cardf, none); } body[data-look] main.handy .room > .card .art { filter: drop-shadow(0 2px 2px var(--sh)) drop-shadow(0 9px 10px var(--sh)); animation: none !important; }
+body[data-look] main.handy .room > .card .name .face { display: none !important; }
+body[data-look] main.handy .room > .card.vint .name { bottom: -7px !important; } 
+body[data-look] .handy .card .cost { display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px 4px 8px; border-radius: 20px; background: var(--tagbg); color: var(--bad); box-shadow: 0 2px 5px var(--sh); font: 700 calc(20px * var(--ts))/1 var(--num); } body[data-look] .handy .card .cost.free { color: var(--tagink); } body[data-look] .handy .card .cost.good { color: var(--good); } body[data-look] .handy .card .cost.none { color: #9b9286; } body[data-look] .handy .card .cost.dead { background: var(--blood2); color: #fff; }
+.ci { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ci .f { fill: currentColor; }
+body[data-look] main.handy .relic, body[data-look] main.handy .pouch { background: none; border: 0; box-shadow: none; } body[data-look] main.handy .pouch { box-shadow: inset 0 0 0 1.5px var(--line2); } body[data-look] main.handy .belt :is(.peek, .peek b) { color: var(--txt) !important; }
+body[data-look] .hand .hz { background: none; box-shadow: none; padding-top: 2px; } body[data-look] .hand .hz.you::before { content: ''; position: absolute; left: -4px; top: 24%; bottom: 12%; width: 1.5px; background: var(--line2); }
+body[data-look] .hand .hz .hlab { color: var(--txt); font-size: calc(15px * var(--ts)); } body[data-look] .hand .hz.blade .hlab { text-align: left; padding-left: 4px; } body[data-look] .hand .num, body[data-look] .hand .num .muted, body[data-look] .hand .dues { color: var(--txt); font-family: var(--num); } body[data-look] .hand .stat.hp .num { font-size: 22px; } body[data-look] .hand .dues.short, body[data-look] .hand .dues.short b { color: var(--bad); }
+body[data-look] .hand .dues, body[data-look] .hand .dues b { font-family: Alegreya, Georgia, serif !important; }
+body[data-look] .hand .pip { border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px var(--dim); border: 0; } body[data-look] .hand .pip.on { background: var(--blood2); box-shadow: none; }
+body[data-look] .handy .tut-focus:not(.card) { outline: 0; box-shadow: none; animation: none; } body[data-look] .handy .hz.tut-focus { box-shadow: inset 0 0 0 2px var(--gold2); } body[data-look] .handy [data-flee].tut-focus { box-shadow: 0 0 0 2px var(--gold2); border-radius: 8px; }
+body[data-look] .hcard.slain::after, body[data-look] .dragghost.slain::after { height: 4px; background: var(--blood2); }
+}
+/* A. Card table: green cloth, one lamp, bone lettering */
+body[data-look=cloth] { --txt: #f4ecd8; --dim: #b9c4ae; --gold2: #f0c665; --blood2: #d63a2d; --track: #0b1f1899; --sh: #04140e99; --idxbg: #f0e4c4; --idxsh: 0 2px 4px #0006, inset 0 0 0 1.5px #1c171233; --num: Cinzel, Georgia, serif; }
+body[data-look=cloth] { --base: #0d2a21; --ground: url(assets/ui/cloth.webp) 0 0 / 256px, radial-gradient(ellipse 95% 62% at 56% 46%, #2f6d53 0, #1d4d3b 48%, #0d2a21 100%); }
+body[data-look=cloth]:has(main:is([data-act=crypt], [data-act=training])) { --base: #300d14; --ground: url(assets/ui/cloth.webp) 0 0 / 256px, radial-gradient(ellipse 95% 62% at 56% 46%, #8a2e32 0, #611d25 48%, #300d14 100%); --dim: #d8b3a8; --track: #22070c99; --sh: #1b040899; --blood2: #f0563f; }
+body[data-look=cloth]:has(main[data-act=vault]) { --base: #0f1c38; --ground: url(assets/ui/cloth.webp) 0 0 / 256px, radial-gradient(ellipse 95% 62% at 56% 46%, #35558a 0, #223a66 48%, #0f1c38 100%); --dim: #b4c0d8; --track: #08112599; --sh: #04081899; }
+/* B. The ledger: ink on paper, one red */
+body[data-look=ledger] { --txt: #1d1813; --dim: #6f6455; --gold2: #8d6410; --blood2: #c22a1b; --track: #1d181322; --sh: #3a2a1444; --line2: #1d181344; --bad: #c22a1b; --good: #1f6b34; --tagbg: #1d1813; --tagink: #fff; --idxbg: #fffaf0; --idxsh: 0 1px 3px #3a2a1466, inset 0 0 0 1.5px #1d1813; --num: Alegreya, Georgia, serif; --cardf: brightness(1.09) contrast(1.1) saturate(.8); --iconf: brightness(.35); }
+body[data-look=ledger] { --base: #eee3c9; --ground: repeating-linear-gradient(#0000 0 27px, #5a7d8e2b 27px 28px), url(assets/ui/paper.webp) 0 0 / 512px, #eee3c9; } body[data-look=ledger]::before { background-blend-mode: normal; }
+body[data-look=ledger] .handy .card .cost { color: #ffb3a2; } body[data-look=ledger] .handy .card .cost.good { color: #b4efb5; } body[data-look=ledger] .handy .card .cost.free { color: #fff; } body[data-look=ledger] #grain { opacity: 0; } body[data-look=ledger] .hz .hlab { color: var(--txt); } body[data-look=ledger] .hz.can .hlab { color: #1d1813; } body[data-look=ledger] .hand .hz.hot, body[data-look=ledger] .pouch.hot { background: #e6a63c55 !important; box-shadow: inset 0 0 0 3px #b9770b !important; } body[data-look=ledger] .hz.can, body[data-look=ledger] .pouch.can { box-shadow: inset 0 0 0 2px #1d1813 !important; } body[data-look=ledger] .hz.no { box-shadow: inset 0 0 0 2px #c22a1b !important; } body[data-look=ledger] .hz.no .hlab { color: #c22a1b; }
+body[data-look=ledger] .floatnum { text-shadow: 0 0 6px #fff, 0 0 2px #fff; } body[data-look=ledger] .floatnum.dmg { color: #c22a1b; } body[data-look=ledger] .floatnum.heal { color: #1f6b34; } body[data-look=ledger] .floatnum:is(.gold, .pts, .relic) { color: #7a5408; } body[data-look=ledger] .hempty img { filter: brightness(.2); }
+/* C. By lantern: today's dungeon, but dark, with the light only on the cards */
+body[data-look=lantern] { --txt: #efe4cd; --dim: #9c927f; --gold2: #ffc45e; --blood2: #e0412f; --track: #ffffff1c; --sh: #000c; --line2: #ffffff24; --idxbg: #f3dfae; --idxsh: 0 2px 5px #000a, 0 0 12px #ffb65055; --num: "Grenze Gotisch", Alegreya, serif; --cardf: saturate(1.08) contrast(1.05); --base: #0b0a0c; --ground: #0b0a0c; }
+body[data-look=lantern] #scene { opacity: 1; } body[data-look=lantern] #scene::after { background: radial-gradient(ellipse 95% 50% at 58% 46%, #8a4d1688 0, #2a180cb8 50%, #0b0a0cee 82%); } body[data-look=lantern] #dust { opacity: 1; }
+body[data-look=lantern] main.handy section.chamber { background: radial-gradient(ellipse 72% 62% at 58% 48%, #ffb6506b 0, #ff9a3026 55%, #0000 80%) !important; } body[data-look=lantern] .handy .card .cost { font-size: calc(24px * var(--ts)); }
+/* what the rest of the game reads from each look */
+body[data-look=cloth] { --sheet: #15382c; --item: #0000002e; --btn: #ffffff14; --main: #ecc05c; --mainink: #23180a; }
+body[data-look=cloth]:has(main:is([data-act=crypt], [data-act=training])) { --sheet: #471720; } body[data-look=cloth]:has(main[data-act=vault]) { --sheet: #182a4b; }
+body[data-look=ledger] { --sheet: #fbf5e6; --item: #fffaf0; --btn: #1d18130f; --main: #1d1813; --mainink: #fff7e6; }
+body[data-look=lantern] { --sheet: #1a130dF5; --item: #ffd9940d; --btn: #ffd99417; --main: #f0ab45; --mainink: #1d1106; }
+body:is([data-look=cloth], [data-look=ledger]) :is(#scene, #ambient, #dust) { display: none; } /* not just see-through: a hidden painting's filter blanked the page on the lost screen */ body[data-look=ledger] #grain { opacity: 0; }
+body[data-look=ledger] #danger { opacity: 0 !important; }
 </style>
 
 <div id="scene" aria-hidden="true"></div>
@@ -2777,7 +2901,7 @@ main.play .stage .chamber:not(.preview) .card.vint .acts:has(> :nth-child(3)) .h
 const E = window.Engine;
 // Semantic version: MAJOR = overhaul or redesign, MINOR = update, PATCH = bug fix. Bump it in every change and add a CHANGELOG.md entry.
 // Runs from before versioning carry the old tags 'v3' (first public playtest) and 'v4'.
-const VERSION = '2.40.0';
+const VERSION = '2.41.0';
 // Web build only: where run reports go (a Google Form). Empty in the Claude-hosted build.
 const REPORT = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScAulcyNeUuIkKvoNN67TcOBPP4DqzCyN0W5lsdEM4vQ-SZ4w/formResponse", "entry": "entry.1553952563"};
 const BOARD_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUVN5ytJFkGg9NFstRvqxNMD3CIX85ApjWW1Hc8mw0DPSgz31VPmJhZ07FcwhStCdDALGtq5ZI2L8r/pub?gid=1200368070&single=true&output=csv"; // the Sheet's published Leaderboard tab; empty hides the board
@@ -3490,6 +3614,12 @@ const store = {
 let seenHints = store.get('hints', {});
 // Text size, set in the pause menu: scales card names and the numbers you play by (see --ts in the stylesheet).
 const TEXT_SIZES = { s: ['Small', 1], m: ['Medium', 1.15], l: ['Large', 1.35], xl: ['Extra large', 1.6] };
+// The look of the whole game: the card table unless you pick another (title screen or pause menu).
+const LOOKS = { cloth: 'Table', ledger: 'Ledger', lantern: 'Lantern' };
+let look = LOOKS[store.get('look', '')] ? store.get('look', '') : 'cloth';
+function setLook(k) { look = LOOKS[k] ? k : 'cloth'; document.body.dataset.look = look; }
+setLook(look);
+const lookPick = () => `<div class="lookpick" role="group" aria-label="Look"><span>Look</span>${Object.entries(LOOKS).map(([k, n]) => `<button data-setlook="${k}" aria-pressed="${k === look}">${n}</button>`).join('')}</div>`;
 let textSize = TEXT_SIZES[store.get('textsize', 'm')] ? store.get('textsize', 'm') : 'm';
 const applyTextSize = () => document.documentElement.style.setProperty('--ts', TEXT_SIZES[textSize][1]);
 applyTextSize();
@@ -4078,11 +4208,13 @@ function statusHTML() {
 // The weapon you hold, with the monsters it has killed laid over it (the last one is as high as it still reaches), your
 // off hand if you have one, and your fists. Each place is somewhere to drop a card: see "dragging" further down.
 const app0Handy = () => !!(s && s.phase === 'room' && !titleOn && introStep == null && !mapView && phoneUp());
+// A card's picture with its number printed on it, for everywhere a card isn't lying in the room.
+const cardFace = c => `<span class="cface">${img(cardArt(c))}<b class="cnum ${c.kind === 'monster' ? '' : 'red'}">${c.v}</b></span>`;
 const heldCard = w => w.card || { kind: 'weapon', v: w.v, suit: '♦' };
 function handPile(w) {
   if (!w) return `<div class="hcards"><span class="hempty">${img('icons/hit-weapon.webp')}</span></div>`;
-  const k = w.kills || [], one = (c, i, extra = '', cls = '') => `<div class="hcard ${cls}" style="--i:${i};--n:${k.length};--r:${((i * 37) % 5 - 2) * .7}deg">${img(cardArt(c))}${extra}</div>`;
-  return `<div class="hcards">${one(heldCard(w), 0, `<b class="plate">${w.v}</b>`, 'held')}${k.map((c, i) => one(c, i + 1, '', 'slain')).join('')}</div>`;
+  const k = w.kills || [], one = (c, i, extra = '', cls = '') => `<div class="hcard ${cls}" style="--i:${i};--n:${k.length};--r:${((i * 37) % 5 - 2) * .7}deg">${cardFace(cls === 'held' ? { ...c, v: w.v } : c)}${extra}</div>`;
+  return `<div class="hcards">${one(heldCard(w), 0, '', 'held')}${k.map((c, i) => one(c, i + 1, '', 'slain')).join('')}</div>`;
 }
 const reachText = (w, reach) => !w ? 'No weapon' : reach == null ? (w.kills && w.kills.length ? 'Never dulls' : 'Fresh: hits anything') : `Hits ${reach} or lower`;
 function handHTML() {
@@ -4101,15 +4233,20 @@ function handHTML() {
 function pouchHTML() {
   if (!s.relics.includes('stash') && !s.stash) return '';
   const c = s.stash; if (!c) return `<div class="pouch" data-zone="pouch"${tipAttr('Stash Pouch', 'Empty. Drag a card here to keep it for a later room on this floor.')}>${relicIcon('stash')}</div>`;
-  return `<div class="stashbox pouch" data-zone="pouch" data-stashed="${c.id}" role="button" aria-label="Stashed: ${cardName(c)} ${c.v}">${img(cardArt(c))}<span class="sacts">${cardActs(c, 'sact')}</span></div>`;
+  return `<div class="stashbox pouch" data-zone="pouch" data-stashed="${c.id}" role="button" aria-label="Stashed: ${cardName(c)} ${c.v}">${cardFace(c)}<span class="sacts">${cardActs(c, 'sact')}</span></div>`;
 }
 // What a card would cost you, on the card itself: the cheapest way to fight it, or what a potion gives.
+const COST_ICONS = {
+  weapon: '<path d="M20 3l1 4-11 11-4-4L17 3zM4 13l7 7M7 17l-4 4" />',
+  bare: '<path d="M6 11V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 3 2v3c0 5-3 7-8 7s-7-3-8-6l-1-3c0-2 2-2 3-1l3 3" />',
+  heal: '<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z" class="f" />',
+};
+const costIcon = k => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${COST_ICONS[k]}</svg>`;
 function costTag(c) {
-  const ms = E.modes(s, c);
-  if (c.kind === 'potion') { const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return `<span class="cost ${h ? 'good' : 'none'}">${h ? `Heals ${h}` : s.hp >= s.maxHp && !s.potionUsed ? 'Full health' : 'No healing'}</span>`; }
+  if (c.kind === 'potion') { const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return `<span class="cost ${h ? 'good' : 'none'}" aria-label="Heals ${h}">${costIcon('heal')}<b>+${h}</b></span>`; }
   if (c.kind !== 'monster') return '';
-  const best = ms.filter(m => m !== 'drink').map(m => ({ m, d: fightCost(c, m) })).sort((a, b) => a.d - b.d)[0], dead = best.d >= s.hp && !E.safeFloor(s);
-  return `<span class="cost ${dead ? 'dead' : best.d ? '' : 'free'}">${dead ? 'Kills you' : best.d ? `${best.m === 'bare' ? 'Fists' : 'Weapon'} −${best.d}` : 'No damage'}</span>`;
+  const b = E.modes(s, c).filter(m => m !== 'drink').map(m => ({ m, d: fightCost(c, m) })).sort((x, y) => x.d - y.d)[0], dead = b.d >= s.hp && !E.safeFloor(s);
+  return `<span class="cost ${dead ? 'dead' : b.d ? '' : 'free'}" aria-label="${b.m === 'bare' ? 'Fists' : 'Weapon'}: lose ${b.d}">${costIcon(b.m === 'bare' ? 'bare' : 'weapon')}<b>${dead ? 'Dead' : b.d ? '−' + b.d : '0'}</b></span>`;
 }
 const fightCost = (c, mode) => E.monsterDamage(mode === 'weapon2' ? { ...s, weapon: s.weapon2 } : s, c, mode === 'weapon' || mode === 'weapon2');
 const bossCard = (b, label) => `<div class="boss"${tipAttr(b.name, b.rule)}>${bossImg(b)}<div class="who"><span class="label">${label}</span><b>${b.name}</b><span>${b.rule}</span></div></div>`;
@@ -4283,7 +4420,7 @@ function endHTML() {
   else {
     const ep = epitaph();
     const pic = ep.kind === 'dead'
-      ? `<div class="grave">${ep.card ? `<div class="killer ${ep.card.v >= 15 ? 'elite' : ''}"><div class="kcard">${img(cardArt(ep.card), '', cardName(ep.card))}</div><span class="rank" aria-hidden="true">${digits(ep.card.v)}</span>${img('fx/slash.webp', 'claw')}</div>` : ''}${img('ui/end-died.webp', 'endart')}</div>`
+      ? `<div class="grave">${ep.card ? `<div class="killer ${ep.card.v >= 15 ? 'elite' : ''}"><div class="kcard">${cardFace(ep.card)}</div>${img('fx/slash.webp', 'claw')}</div>` : ''}${img('ui/end-died.webp', 'endart')}</div>`
       : `<div class="torn">${stamp('strike', key)}${img('ui/end-revoked.webp', 'endart', 'Your license, torn')}</div>`;
     top = `<div class="endsum">${pic}<span class="label ending">${ep.kind === 'dead' ? 'Here lies an adventurer' : 'By order of the guild'}</span><h2>${esc(ep.title)}</h2>
       <p class="epitaph">${esc(ep.line)}</p>${tally}${eng}</div>`;
@@ -4504,7 +4641,7 @@ function deckHTML() {
   }
   if (deckOpen === 'recruit') { // Recruit: one of three cards joins the dungeon
     const offers = (s.shop.recruit || []).map((o, i) => { const c = E.recruitCost(o);
-      return `<button data-recruit="${i}" ${s.gold < c ? 'disabled' : ''}>${img(cardArt(o), 'rcard', `${o.v} ${o.kind}`)}<span>${o.v} ${o.kind} · <b class="num price">${c}</b> gold</span></button>`; }).join('');
+      return `<button data-recruit="${i}" ${s.gold < c ? 'disabled' : ''}><span class="rcard">${cardFace(o)}</span><span>${o.v} ${o.kind} · <b class="num price">${c}</b> gold</span></button>`; }).join('');
     return `<div class="overlay" role="dialog" aria-modal="true" aria-label="Recruit"><section class="pausebox deckbox"><h2>Recruit</h2>
     <p class="muted">One of these joins the dungeon for the rest of the run. One per shop.</p><div class="recruits">${offers}</div>
     <button class="primary" data-deckclose>Not now</button></section></div>`;
@@ -4539,6 +4676,7 @@ function pauseHTML() {
   <label class="volume"><span>Sounds</span><input type="range" min="0" max="100" step="5" value="${Math.round(SFX.volume * 100)}" data-volume aria-label="Sound volume"></label>
   <label class="volume"><span>Music</span><input type="range" min="0" max="100" step="5" value="${Math.round(SFX.musicVolume * 100)}" data-musicvol aria-label="Music volume"></label>
   <div class="textsize"><span>Text</span><div class="mode" role="group" aria-label="Text size">${Object.entries(TEXT_SIZES).map(([k, [name]]) => `<button data-textsize="${k}" aria-pressed="${k === textSize}" aria-label="${name}" title="${name}">${k.toUpperCase()}</button>`).join('')}</div></div>
+  ${lookPick()}
   <p class="muted">${rec ? runModeName(rec) + (rec.daily ? ' ' + dailyLabel(rec.daily) : '') : MODES[gameMode()]} · <span class="mutenote">${SFX.muted ? 'Muted · M to unmute' : 'M mutes'}</span> · v${VERSION}</p>${syncNote()}</section></div>`;
 }
 document.addEventListener('keydown', e => {
@@ -4568,6 +4706,7 @@ function renderTitle() {
     ${modes}
     <div class="playrow">${saved ? `<button class="primary play" data-continue${tipAttr('Continue', `Pick up your run where you left it: floor ${saved.s.floor + 1}, ${runModeName(saved.rec)}.`)}>Continue</button><button class="play newrun" data-play${tipAttr('New run', 'Start over. Your saved run ends.')}>New run</button>`
       : `<button class="primary play" data-play${tipAttr('Play', 'Your first Guided start run teaches you as you play.')}>Play</button>`}${dailyButton(saved)}</div>
+    ${lookPick()}
     <div class="tboards">${boardHTML()}${store.get('history', []).length ? historyHTML() : ''}</div>
     ${syncNote()}<p class="muted version"><button class="link soundtoggle" data-soundtoggle>${SFX.muted ? 'Sound off' : 'Sound on'}</button> · v${VERSION}</p>
   </section>`;
@@ -5000,7 +5139,7 @@ function liftCard() {
   if (guideEl) guideEl.style.visibility = 'hidden';
   const d = drag, r = d.el.getBoundingClientRect(), w = Math.max(96, Math.min(r.width, r.height * 2 / 3)), g = document.createElement('div');
   clearTimeout(holdTimer); holdAt = null; hideTip(); swallowUntil = 0; closePicker(); clearPreview();
-  g.className = 'dragghost'; g.style.width = w + 'px'; g.style.height = w * 1.5 + 'px'; g.innerHTML = img(cardArt(d.c)) + (d.c.base != null || !isVintage(d.c) || d.c.v > 14 ? `<b class="plate">${d.c.v}</b>` : '') + '<span class="says"></span>';
+  g.className = 'dragghost'; g.style.width = w + 'px'; g.style.height = w * 1.5 + 'px'; g.innerHTML = cardFace(d.c) + '<span class="says"></span>';
   document.body.appendChild(g); Object.assign(d, { g, w, h: w * 1.5, gx: r.left + r.width / 2, gy: r.top + r.height / 2, rot: 0, k: 1.05 });
   d.el.classList.add('lifted'); app.classList.add('dragging'); SFX.play('flip', { gain: .3, rate: 1.3 }); shortBuzz(8);
   for (const k in d.plays) zones(k).forEach(z => { z.classList.add('can'); const say = d.plays[k].map(b => playSays(b, d.c)), lab = z.querySelector('.hlab'), t = say[0] + (say.length > 1 ? ` / ${say[1].replace(' health', '')}` : ''); if (lab) lab.textContent = t; else if (k === 'pile') z.dataset.say = t; });
@@ -5129,6 +5268,7 @@ app.addEventListener('click', async e => {
   if ('deck' in d) { deckOpen = true; render(); return; }
   if ('deckclose' in d) { deckOpen = false; render(); return; }
   if ('resume' in d) { paused = false; render(); return; }
+  if (d.setlook) { setLook(d.setlook); store.set('look', look); render(); return; }
   if (d.textsize) { textSize = d.textsize; store.set('textsize', textSize); applyTextSize(); render(); return; }
   if ('map' in d) { mapView = 'pause'; render(); return; }
   if (d.choose || 'skip' in d) {
