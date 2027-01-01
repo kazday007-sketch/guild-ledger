@@ -27,21 +27,21 @@
   // a rule for the floor, a stalker (hides in the pile and haunts every room until you kill it), and a trick.
   // `v` is the boss card's value in its own act; it grows by 2 for every act later than that. {v} in a rule is that value.
   const BOSSES = {
-    warden: { name: 'The Warden', type: 'fight', act: 0, v: 11, rule: 'Waits in the last room as a {v}, and you can\'t flee him. Fleeing earlier costs 4 health.' },
-    goblinking: { name: 'The Goblin King', type: 'stalker', act: 0, v: 13, rule: 'Hides in the pile as a {v} and steals 5 gold every room. Kill him to get double back.' },
-    jailer: { name: 'The Jailer', type: 'rule', act: 0, rule: 'You can flee only once on this floor.' },
-    mummy: { name: 'The Mummy', type: 'rule', act: 0, rule: 'Every weapon you equip this floor is 3 weaker.' },
-    banshee: { name: 'The Banshee', type: 'trick', act: 0, rule: 'Two cards in every room are face down until you take another card.' },
-    vampire: { name: 'The Vampire Lord', type: 'fight', act: 1, v: 15, rule: 'Waits in the last room as a {v}. Every potion you drink this floor makes him 2 stronger.' },
-    broodmother: { name: 'The Broodmother', type: 'stalker', act: 1, v: 14, rule: 'Hides in the pile as a {v}. Until she dies, every room gets a spiderling you must kill before you leave.' },
-    hag: { name: 'The Plague Hag', type: 'rule', act: 1, rule: 'Potions heal half, and every new room costs 1 health.' },
-    skeletonking: { name: 'The Skeleton King', type: 'fight', act: 1, v: 14, rule: 'Waits in the last room as a {v}. Kill him and he rises once more, at half strength.' },
-    golem: { name: 'The Bone Golem', type: 'rule', act: 1, rule: 'Weapons dull faster: after a kill, they only hit monsters 3 lower.' },
-    dragon: { name: 'The Dread Dragon', type: 'fight', act: 2, v: 20, rule: 'Waits in the last room as a {v}. Its breath weakens your weapon by 1 every room.' },
-    horror: { name: 'The Dungeon Horror', type: 'stalker', act: 2, v: 17, rule: 'Hides in the pile as a {v}. Until it dies, every room\'s new monsters are 2 stronger than the last.' },
-    lich: { name: 'The Lich Auditor', type: 'trick', act: 2, rule: 'Only Reckless contracts, and a missed one costs two strikes.' },
-    troll: { name: 'The Cave Troll', type: 'fight', act: 2, v: 18, rule: 'Waits in the last room as a {v}. Its hide takes 3 off your weapon.' },
-    wyrm: { name: 'The Forest Wyrm', type: 'stalker', act: 2, v: 16, rule: 'Hides in the pile as a {v}. Every room it lives costs you 3 max health, back only if you kill it.' },
+    warden: { name: 'The Warden', type: 'fight', act: 0, v: 11, rule: 'Waits last as a {v}. Can\'t be fled. Fleeing earlier costs 4 health.' },
+    goblinking: { name: 'The Goblin King', type: 'stalker', act: 0, v: 13, rule: 'Hides as a {v}. Steals 5 gold a room. Kill him for double.' },
+    jailer: { name: 'The Jailer', type: 'rule', act: 0, rule: 'You can flee only once this floor.' },
+    mummy: { name: 'The Mummy', type: 'rule', act: 0, rule: 'Weapons you equip are 3 weaker.' },
+    banshee: { name: 'The Banshee', type: 'trick', act: 0, rule: 'Two cards stay face down until you take one.' },
+    vampire: { name: 'The Vampire Lord', type: 'fight', act: 1, v: 15, rule: 'Waits last as a {v}. Each potion makes him 2 stronger.' },
+    broodmother: { name: 'The Broodmother', type: 'stalker', act: 1, v: 14, rule: 'Hides as a {v}. Every room adds a spiderling to kill.' },
+    hag: { name: 'The Plague Hag', type: 'rule', act: 1, rule: 'Potions heal half. Each new room costs 1 health.' },
+    skeletonking: { name: 'The Skeleton King', type: 'fight', act: 1, v: 14, rule: 'Waits last as a {v}. Rises once more at half strength.' },
+    golem: { name: 'The Bone Golem', type: 'rule', act: 1, rule: 'After a kill, weapons only hit 3 lower.' },
+    dragon: { name: 'The Dread Dragon', type: 'fight', act: 2, v: 20, rule: 'Waits last as a {v}. Its breath weakens your weapon every room.' },
+    horror: { name: 'The Dungeon Horror', type: 'stalker', act: 2, v: 17, rule: 'Hides as a {v}. Every room\'s monsters grow 2 stronger.' },
+    lich: { name: 'The Lich Auditor', type: 'trick', act: 2, rule: 'Reckless contracts only. A miss is two strikes.' },
+    troll: { name: 'The Cave Troll', type: 'fight', act: 2, v: 18, rule: 'Waits last as a {v}. Takes 3 off your weapon.' },
+    wyrm: { name: 'The Forest Wyrm', type: 'stalker', act: 2, v: 16, rule: 'Hides as a {v}. Each room costs 3 max health until it dies.' },
   };
   const BOSS_TYPES = { fight: 'Boss fight', rule: 'Boss rule', stalker: 'Stalker', trick: 'Trick' };
   const isBossFloor = f => f % 3 === 2;
@@ -76,49 +76,49 @@
   const R = (name, rarity, text) => ({ name, rarity, text });
   const RELICS = {
     // weapons
-    executioner: R('Executioner', 'rare', 'Weapon kills of monsters 12 and up count half again as many points.'),
-    twinblades: R('Twin Blades', 'rare', 'Hold two weapons and choose which one to fight with. A third pushes out the older one.'),
-    cleave: R('Cleave', 'rare', 'When your weapon beats a monster by 3 or more, the extra comes off the next fight in the room.'),
-    glassblade: R('Glass Blade', 'rare', 'Weapons you equip are +3, but shatter after 3 kills.'),
-    unbreaking: R('Unbreaking Edge', 'epic', 'Your weapon never dulls, but while you hold one, new weapons you take are thrown away.'),
-    livingsteel: R('Living Steel', 'rare', 'Every weapon kill raises that weapon card by 1 for the rest of the run (up to +5 a card).'),
+    executioner: R('Executioner', 'rare', 'Weapon kills of 12 or more score 50% extra.'),
+    twinblades: R('Twin Blades', 'rare', 'Hold two weapons. Choose which one hits.'),
+    cleave: R('Cleave', 'rare', 'Win by 3 or more: the spare blocks this room\'s next fight.'),
+    glassblade: R('Glass Blade', 'rare', 'Weapons are +3, but shatter after 3 kills.'),
+    unbreaking: R('Unbreaking Edge', 'epic', 'Your weapon never dulls, but you can\'t swap it.'),
+    livingsteel: R('Living Steel', 'rare', 'Each weapon kill makes that weapon 1 stronger. Max 5.'),
     // bare hands
-    fang: R('Vampire Fang', 'common', 'Bare-handed kills heal you 2.'),
-    haymaker: R('Haymaker', 'rare', 'Your first bare-handed kill in each room counts double points.'),
-    hardknuckles: R('Hardened Knuckles', 'common', 'Bare-handed fights deal 1 less damage for every 3 bare-handed kills this run (up to 6).'),
-    giantsgrip: R("Giant's Grip", 'epic', 'Bare-handed fights deal half damage (rounded down).'),
-    bell: R("Necromancer's Bell", 'epic', 'Every monster you kill comes back later on the floor as a potion of its value.'),
+    fang: R('Vampire Fang', 'common', 'Bare-handed kills heal 2.'),
+    haymaker: R('Haymaker', 'rare', 'Each room\'s first bare-handed kill scores double.'),
+    hardknuckles: R('Hardened Knuckles', 'common', 'Every 3 bare-handed kills, fists take 1 less. Max 6.'),
+    giantsgrip: R("Giant's Grip", 'epic', 'Bare-handed fights deal half damage.'),
+    bell: R("Necromancer's Bell", 'epic', 'Every kill comes back later as a potion.'),
     // health
-    alchemist: R('Alchemist', 'rare', 'Healing beyond your max health counts as points.'),
-    ironball: R('Iron Ball', 'common', '+20 max health and heal 20 now, but you can never flee.'),
-    buckler: R('Buckler', 'rare', 'The first monster you fight in each room deals 2 less damage.'),
-    berserk: R('Berserker', 'rare', 'Kills made while at 5 health or less count +5 points.'),
-    alchemykit: R('Alchemy Kit', 'rare', 'You may equip a potion as a weapon of its value instead of drinking it.'),
-    hagheart: R("Hag's Heart", 'epic', 'You may drink two potions in each room, and the first one heals double.'),
-    hunger: R('Pact of Hunger', 'epic', 'Potions no longer heal you. Every kill heals 2 instead.'),
-    mimic: R("Mimic's Tongue", 'epic', 'Monsters of 4 or lower can be drunk as potions, and potions can be fought as monsters for points.'),
+    alchemist: R('Alchemist', 'rare', 'Healing past full health scores points.'),
+    ironball: R('Iron Ball', 'common', 'Heal 20 and +20 max health, but never flee.'),
+    buckler: R('Buckler', 'rare', 'Each room\'s first monster deals 2 less.'),
+    berserk: R('Berserker', 'rare', 'At 5 health or less, kills score +5.'),
+    alchemykit: R('Alchemy Kit', 'rare', 'You can wield potions as weapons.'),
+    hagheart: R("Hag's Heart", 'epic', 'Drink two potions a room. The first heals double.'),
+    hunger: R('Pact of Hunger', 'epic', 'Potions stop healing. Every kill heals 2.'),
+    mimic: R("Mimic's Tongue", 'epic', 'Drink monsters up to 4. Fight potions for points.'),
     // gold
-    taxman: R('Taxman', 'common', 'Overkill pays 1 gold per 2 points instead of per 5.'),
-    loanshark: R('Loan Shark', 'common', '+4 gold at the start of each floor. A missed contract also costs 8 gold.'),
-    miser: R("Miser's Purse", 'common', 'Leave a shop without spending, and gain 2 gold for every shop in a row you have.'),
-    idol: R('Golden Idol', 'rare', 'Kills count +1 point for every 15 gold you hold.'),
-    bribe: R('Bribe', 'rare', 'A missed contract costs 10 gold instead of a strike, if you have it.'),
-    compound: R('Compound Purse', 'common', 'Your interest cap rises by 2 every floor you hold this.'),
-    lichledger: R("Lich's Ledger", 'epic', 'Interest has no cap, guild dues are halved, and every kill counts +1 point.'),
+    taxman: R('Taxman', 'common', 'Overkill pays 1 gold per 2 points, not 5.'),
+    loanshark: R('Loan Shark', 'common', '+4 gold a floor. A missed contract also costs 8.'),
+    miser: R("Miser's Purse", 'common', 'Leave shops empty-handed: +2 gold for each in a row.'),
+    idol: R('Golden Idol', 'rare', 'Kills score +1 per 15 gold you hold.'),
+    bribe: R('Bribe', 'rare', 'A missed contract costs 10 gold, not a strike.'),
+    compound: R('Compound Purse', 'common', 'Your interest cap rises 2 every floor.'),
+    lichledger: R("Lich's Ledger", 'epic', 'No interest cap, half dues, kills score +1.'),
     // contracts and points
-    wardrum: R('War Drum', 'rare', 'Between rooms, you may raise your contract one step, once per floor, and the raise counts +6 points.'),
-    rulebreaker: R('Rulebreaker', 'common', "Wildcard rules don't apply to you. You still get the Wildcard's pay."),
-    cursed: R('Cursed Contract', 'rare', 'Contracts pay triple, but a missed one also costs 5 max health.'),
-    greedy: R('Greedy Hands', 'rare', 'You take all 4 cards of every room, not 3. Each room you clear pays 3 gold and heals 2.'),
+    wardrum: R('War Drum', 'rare', 'Raise your contract once a floor. Scores +6.'),
+    rulebreaker: R('Rulebreaker', 'common', 'Wildcard rules don\'t apply. You still get paid.'),
+    cursed: R('Cursed Contract', 'rare', 'Contracts pay triple. A miss also costs 5 max health.'),
+    greedy: R('Greedy Hands', 'rare', 'Take all 4 cards. Each room pays 3, heals 2.'),
     // rooms, fleeing and foresight
-    stash: R('Stash Pouch', 'common', 'Set one card of a room aside, and play it in any later room on the floor.'),
-    spyglass: R('Spyglass', 'common', 'See the next 3 cards in the pile.'),
-    bait: R('Bait', 'common', "When you flee, the room's strongest monster is thrown away instead of going back to the pile."),
-    fortune: R('Fortune Teller', 'rare', 'Once per floor, redraw a room before you pick any of its cards.'),
-    bloodprice: R('Blood Price', 'common', 'Once per room, pay 1 health to send a card to the bottom of the pile and draw a new one.'),
-    smokebomb: R('Smoke Bomb', 'rare', 'You may flee up to three rooms in a row.'),
-    wardenkeys: R("Warden's Keys", 'common', 'Flee at any point in a room, past any boss, and heal 2 when you do (not on back-to-back flees).'),
-    hourglass: R('Hourglass', 'epic', 'Twice per floor, undo the last card you took.'),
+    stash: R('Stash Pouch', 'common', 'Keep one card for a later room.'),
+    spyglass: R('Spyglass', 'common', 'See the next 3 cards.'),
+    bait: R('Bait', 'common', 'Fleeing throws away the room\'s strongest monster.'),
+    fortune: R('Fortune Teller', 'rare', 'Redraw one room per floor.'),
+    bloodprice: R('Blood Price', 'common', 'Once a room, pay 1 health to swap a card.'),
+    smokebomb: R('Smoke Bomb', 'rare', 'Flee up to three rooms in a row.'),
+    wardenkeys: R("Warden's Keys", 'common', 'Flee any time, even from bosses, and heal 2.'),
+    hourglass: R('Hourglass', 'epic', 'Undo a card, twice per floor.'),
   };
   const PICK_SIZE = 3, SKIP_GOLD = 8;
   // The odds of each rarity, per slot of a pick: [common, rare, epic]. A boss floor's pick rolls higher, and 1 in
@@ -181,7 +181,7 @@
   const knuckleBonus = s => has(s, 'hardknuckles') ? Math.min(6, Math.floor((s.bareKills || 0) / 3)) : 0;
   // A relic just did something: the UI pulses its icon, with a short label. Only real moves fire (resolveCard sets
   // s.resolving), never the previews that call the same rules, and never the simulator's scratch copies.
-  const fire = (s, k, t) => { if (s.resolving && s.fired) s.fired.push({ k, t: t == null ? '' : String(t) }); };
+  const fire = (s, k, t, p) => { if (s.resolving && s.fired) s.fired.push({ k, t: t == null ? '' : String(t), ...(p && { p }) }); }; // p: points it added
   // What relics did, counted for the payout's recap (this floor) and the end screen's engine report (each relic, the
   // whole run). Kinds: pts (points), block (damage stopped), heal, gold. Same rule as fire: real moves only.
   function credit(s, k, kind, n) {
@@ -206,7 +206,7 @@
     const cl = clause(s);
     if ((cl === 'steel' && bare) || (cl === 'bare' && !bare)) return 0;
     let p = m.v;
-    const add = (k, n) => { if (n > 0) { p += n; fire(s, k, `+${n}`); credit(s, k, 'pts', n); } };
+    const add = (k, n) => { if (n > 0) { p += n; fire(s, k, `+${n}`, n); credit(s, k, 'pts', n); } };
     if (bare && has(s, 'haymaker') && !s.roomBare) add('haymaker', m.v);
     if (!bare && has(s, 'executioner') && m.v >= 12) add('executioner', Math.floor(m.v / 2));
     if (has(s, 'berserk') && s.hp <= 5) add('berserk', 5);
@@ -304,7 +304,7 @@
       const h = potionHeal(s, c);
       out.heal = healBy(s, h);
       if (c.kind === 'monster') fire(s, 'mimic', `+${out.heal}`);
-      if (has(s, 'alchemist') && h > out.heal) { out.points = h - out.heal; s.slain += out.points; fire(s, 'alchemist', `+${out.points}`); credit(s, 'alchemist', 'pts', out.points); }
+      if (has(s, 'alchemist') && h > out.heal) { out.points = h - out.heal; s.slain += out.points; fire(s, 'alchemist', `+${out.points}`, out.points); credit(s, 'alchemist', 'pts', out.points); }
       if (has(s, 'hunger')) fire(s, 'hunger', 'no healing');
       s.potions = (s.potions || 0) + 1; s.potionUsed = s.potions >= (has(s, 'hagheart') ? 2 : 1); // Hag's Heart: two a room
       if (bossIs(s, 'vampire') && s.room) { s.bossBuff = (s.bossBuff || 0) + 2; s.room.forEach(x => { if (x.boss) x.v += 2; }); }
@@ -765,10 +765,10 @@
   }
   const price = (s, item) => item.cost;
   const SERVICES = {
-    bandage: { name: 'Bandage', text: 'Heal 6 HP.', cost: 4 },
-    cull: { name: 'Cull', text: 'Remove your strongest monster from the dungeon.', oneDeck: 'Remove the strongest monster still in the pile from the dungeon.', cost: 7 },
-    forge: { name: 'Forge', text: 'Upgrade one of your weapons or potions by 2 for the rest of the run. Dearer each time.', cost: 6 },
-    recruit: { name: 'Recruit', text: 'Add one of three cards on offer to the dungeon. One per shop.', cost: 0 },
+    bandage: { name: 'Bandage', text: 'Heal 6.', cost: 4 },
+    cull: { name: 'Cull', text: 'Remove your strongest monster.', oneDeck: 'Remove the strongest monster still in the pile from the dungeon.', cost: 7 },
+    forge: { name: 'Forge', text: 'Make a weapon or potion 2 stronger.', cost: 6 },
+    recruit: { name: 'Recruit', text: 'Add one of three cards.', cost: 0 },
   };
   // `arg`: the card to upgrade (Forge, its id) or the offer to take (Recruit, its index).
   function buy(s, what, arg) {

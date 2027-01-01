@@ -1383,8 +1383,8 @@ main.play .stage .shop .ware .buyrow { grid-column: 2; align-self: start; margin
 .pline.on, .pline.none, .pline.carry { opacity: 1; transform: none; }
 .pline.carry { color: var(--ash); }
 .pline[data-tip] { cursor: help; border-radius: 4px; } .pline[data-tip]:hover { background: rgba(255,255,255,.05); }
-.payout .plines::after { content: 'Tap or point at a line to see what it means.'; display: block; font-size: 12px; color: var(--ash); text-align: center; margin-top: 2px; }
-@media (hover: hover) { .payout .plines::after { content: 'Point at a line to see what it means.'; } } .pline.carry b { color: var(--bone); }
+
+.pline.carry b { color: var(--bone); }
 .pline .pico { width: 28px; height: 28px; object-fit: contain; }
 .pline b { font-size: 22px; color: #f1d488; } .pline.neg b { color: #ff8a7a; }
 .pline.none { grid-template-columns: 1fr; color: var(--ash); }
@@ -1855,7 +1855,7 @@ body[data-look] header h1 { color: var(--txt); text-shadow: none; } body[data-lo
 body[data-look] .chamber .card.vint .art { container-type: size; }
 body[data-look] .card.vint .rank, .cface .cnum { --cd: min(100cqw, 66.667cqh); display: grid !important; justify-items: center; align-content: start; gap: calc(var(--cd) * .012); position: absolute; z-index: 1; left: calc(50cqw - var(--cd) * .455); top: calc(50cqh - var(--cd) * .7); width: calc(var(--cd) * .25); height: auto; min-width: 0; margin: 0; padding: 0; background: none !important; box-shadow: none !important; border-radius: 0; filter: none; rotate: 0deg; color: #1b1612; text-shadow: none; }
 .ix b { font: 700 calc(var(--cd) * .29)/.84 Cinzel, Georgia, serif !important; letter-spacing: 0; color: inherit !important; text-shadow: none; } .ix.two b { letter-spacing: -.09em; margin-left: -.06em; scale: .86 1; } .ix i { display: block; width: calc(var(--cd) * .17); height: calc(var(--cd) * .17); background: currentColor; -webkit-mask: var(--su) center / contain no-repeat; mask: var(--su) center / contain no-repeat; }
-.ix i[data-suit=heart] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94C20 68 4 50 4 30 4 14 16 5 28 5c10 0 18 6 22 15C54 11 62 5 72 5c12 0 24 9 24 25 0 20-16 38-46 64z'/%3E%3C/svg%3E"); } .ix i[data-suit=diamond] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 88 50 50 98 12 50z'/%3E%3C/svg%3E"); } .ix i[data-suit=spade] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C66 28 95 42 95 63c0 13-10 21-21 21-8 0-14-4-18-10 1 10 5 18 12 23H32c7-5 11-13 12-23-4 6-10 10-18 10C15 84 5 76 5 63 5 42 34 28 50 3z'/%3E%3C/svg%3E"); } .ix i[data-suit=club] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3a22 22 0 0 1 18 35 22 22 0 1 1-12 34c1 11 5 20 12 25H32c7-5 11-14 12-25a22 22 0 1 1-12-34A22 22 0 0 1 50 3z'/%3E%3C/svg%3E"); } .ix i[data-suit=star] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3 62 37 98 38 69 60 79 95 50 74 21 95 31 60 2 38 38 37z'/%3E%3C/svg%3E"); } .ix i[data-suit=boss] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 84h84v11H8zM8 76 3 22l25 24L50 8l22 38 25-24-5 54z'/%3E%3C/svg%3E"); }
+i[data-suit=heart] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94C20 68 4 50 4 30 4 14 16 5 28 5c10 0 18 6 22 15C54 11 62 5 72 5c12 0 24 9 24 25 0 20-16 38-46 64z'/%3E%3C/svg%3E"); } i[data-suit=diamond] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 88 50 50 98 12 50z'/%3E%3C/svg%3E"); } i[data-suit=spade] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C66 28 95 42 95 63c0 13-10 21-21 21-8 0-14-4-18-10 1 10 5 18 12 23H32c7-5 11-13 12-23-4 6-10 10-18 10C15 84 5 76 5 63 5 42 34 28 50 3z'/%3E%3C/svg%3E"); } i[data-suit=club] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3a22 22 0 0 1 18 35 22 22 0 1 1-12 34c1 11 5 20 12 25H32c7-5 11-14 12-25a22 22 0 1 1-12-34A22 22 0 0 1 50 3z'/%3E%3C/svg%3E"); } i[data-suit=star] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3 62 37 98 38 69 60 79 95 50 74 21 95 31 60 2 38 38 37z'/%3E%3C/svg%3E"); } i[data-suit=boss] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 84h84v11H8zM8 76 3 22l25 24L50 8l22 38 25-24-5 54z'/%3E%3C/svg%3E"); }
 body[data-look] .card.vint .rank.red, .cface .cnum.red { color: #a8281d; } .ix:has([data-suit=boss]) { color: #8e1512 !important; } body[data-look] .card.vint.up .rank { color: #8a5a06; } body[data-look] .card.vint.up .rank::after { display: none; } body[data-look] .card.hidden .rank { display: none !important; }
 body[data-look] .chamber button.pile > b { background: none; box-shadow: none; color: var(--txt); font: 700 19px/1 var(--num); right: auto; left: 50%; translate: -50% 0; bottom: -24px; padding: 0; z-index: 2; } body[data-look] .chamber button.pile { margin-bottom: 24px !important; }
 /* surfaces */
@@ -1974,6 +1974,30 @@ body[data-look] main.play.handy .hzones .pouch { flex: 0 0 56px; max-height: non
 @media (max-width: 389px) { body[data-look] .hzones { gap: 5px; } body[data-look] .hand .hz.blade { padding-inline: 2px; } body[data-look] .hand .hz.blade .hlab { font-size: calc(16px * var(--ts)); padding-left: 2px; } body[data-look] .hand .hz.you { flex-basis: 62px; } body[data-look] main.play.handy .hzones .pouch { flex-basis: 46px; } }
 @media (max-height: 700px) { .hand { --hh: clamp(80px, 14dvh, 100px); } body[data-look] main.play.handy .side .contract.paper .pts .num { font-size: 27px; } body[data-look] .hand .stat.hp .num { font-size: 25px; } .deckside { padding: 0; } body[data-look] .deckside .pile { height: 50px; width: 36px; } .deckside .pile img { width: 34px; height: 48px; } body[data-look] main.play.handy .belt .relic { width: 38px; height: 38px; } body[data-look] main.play.handy .belt .relic > :is(img, .ico, svg) { width: 36px; height: 36px; } }
 }
+/* ---------- 2.43.0: words without bubbles ----------
+   Nothing is outlined. Text sits straight on the table; a button is a darker patch, and only the main one is bright. */
+body[data-look] { --line2: #0000 !important; --slot: #ffffff38; } body[data-look=ledger] { --slot: #1d181344; }
+body[data-look] main :is(.coach, .coach.hint, .status, .contract.paper, .boss, .floor, .pickopt, .shop, .shop .ware, .shop .ware.relicware, .end, .payout, .pickview, .plines, .actmap, .relic, .chamber-head, .warn, .sidedues .warn, .pboss) { background: none !important; border-color: #0000 !important; box-shadow: none !important; }
+body[data-look] .floor.next { background: var(--item) !important; } body[data-look] .pausebox { border: 0 !important; } body[data-look] .runtrack .tact { background: none !important; border: 0 !important; } body[data-look] :is(.ware, .pickopt, .floor)::before, body[data-look] :is(.ware:not(.sold), .pickopt, .floor)::after { display: none !important; }
+body[data-look] .card.vint ~ .slot > .spot, body[data-look] .slot > .spot { box-shadow: inset 0 0 0 1.5px var(--slot) !important; } .hempty, body[data-look] main.play.handy .hzones .pouch:not(.can, .hot), body[data-look] main.handy .pouch:not(.can, .hot) { box-shadow: inset 0 0 0 1.5px var(--slot) !important; }
+body[data-look] .mode button[aria-pressed=true]:not(.primary), body[data-look] .textsize button[aria-pressed=true] { box-shadow: none; }
+body[data-look] .picks { border: 0 !important; box-shadow: none !important; background: none !important; outline: 0 !important; } body[data-look] .picks.tut-focus { animation: none; } body[data-look] .pickopt .rtag { border: 0; } body[data-look] .pickopt:not(.epic):not(.rare) .rtag { display: none; } body[data-look] .pickopt.rare .rtag { color: #8fc1ea !important; } body[data-look=ledger] .pickopt.rare .rtag { color: #24507f !important; } body[data-look] .stat.tut-focus { outline: 0; box-shadow: none; background: none; animation: none; }
+/* the pile and the forge: plain numbers, not pills */
+body[data-look] .deckrow .chip { min-width: 0; padding: 4px 2px; background: none !important; outline: 0; border: 0; box-shadow: none; color: var(--txt); font: 700 21px/1.1 var(--num); } body[data-look] .deckrow .chips { display: flex; flex-wrap: wrap; gap: 2px 13px; } body[data-look] .deckrow:is(.weapon, .potion) .chip { color: #ff8d7a; } body[data-look=ledger] .deckrow:is(.weapon, .potion) .chip { color: #b0261c; } body[data-look] .deckrow .chip:is(.elite, .up, .trophy) { color: var(--gold2); } body[data-look] .deckrow .chip.gone { opacity: .28; text-decoration: none; } body[data-look] .deckrow button.chip { min-width: 44px; min-height: 44px; font-size: 27px; } body[data-look] .deckrow .chips:has(button) { gap: 2px 6px; }
+body[data-look] .pausebox :is(p, .muted) { font-size: 16px; }
+body[data-look] .deckrow.weapon button.chip.num.chip, body[data-look] .deckrow.potion button.chip.num.chip { color: #ffb0a0; } body[data-look=ledger] .deckrow:is(.weapon, .potion) button.chip.num.chip { color: #b0261c; } body[data-look] .deckrow button.chip.up.num.chip { color: var(--gold2); }
+body[data-look] button.pickopt.pickopt, body[data-look] .bossfloor.bossfloor, body[data-look] .recruits button:not(.link) { background: none !important; border-color: #0000 !important; box-shadow: none !important; outline: 0; } body[data-look] .offer { box-shadow: none; }
+html:not(.kbd) :focus-visible { outline: none !important; } html:not(.kbd) button.primary { box-shadow: none !important; } /* the ring is for keyboards */
+body[data-look] main .stage .shop .shopexit.shopexit, body[data-look] main .shop .shopexit.shopexit { background: none !important; position: static; } body[data-look] :is(.titlecard, .solo) details.rules { background: none !important; box-shadow: none !important; } body[data-look] .end + details.rules, body[data-look] details.rules ~ details.rules { background: none !important; box-shadow: none !important; } body[data-look] :is(textarea, input#pname) { box-shadow: inset 0 -1.5px 0 var(--slot); } body[data-look] .deckrow:is(.weapon, .potion) button.chip.num { color: var(--bad) !important; }
+/* how to play */
+.how > summary { display: none; } .howtabs { display: flex; gap: 20px; justify-content: center; margin-bottom: 12px; } .howtabs label { padding: 10px 4px; font: 600 18px/1 var(--display); color: var(--dim); cursor: pointer; border-bottom: 2px solid #0000; } .how ul { list-style: none; margin: 0; padding: 0; display: none; gap: 15px; font-size: 19px; line-height: 1.25; } .how ul li { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; } .how ul li:not(:has(i)) { display: block; }
+#how1:checked ~ .how1, #how2:checked ~ .how2 { display: grid; } #how1:checked ~ .howtabs label[for=how1], #how2:checked ~ .howtabs label[for=how2] { color: var(--txt); border-color: var(--gold2); } .how i { flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--su) center / contain no-repeat; mask: var(--su) center / contain no-repeat; } .how i.red { color: #ff6f5c; } body[data-look=ledger] .how i.red { color: #b0261c; }
+/* the score in flight */
+.scorefly { position: absolute; z-index: 3; transform: translate(-50%, -50%); font: 700 84px/1 Cinzel, Georgia, serif; color: #ffc93f; -webkit-text-stroke: 9px #1a100a; paint-order: stroke fill; filter: drop-shadow(0 5px 7px #000a); pointer-events: none; } .floatnum.relic { font-size: 30px; color: #ffc93f; -webkit-text-stroke: 6px #1a100a; paint-order: stroke fill; text-shadow: none; }
+@media (max-width: 620px) {
+body[data-look] .pickview .picks { display: grid; grid-template-columns: 1fr; gap: 6px; } body[data-look] .pickview .pickopt { display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: center; text-align: left; gap: 0 14px; padding: 10px 6px; min-height: 104px; } body[data-look] .pickview .pickopt > :is(img, .pico, svg) { grid-row: 1 / -1; width: 74px; height: 74px; margin: 0; } body[data-look] .pickview .pickopt b { font-size: 21px; text-align: left; justify-self: start; width: auto; margin: 0; } body[data-look] .pickview .pickopt .ptext { font-size: 17px; line-height: 1.25; text-align: left; font-weight: 400; } body[data-look] .pickview .pickopt .rtag { justify-self: start; padding: 0; margin: 0; font-size: 13px; }
+.side:has(.coach.hint) .sidedues { display: none; } body[data-look] .pickbelt .relic.empty, body[data-look] .shopexit .relic.empty { display: none; } body[data-look] .version:not(:has(button)) { display: none; }
+}
 /* A. Card table: green cloth, one lamp, bone lettering */
 body[data-look=cloth] { --txt: #f4ecd8; --dim: #b9c4ae; --gold2: #f0c665; --blood2: #d63a2d; --track: #0b1f1899; --sh: #04140e99; --idxbg: #f0e4c4; --idxsh: 0 2px 4px #0006, inset 0 0 0 1.5px #1c171233; --num: Cinzel, Georgia, serif; }
 body[data-look=cloth] { --base: #0d2a21; --ground: url(assets/ui/cloth.webp) 0 0 / 256px, radial-gradient(ellipse 95% 62% at 56% 46%, #2f6d53 0, #1d4d3b 48%, #0d2a21 100%); }
@@ -1989,10 +2013,10 @@ body[data-look=lantern] { --txt: #efe4cd; --dim: #9c927f; --gold2: #ffc45e; --bl
 body[data-look=lantern] #scene { opacity: 1; } body[data-look=lantern] #scene::after { background: radial-gradient(ellipse 95% 50% at 58% 46%, #8a4d1688 0, #2a180cb8 50%, #0b0a0cee 82%); } body[data-look=lantern] #dust { opacity: 1; }
 body[data-look=lantern] main.handy section.chamber { background: radial-gradient(ellipse 72% 62% at 58% 48%, #ffb6506b 0, #ff9a3026 55%, #0000 80%) !important; } body[data-look=lantern] .handy .card .cost { font-size: calc(24px * var(--ts)); }
 /* what the rest of the game reads from each look */
-body[data-look=cloth] { --sheet: #15382c; --item: #0000002e; --btn: #ffffff14; --main: #ecc05c; --mainink: #23180a; }
+body[data-look=cloth] { --sheet: #15382c; --item: #0000; --btn: #00000047; --main: #ecc05c; --mainink: #23180a; }
 body[data-look=cloth]:has(main:is([data-act=crypt], [data-act=training])) { --sheet: #471720; } body[data-look=cloth]:has(main[data-act=vault]) { --sheet: #182a4b; }
-body[data-look=ledger] { --sheet: #fbf5e6; --item: #fffaf0; --btn: #1d18130f; --main: #1d1813; --mainink: #fff7e6; }
-body[data-look=lantern] { --sheet: #1a130dF5; --item: #ffd9940d; --btn: #ffd99417; --main: #f0ab45; --mainink: #1d1106; }
+body[data-look=ledger] { --sheet: #fbf5e6; --item: #0000; --btn: #1d18131c; --main: #1d1813; --mainink: #fff7e6; }
+body[data-look=lantern] { --sheet: #1a130dF5; --item: #0000; --btn: #ffb34a24; --main: #f0ab45; --mainink: #1d1106; }
 body:is([data-look=cloth], [data-look=ledger]) :is(#scene, #ambient, #dust) { display: none; } /* not just see-through: a hidden painting's filter blanked the page on the lost screen */ body[data-look=ledger] #grain { opacity: 0; }
 body[data-look=ledger] #danger { opacity: 0 !important; }
 </style>
@@ -2031,21 +2055,21 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
   // a rule for the floor, a stalker (hides in the pile and haunts every room until you kill it), and a trick.
   // `v` is the boss card's value in its own act; it grows by 2 for every act later than that. {v} in a rule is that value.
   const BOSSES = {
-    warden: { name: 'The Warden', type: 'fight', act: 0, v: 11, rule: 'Waits in the last room as a {v}, and you can\'t flee him. Fleeing earlier costs 4 health.' },
-    goblinking: { name: 'The Goblin King', type: 'stalker', act: 0, v: 13, rule: 'Hides in the pile as a {v} and steals 5 gold every room. Kill him to get double back.' },
-    jailer: { name: 'The Jailer', type: 'rule', act: 0, rule: 'You can flee only once on this floor.' },
-    mummy: { name: 'The Mummy', type: 'rule', act: 0, rule: 'Every weapon you equip this floor is 3 weaker.' },
-    banshee: { name: 'The Banshee', type: 'trick', act: 0, rule: 'Two cards in every room are face down until you take another card.' },
-    vampire: { name: 'The Vampire Lord', type: 'fight', act: 1, v: 15, rule: 'Waits in the last room as a {v}. Every potion you drink this floor makes him 2 stronger.' },
-    broodmother: { name: 'The Broodmother', type: 'stalker', act: 1, v: 14, rule: 'Hides in the pile as a {v}. Until she dies, every room gets a spiderling you must kill before you leave.' },
-    hag: { name: 'The Plague Hag', type: 'rule', act: 1, rule: 'Potions heal half, and every new room costs 1 health.' },
-    skeletonking: { name: 'The Skeleton King', type: 'fight', act: 1, v: 14, rule: 'Waits in the last room as a {v}. Kill him and he rises once more, at half strength.' },
-    golem: { name: 'The Bone Golem', type: 'rule', act: 1, rule: 'Weapons dull faster: after a kill, they only hit monsters 3 lower.' },
-    dragon: { name: 'The Dread Dragon', type: 'fight', act: 2, v: 20, rule: 'Waits in the last room as a {v}. Its breath weakens your weapon by 1 every room.' },
-    horror: { name: 'The Dungeon Horror', type: 'stalker', act: 2, v: 17, rule: 'Hides in the pile as a {v}. Until it dies, every room\'s new monsters are 2 stronger than the last.' },
-    lich: { name: 'The Lich Auditor', type: 'trick', act: 2, rule: 'Only Reckless contracts, and a missed one costs two strikes.' },
-    troll: { name: 'The Cave Troll', type: 'fight', act: 2, v: 18, rule: 'Waits in the last room as a {v}. Its hide takes 3 off your weapon.' },
-    wyrm: { name: 'The Forest Wyrm', type: 'stalker', act: 2, v: 16, rule: 'Hides in the pile as a {v}. Every room it lives costs you 3 max health, back only if you kill it.' },
+    warden: { name: 'The Warden', type: 'fight', act: 0, v: 11, rule: 'Waits last as a {v}. Can\'t be fled. Fleeing earlier costs 4 health.' },
+    goblinking: { name: 'The Goblin King', type: 'stalker', act: 0, v: 13, rule: 'Hides as a {v}. Steals 5 gold a room. Kill him for double.' },
+    jailer: { name: 'The Jailer', type: 'rule', act: 0, rule: 'You can flee only once this floor.' },
+    mummy: { name: 'The Mummy', type: 'rule', act: 0, rule: 'Weapons you equip are 3 weaker.' },
+    banshee: { name: 'The Banshee', type: 'trick', act: 0, rule: 'Two cards stay face down until you take one.' },
+    vampire: { name: 'The Vampire Lord', type: 'fight', act: 1, v: 15, rule: 'Waits last as a {v}. Each potion makes him 2 stronger.' },
+    broodmother: { name: 'The Broodmother', type: 'stalker', act: 1, v: 14, rule: 'Hides as a {v}. Every room adds a spiderling to kill.' },
+    hag: { name: 'The Plague Hag', type: 'rule', act: 1, rule: 'Potions heal half. Each new room costs 1 health.' },
+    skeletonking: { name: 'The Skeleton King', type: 'fight', act: 1, v: 14, rule: 'Waits last as a {v}. Rises once more at half strength.' },
+    golem: { name: 'The Bone Golem', type: 'rule', act: 1, rule: 'After a kill, weapons only hit 3 lower.' },
+    dragon: { name: 'The Dread Dragon', type: 'fight', act: 2, v: 20, rule: 'Waits last as a {v}. Its breath weakens your weapon every room.' },
+    horror: { name: 'The Dungeon Horror', type: 'stalker', act: 2, v: 17, rule: 'Hides as a {v}. Every room\'s monsters grow 2 stronger.' },
+    lich: { name: 'The Lich Auditor', type: 'trick', act: 2, rule: 'Reckless contracts only. A miss is two strikes.' },
+    troll: { name: 'The Cave Troll', type: 'fight', act: 2, v: 18, rule: 'Waits last as a {v}. Takes 3 off your weapon.' },
+    wyrm: { name: 'The Forest Wyrm', type: 'stalker', act: 2, v: 16, rule: 'Hides as a {v}. Each room costs 3 max health until it dies.' },
   };
   const BOSS_TYPES = { fight: 'Boss fight', rule: 'Boss rule', stalker: 'Stalker', trick: 'Trick' };
   const isBossFloor = f => f % 3 === 2;
@@ -2080,49 +2104,49 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
   const R = (name, rarity, text) => ({ name, rarity, text });
   const RELICS = {
     // weapons
-    executioner: R('Executioner', 'rare', 'Weapon kills of monsters 12 and up count half again as many points.'),
-    twinblades: R('Twin Blades', 'rare', 'Hold two weapons and choose which one to fight with. A third pushes out the older one.'),
-    cleave: R('Cleave', 'rare', 'When your weapon beats a monster by 3 or more, the extra comes off the next fight in the room.'),
-    glassblade: R('Glass Blade', 'rare', 'Weapons you equip are +3, but shatter after 3 kills.'),
-    unbreaking: R('Unbreaking Edge', 'epic', 'Your weapon never dulls, but while you hold one, new weapons you take are thrown away.'),
-    livingsteel: R('Living Steel', 'rare', 'Every weapon kill raises that weapon card by 1 for the rest of the run (up to +5 a card).'),
+    executioner: R('Executioner', 'rare', 'Weapon kills of 12 or more score 50% extra.'),
+    twinblades: R('Twin Blades', 'rare', 'Hold two weapons. Choose which one hits.'),
+    cleave: R('Cleave', 'rare', 'Win by 3 or more: the spare blocks this room\'s next fight.'),
+    glassblade: R('Glass Blade', 'rare', 'Weapons are +3, but shatter after 3 kills.'),
+    unbreaking: R('Unbreaking Edge', 'epic', 'Your weapon never dulls, but you can\'t swap it.'),
+    livingsteel: R('Living Steel', 'rare', 'Each weapon kill makes that weapon 1 stronger. Max 5.'),
     // bare hands
-    fang: R('Vampire Fang', 'common', 'Bare-handed kills heal you 2.'),
-    haymaker: R('Haymaker', 'rare', 'Your first bare-handed kill in each room counts double points.'),
-    hardknuckles: R('Hardened Knuckles', 'common', 'Bare-handed fights deal 1 less damage for every 3 bare-handed kills this run (up to 6).'),
-    giantsgrip: R("Giant's Grip", 'epic', 'Bare-handed fights deal half damage (rounded down).'),
-    bell: R("Necromancer's Bell", 'epic', 'Every monster you kill comes back later on the floor as a potion of its value.'),
+    fang: R('Vampire Fang', 'common', 'Bare-handed kills heal 2.'),
+    haymaker: R('Haymaker', 'rare', 'Each room\'s first bare-handed kill scores double.'),
+    hardknuckles: R('Hardened Knuckles', 'common', 'Every 3 bare-handed kills, fists take 1 less. Max 6.'),
+    giantsgrip: R("Giant's Grip", 'epic', 'Bare-handed fights deal half damage.'),
+    bell: R("Necromancer's Bell", 'epic', 'Every kill comes back later as a potion.'),
     // health
-    alchemist: R('Alchemist', 'rare', 'Healing beyond your max health counts as points.'),
-    ironball: R('Iron Ball', 'common', '+20 max health and heal 20 now, but you can never flee.'),
-    buckler: R('Buckler', 'rare', 'The first monster you fight in each room deals 2 less damage.'),
-    berserk: R('Berserker', 'rare', 'Kills made while at 5 health or less count +5 points.'),
-    alchemykit: R('Alchemy Kit', 'rare', 'You may equip a potion as a weapon of its value instead of drinking it.'),
-    hagheart: R("Hag's Heart", 'epic', 'You may drink two potions in each room, and the first one heals double.'),
-    hunger: R('Pact of Hunger', 'epic', 'Potions no longer heal you. Every kill heals 2 instead.'),
-    mimic: R("Mimic's Tongue", 'epic', 'Monsters of 4 or lower can be drunk as potions, and potions can be fought as monsters for points.'),
+    alchemist: R('Alchemist', 'rare', 'Healing past full health scores points.'),
+    ironball: R('Iron Ball', 'common', 'Heal 20 and +20 max health, but never flee.'),
+    buckler: R('Buckler', 'rare', 'Each room\'s first monster deals 2 less.'),
+    berserk: R('Berserker', 'rare', 'At 5 health or less, kills score +5.'),
+    alchemykit: R('Alchemy Kit', 'rare', 'You can wield potions as weapons.'),
+    hagheart: R("Hag's Heart", 'epic', 'Drink two potions a room. The first heals double.'),
+    hunger: R('Pact of Hunger', 'epic', 'Potions stop healing. Every kill heals 2.'),
+    mimic: R("Mimic's Tongue", 'epic', 'Drink monsters up to 4. Fight potions for points.'),
     // gold
-    taxman: R('Taxman', 'common', 'Overkill pays 1 gold per 2 points instead of per 5.'),
-    loanshark: R('Loan Shark', 'common', '+4 gold at the start of each floor. A missed contract also costs 8 gold.'),
-    miser: R("Miser's Purse", 'common', 'Leave a shop without spending, and gain 2 gold for every shop in a row you have.'),
-    idol: R('Golden Idol', 'rare', 'Kills count +1 point for every 15 gold you hold.'),
-    bribe: R('Bribe', 'rare', 'A missed contract costs 10 gold instead of a strike, if you have it.'),
-    compound: R('Compound Purse', 'common', 'Your interest cap rises by 2 every floor you hold this.'),
-    lichledger: R("Lich's Ledger", 'epic', 'Interest has no cap, guild dues are halved, and every kill counts +1 point.'),
+    taxman: R('Taxman', 'common', 'Overkill pays 1 gold per 2 points, not 5.'),
+    loanshark: R('Loan Shark', 'common', '+4 gold a floor. A missed contract also costs 8.'),
+    miser: R("Miser's Purse", 'common', 'Leave shops empty-handed: +2 gold for each in a row.'),
+    idol: R('Golden Idol', 'rare', 'Kills score +1 per 15 gold you hold.'),
+    bribe: R('Bribe', 'rare', 'A missed contract costs 10 gold, not a strike.'),
+    compound: R('Compound Purse', 'common', 'Your interest cap rises 2 every floor.'),
+    lichledger: R("Lich's Ledger", 'epic', 'No interest cap, half dues, kills score +1.'),
     // contracts and points
-    wardrum: R('War Drum', 'rare', 'Between rooms, you may raise your contract one step, once per floor, and the raise counts +6 points.'),
-    rulebreaker: R('Rulebreaker', 'common', "Wildcard rules don't apply to you. You still get the Wildcard's pay."),
-    cursed: R('Cursed Contract', 'rare', 'Contracts pay triple, but a missed one also costs 5 max health.'),
-    greedy: R('Greedy Hands', 'rare', 'You take all 4 cards of every room, not 3. Each room you clear pays 3 gold and heals 2.'),
+    wardrum: R('War Drum', 'rare', 'Raise your contract once a floor. Scores +6.'),
+    rulebreaker: R('Rulebreaker', 'common', 'Wildcard rules don\'t apply. You still get paid.'),
+    cursed: R('Cursed Contract', 'rare', 'Contracts pay triple. A miss also costs 5 max health.'),
+    greedy: R('Greedy Hands', 'rare', 'Take all 4 cards. Each room pays 3, heals 2.'),
     // rooms, fleeing and foresight
-    stash: R('Stash Pouch', 'common', 'Set one card of a room aside, and play it in any later room on the floor.'),
-    spyglass: R('Spyglass', 'common', 'See the next 3 cards in the pile.'),
-    bait: R('Bait', 'common', "When you flee, the room's strongest monster is thrown away instead of going back to the pile."),
-    fortune: R('Fortune Teller', 'rare', 'Once per floor, redraw a room before you pick any of its cards.'),
-    bloodprice: R('Blood Price', 'common', 'Once per room, pay 1 health to send a card to the bottom of the pile and draw a new one.'),
-    smokebomb: R('Smoke Bomb', 'rare', 'You may flee up to three rooms in a row.'),
-    wardenkeys: R("Warden's Keys", 'common', 'Flee at any point in a room, past any boss, and heal 2 when you do (not on back-to-back flees).'),
-    hourglass: R('Hourglass', 'epic', 'Twice per floor, undo the last card you took.'),
+    stash: R('Stash Pouch', 'common', 'Keep one card for a later room.'),
+    spyglass: R('Spyglass', 'common', 'See the next 3 cards.'),
+    bait: R('Bait', 'common', 'Fleeing throws away the room\'s strongest monster.'),
+    fortune: R('Fortune Teller', 'rare', 'Redraw one room per floor.'),
+    bloodprice: R('Blood Price', 'common', 'Once a room, pay 1 health to swap a card.'),
+    smokebomb: R('Smoke Bomb', 'rare', 'Flee up to three rooms in a row.'),
+    wardenkeys: R("Warden's Keys", 'common', 'Flee any time, even from bosses, and heal 2.'),
+    hourglass: R('Hourglass', 'epic', 'Undo a card, twice per floor.'),
   };
   const PICK_SIZE = 3, SKIP_GOLD = 8;
   // The odds of each rarity, per slot of a pick: [common, rare, epic]. A boss floor's pick rolls higher, and 1 in
@@ -2185,7 +2209,7 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
   const knuckleBonus = s => has(s, 'hardknuckles') ? Math.min(6, Math.floor((s.bareKills || 0) / 3)) : 0;
   // A relic just did something: the UI pulses its icon, with a short label. Only real moves fire (resolveCard sets
   // s.resolving), never the previews that call the same rules, and never the simulator's scratch copies.
-  const fire = (s, k, t) => { if (s.resolving && s.fired) s.fired.push({ k, t: t == null ? '' : String(t) }); };
+  const fire = (s, k, t, p) => { if (s.resolving && s.fired) s.fired.push({ k, t: t == null ? '' : String(t), ...(p && { p }) }); }; // p: points it added
   // What relics did, counted for the payout's recap (this floor) and the end screen's engine report (each relic, the
   // whole run). Kinds: pts (points), block (damage stopped), heal, gold. Same rule as fire: real moves only.
   function credit(s, k, kind, n) {
@@ -2210,7 +2234,7 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
     const cl = clause(s);
     if ((cl === 'steel' && bare) || (cl === 'bare' && !bare)) return 0;
     let p = m.v;
-    const add = (k, n) => { if (n > 0) { p += n; fire(s, k, `+${n}`); credit(s, k, 'pts', n); } };
+    const add = (k, n) => { if (n > 0) { p += n; fire(s, k, `+${n}`, n); credit(s, k, 'pts', n); } };
     if (bare && has(s, 'haymaker') && !s.roomBare) add('haymaker', m.v);
     if (!bare && has(s, 'executioner') && m.v >= 12) add('executioner', Math.floor(m.v / 2));
     if (has(s, 'berserk') && s.hp <= 5) add('berserk', 5);
@@ -2308,7 +2332,7 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
       const h = potionHeal(s, c);
       out.heal = healBy(s, h);
       if (c.kind === 'monster') fire(s, 'mimic', `+${out.heal}`);
-      if (has(s, 'alchemist') && h > out.heal) { out.points = h - out.heal; s.slain += out.points; fire(s, 'alchemist', `+${out.points}`); credit(s, 'alchemist', 'pts', out.points); }
+      if (has(s, 'alchemist') && h > out.heal) { out.points = h - out.heal; s.slain += out.points; fire(s, 'alchemist', `+${out.points}`, out.points); credit(s, 'alchemist', 'pts', out.points); }
       if (has(s, 'hunger')) fire(s, 'hunger', 'no healing');
       s.potions = (s.potions || 0) + 1; s.potionUsed = s.potions >= (has(s, 'hagheart') ? 2 : 1); // Hag's Heart: two a room
       if (bossIs(s, 'vampire') && s.room) { s.bossBuff = (s.bossBuff || 0) + 2; s.room.forEach(x => { if (x.boss) x.v += 2; }); }
@@ -2769,10 +2793,10 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
   }
   const price = (s, item) => item.cost;
   const SERVICES = {
-    bandage: { name: 'Bandage', text: 'Heal 6 HP.', cost: 4 },
-    cull: { name: 'Cull', text: 'Remove your strongest monster from the dungeon.', oneDeck: 'Remove the strongest monster still in the pile from the dungeon.', cost: 7 },
-    forge: { name: 'Forge', text: 'Upgrade one of your weapons or potions by 2 for the rest of the run. Dearer each time.', cost: 6 },
-    recruit: { name: 'Recruit', text: 'Add one of three cards on offer to the dungeon. One per shop.', cost: 0 },
+    bandage: { name: 'Bandage', text: 'Heal 6.', cost: 4 },
+    cull: { name: 'Cull', text: 'Remove your strongest monster.', oneDeck: 'Remove the strongest monster still in the pile from the dungeon.', cost: 7 },
+    forge: { name: 'Forge', text: 'Make a weapon or potion 2 stronger.', cost: 6 },
+    recruit: { name: 'Recruit', text: 'Add one of three cards.', cost: 0 },
   };
   // `arg`: the card to upgrade (Forge, its id) or the offer to take (Recruit, its index).
   function buy(s, what, arg) {
@@ -2932,7 +2956,7 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
 const E = window.Engine;
 // Semantic version: MAJOR = overhaul or redesign, MINOR = update, PATCH = bug fix. Bump it in every change and add a CHANGELOG.md entry.
 // Runs from before versioning carry the old tags 'v3' (first public playtest) and 'v4'.
-const VERSION = '2.42.0';
+const VERSION = '2.43.0';
 // Web build only: where run reports go (a Google Form). Empty in the Claude-hosted build.
 const REPORT = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScAulcyNeUuIkKvoNN67TcOBPP4DqzCyN0W5lsdEM4vQ-SZ4w/formResponse", "entry": "entry.1553952563"};
 const BOARD_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUVN5ytJFkGg9NFstRvqxNMD3CIX85ApjWW1Hc8mw0DPSgz31VPmJhZ07FcwhStCdDALGtq5ZI2L8r/pub?gid=1200368070&single=true&output=csv"; // the Sheet's published Leaderboard tab; empty hides the board
@@ -3088,7 +3112,7 @@ function motionSnap() {
 }
 function motionPlay(snap) {
   const key = screenKey(), run = typeof s !== 'undefined' ? s : null;
-  const now = run && { run, key, floor: run.floor, hp: run.hp, gold: run.gold, slain: run.slain, weapon: run.weapon ? run.weapon.v + ':' + run.weapon.limit : '' };
+  const now = run && { run, key, floor: run.floor, hp: run.hp, gold: run.gold, slain: run.slain, weapon: run.weapon ? run.weapon.v + ':' + run.weapon.limit : '', bare: run.bareKills || 0 };
   const was = motionLast; motionLast = now;
   if (now) motionSound(was, now, snap);
   if (reduceMotion || !now) return;
@@ -3118,19 +3142,44 @@ function motionPlay(snap) {
     if (dHp < 0) hurt(-dHp); else anim(app.querySelector('.stat.hp'), [{ filter: 'brightness(1.6)' }, { filter: 'none' }], { duration: 500 });
   }
   if (dGold) { countUp('.stat.gold .num', was.gold, now.gold); floatNum('.stat.gold', dGold < 0 ? `−${-dGold}` : `+${dGold}`, 'gold'); }
-  if (dPts > 0 && s.contract && !survival()) {
-    countUp('.contract .pts .num', was.slain, now.slain);
-    barFrom('.contract .progress > i', Math.min(100, 100 * was.slain / s.contract.target), false);
-    floatNum('.contract .pts', `+${dPts}`, 'pts');
-    if (was.slain < s.contract.target && now.slain >= s.contract.target) // met: the contract glows gold
-      anim(app.querySelector('.contract.paper'), [{ boxShadow: '0 0 0 0 rgba(243,201,92,0)' }, { boxShadow: '0 0 0 3px rgba(243,201,92,.9), 0 0 40px rgba(243,201,92,.6)', offset: .3 }, { boxShadow: '0 0 0 0 rgba(243,201,92,0)' }], { duration: 1600, delay: 200 });
-  }
+  if (dPts > 0 && s.contract && !survival()) scoreUp(was, now, dPts, snap);
   if (now.weapon !== was.weapon && now.weapon) pop('.stat.weapon');
   relicsFired(run);
 }
+// The score: the card's own value rises from where you hit it, each relic that adds to it lights up in turn and pushes
+// the number higher, and the total lands on your points. The card is always the first number you see.
+const scoreAdds = run => (run.fired || []).filter((f, i, a) => f.p && a.findIndex(g => g.k === f.k) === i);
+const SCORE = { hold: 420, step: 300, fly: 330 };
+const scoreMs = n => SCORE.hold + SCORE.step * n + SCORE.fly;
+function scoreUp(was, now, dPts, snap) {
+  const adds = scoreAdds(now.run), layer = document.getElementById('fx'), pts = app.querySelector('.contract .pts'), num = pts && pts.querySelector('.num'), bar = app.querySelector('.contract .progress > i');
+  if (!num || !layer) return;
+  const gone = [...snap.rects].find(([id]) => !app.querySelector(`.room > [data-card="${id}"]`));
+  const from = app0Handy() ? rectOf(now.bare > was.bare ? '.hz.you' : '.hz.blade') : gone && gone[1], to = num.getBoundingClientRect(); if (!from) return;
+  const el = document.createElement('b'); el.className = 'scorefly'; let sum = dPts - adds.reduce((t, f) => t + f.p, 0);
+  el.textContent = sum || ''; layer.appendChild(el);
+  const mid = app0Handy() && rectOf('.chamber .room'), x = mid ? innerWidth / 2 : from.left + from.width / 2, y = mid ? mid.top + mid.height / 2 : from.top + from.height * .4; // phones: the middle of the table, clear of your thumb
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  const w = bar && bar.style.width; num.firstChild.nodeValue = was.slain; if (bar) bar.style.width = Math.min(100, 100 * was.slain / s.contract.target) + '%'; // the old score, until the new one lands
+  const punch = k => el.animate([{ transform: `translate(-50%, -50%) scale(${k})` }, { transform: 'translate(-50%, -50%) scale(1)' }], { duration: 260, easing: EASE.back });
+  if (sum) punch(.3);
+  adds.forEach((f, i) => setTimeout(() => {
+    sum += f.p; el.textContent = sum; punch(1.5); SFX.play('relic', { gain: .4, rate: 1.1 + .14 * i });
+    const sel = `.relic[data-relic="${f.k}"]`;
+    anim(app.querySelector(sel), [{ transform: 'none', filter: 'none' }, { transform: 'scale(1.4) rotate(-7deg)', filter: 'brightness(1.6) drop-shadow(0 0 9px var(--gold2))', offset: .3 }, { transform: 'none', filter: 'none' }], { duration: 420, easing: EASE.back });
+    floatNum(sel, f.t, 'relic');
+  }, SCORE.hold + SCORE.step * i));
+  setTimeout(() => {
+    el.animate([{ transform: 'translate(-50%, -50%)' }, { transform: `translate(calc(-50% + ${to.left + to.width / 2 - x}px), calc(-50% + ${to.top + to.height / 2 - y}px)) scale(.6)` }], { duration: SCORE.fly, easing: 'cubic-bezier(.5,0,.8,.5)', fill: 'forwards' }).onfinish = () => {
+      el.remove(); if (!num.isConnected) return; // another move redrew the score already
+      if (bar) bar.style.width = w; countUp('.contract .pts .num', was.slain, now.slain); barFrom('.contract .progress > i', Math.min(100, 100 * was.slain / s.contract.target), false);
+      SFX.play('coins', { gain: .35, rate: 1.2 }); anim(num, [{ transform: 'scale(1.45)' }, { transform: 'none' }], { duration: 320, easing: EASE.back });
+    };
+  }, SCORE.hold + SCORE.step * adds.length);
+}
 // Relics that did something on this move: the icon in the belt pulses and its label floats up from it, one after another.
 function relicsFired(run) {
-  const fired = (run.fired || []).filter((f, i, a) => a.findIndex(g => g.k === f.k) === i); // once per relic per move
+  const fired = (run.fired || []).filter((f, i, a) => a.findIndex(g => g.k === f.k) === i && !(f.p && s.contract && !survival())); // once per relic per move
   run.fired = [];
   if (fired.some(f => app.querySelector(`.relic[data-relic="${f.k}"]`))) SFX.play('relic', { gain: .35, rate: 1.25, delay: .08 }); // a soft chime
   fired.slice(0, 4).forEach((f, i) => {
@@ -3149,7 +3198,7 @@ function motionSound(was, now, snap) {
   if (was.key !== now.key) { if (now.key === 'won') SFX.play('win'); else if (now.key === 'lost') SFX.play('toll'); return; }
   if (now.hp < was.hp) SFX.play('hurt', { gain: .5 + Math.min(.6, (was.hp - now.hp) / 12), delay: .03 });
   const target = s.contract && !survival() && s.contract.target;
-  if (target && was.slain < target && now.slain >= target) setTimeout(() => fx('contract-met', rectOf('.contract.paper')), 250 * PACE); // its stamp, with its sound
+  if (target && was.slain < target && now.slain >= target) setTimeout(() => fx('contract-met', rectOf('.contract.paper')), reduceMotion ? 0 : scoreMs(scoreAdds(now.run).length)); // its stamp, with its sound
 }
 // The screen changed: its parts rise into place one after another, and lists of choices deal in.
 function screenIn() {
@@ -3776,9 +3825,9 @@ const TUTORIAL_ONLY = ['room2', 'spared', 'lastpick', 'fists', 'tutdone']; // sk
 let tut = null; // { step } during the tutorial's guided moves
 // The story, before the tutorial: three paintings, one line each, told by the goat. Tap through or skip.
 const INTRO = [
-  { art: 'victory', pos: '80% 60%', text: 'I\'m Azazel. Years ago, the guild\'s gold went missing and they needed someone to blame. They picked the nearest goat. Me. Then they threw me in the dungeon. Rude.' },
-  { art: 'guild-hall', pos: '88% 50%', text: 'I didn\'t die. I got comfortable. Now the guild pays me to show recruits around.' },
-  { art: 'title', pos: '62% 50%', text: 'You\'re the new recruit. Clear the dungeon, get paid, stay alive. Try to keep up.', go: 'Follow Azazel' },
+  { art: 'victory', pos: '80% 60%', text: 'I\'m Azazel. The guild\'s gold went missing, so they blamed the nearest goat. Me. Then they threw me down here. Rude.' },
+  { art: 'guild-hall', pos: '88% 50%', text: 'I didn\'t die. I got comfortable. Now they pay me to show recruits around.' },
+  { art: 'title', pos: '62% 50%', text: 'You\'re the new recruit. Stay alive, get paid. Try to keep up.', go: 'Follow Azazel' },
 ];
 let introStep = null; // which painting is showing, or null
 function introHTML() {
@@ -3973,6 +4022,11 @@ const PHONE_TIPS = {
   newmove: 'A relic gives you a <b>new move</b>. Lift a card to see it.',
   drawback: 'Some relics have a <b>catch</b>. Read past the <b>but</b>.',
   bossfight: '<b>The boss is here.</b> Kill it to leave. You can\'t flee.',
+  raise: 'Going well? <b>Raise</b> your contract for more gold.',
+  boss: '<b>Boss floor.</b> Read his rule before you sign.',
+  endless: '<b>Endless.</b> Every act is harder. Go deep.',
+  clause: '<b>The Wildcard</b> pays more, but adds a rule.',
+  onedeck: '<b>One deck.</b> Dealt cards stay gone until the next act.',
 };
 // During the guided moves on an upright phone, a hand picks up the right card and carries it to the right place, over and over.
 let guideEl = null;
@@ -4021,7 +4075,7 @@ function currentHint() {
     ['onedeck', s.oneDeck && s.phase === 'room' && s.floor === 0, '<b>One deck.</b> The dungeon won\'t reshuffle between floors here. What you deal stays gone until the next act. Tap the <b>pile</b> to count what\'s left.', '.pile', 'I count it in my head. Show-offs use the pile.'],
   ];
   const h = list.find(([k, cond]) => cond && !seenHints[k]);
-  return h ? { key: h[0], text: phoneUp() && PHONE_TIPS[h[0]] || h[2], focus: h[3], goat: h[4] } : null;
+  return h ? { key: h[0], text: PHONE_TIPS[h[0]] && (phoneUp() || !['potion', 'newmove', 'limit', 'room2'].includes(h[0])) ? PHONE_TIPS[h[0]] : h[2], focus: h[3], goat: h[4] } : null;
 }
 // A card with a button only a relic gives it (Alchemy Kit, Twin Blades, Mimic's Tongue, Stash Pouch, Blood Price).
 const relicMove = c => { const ms = E.modes(s, c); return ms.includes('equip') || ms.includes('weapon2') || ms.includes('drink') || (c.kind !== 'monster' && ms.includes('bare')) || E.canStash(s, c.id) || E.canSwap(s, c.id); };
@@ -4034,7 +4088,7 @@ function duesWarning() {
   const short = s.gold < d.due, shop = s.phase === 'shop';
   if (!short && !shop) return '';
   const when = shop ? 'after the next floor' : 'after this floor';
-  return `<p class="warn dueswarn ${short ? 'short' : 'ok'}"${tipAttr('Guild dues', `The guild collects <b>${d.due}</b> gold ${when}. If you can't pay, it's a strike and they take what you have.`)}>${shop ? `Dues <b class="num">${d.due}</b>g ${when}` : `Dues <b class="num">${d.due}</b>g`} · you have <b class="num">${s.gold}</b>${shop && !short ? `, so keep <b class="num">${d.due}</b>` : ''}</p>`;
+  return `<p class="warn dueswarn ${short ? 'short' : 'ok'}"${tipAttr('Guild dues', `The guild collects <b>${d.due}</b> gold ${when}. If you can't pay, it's a strike and they take what you have.`)}>${short ? `Dues <b class="num">${d.due}</b>. You have <b class="num">${s.gold}</b>.` : `Keep <b class="num">${d.due}</b> gold for dues.`}</p>`;
 }
 
 const survival = () => !!(s.contract && s.contract.survival);
@@ -4132,16 +4186,11 @@ function dealIn() {
 // ---------- goal line: what to do right now, in one sentence ----------
 // It lives in the clerk's panel: the clerk's line when there's no tip, a small line under the tip when there is.
 function goal() {
-  const floorsLeft = E.FLOORS - s.floor;
-  if (s.phase === 'bid') return { text: `Survive <b>${floorsLeft}</b> more floor${floorsLeft === 1 ? '' : 's'}. First, sign a contract for this one.` };
-  if (s.phase === 'room') {
-    const need = s.contract.target - s.slain, left = roomsOnFloor() - s.roomsCleared;
-    if (survival()) return { text: `Get through <b>${left}</b> more room${left === 1 ? '' : 's'}. Don't let your health reach 0.` };
-    if (need <= 0) return { done: true, text: `Contract met! Now just stay alive for <b>${left}</b> more room${left === 1 ? '' : 's'}. Take small hits and drink potions.` };
-    return { text: `Kill <b>${need}</b> more monster points in <b>${left}</b> room${left === 1 ? '' : 's'}, without your health reaching 0.` };
-  }
-  if (s.phase === 'shop') return { text: `Floor ${s.floor + 1} of ${E.FLOORS} done. Spend gold if you like, then leave the shop to see the map.` };
-  return null;
+  if (s.phase !== 'room') return null; // the other screens say what to do with their buttons
+  const need = s.contract.target - s.slain, left = roomsOnFloor() - s.roomsCleared, rooms = `<b>${left}</b> room${left === 1 ? '' : 's'}`;
+  if (survival()) return { text: `Survive ${rooms}.` };
+  if (need <= 0) return { done: true, text: `Now survive ${rooms}.` };
+  return { text: `Kill <b>${need}</b> more points in ${rooms}.` };
 }
 
 // ---------- rendering ----------
@@ -4236,7 +4285,7 @@ function statusHTML() {
   const cells = [
     `<div class="stat hp"><span class="label">${img('icons/hud-hp.webp')}Health</span><span class="num">${s.hp}<span class="muted">/${s.maxHp}</span></span><div class="hpbar"><i style="width:${100 * s.hp / s.maxHp}%"></i></div></div>`,
     goldOpen() && `<div class="stat gold"><span class="label">${img('icons/hud-gold.webp')}Gold</span><span class="num price">${s.gold}</span></div>`,
-    `<div class="stat weapon"><span class="label">${img('icons/hud-weapon-slot.webp')}Weapon</span><span class="num">${w}</span></div>`,
+    (s.weapon || s.phase === 'room') && `<div class="stat weapon"><span class="label">${img('icons/hud-weapon-slot.webp')}Weapon</span><span class="num">${w}</span></div>`,
     contractsOpen() && `<div class="stat guild"><span class="label">${img('icons/hud-strike.webp')}Strikes</span><div class="pips" title="${s.strikes} of 3 strikes">${[0, 1, 2].map(i => `<span class="pip ${i < s.strikes ? 'on' : ''}"></span>`).join('')}</div>
       ${duesCell()}</div>`,
   ].filter(Boolean);
@@ -4288,7 +4337,7 @@ function relicsHTML(withDrop, slots = withDrop) {
   if (!s.relics.length && !slots) return '';
   const empty = slots ? Array.from({ length: E.MAX_RELICS - s.relics.length }, () => `<div class="relic empty">${img('icons/hud-relic-slot.webp', 'ico', 'Empty slot')}</div>`).join('') : '';
   const stack = k => { const n = E.relicStack(s, k); return n == null ? '' : `<span class="stack">${n}</span>`; }; // a growing relic's count so far
-  return `<div class="relics">${s.relics.map(k => `<div class="relic" data-relic="${k}" tabindex="0" role="group" aria-label="${E.RELICS[k].name}: ${E.RELICS[k].text}"${tipAttr(E.RELICS[k].name, relicTip(k))}>${relicIcon(k)}${stack(k)}${withDrop ? `<button class="link" data-drop="${k}">Drop</button>` : ''}</div>`).join('')}${empty}</div>`;
+  return `<div class="relics">${s.relics.map(k => `<div class="relic" data-relic="${k}" tabindex="0" role="group" aria-label="${E.RELICS[k].name}: ${E.RELICS[k].text}"${tipAttr(E.RELICS[k].name, relicTip(k))}>${relicIcon(k)}${stack(k)}${withDrop ? `<button class="link" data-drop="${k}" aria-label="Drop ${E.RELICS[k].name}">✕</button>` : ''}</div>`).join('')}${empty}</div>`;
 }
 const roomsOnFloor = () => E.ROOMS_PER_FLOOR;
 function contractHTML() {
@@ -4314,7 +4363,7 @@ function stashHTML() {
   const c = s.stash;
   return `<div class="stashbox"${tipAttr('Stash Pouch', `Your stashed ${cardName(c)} ${c.v}. Play it in any room on this floor; it doesn't count toward the room's cards. It's lost when the floor ends.`)}>${relicIcon('stash')}<span class="sname">${cardName(c)} <b>${c.v}</b></span><span class="sacts">${cardActs(c, 'sact')}</span></div>`;
 }
-const logHTML = (open = false) => `<details class="rules" ${open ? 'open' : ''}><summary>Log</summary><div class="log">${s.log.map(l => `<p>${esc(l)}</p>`).join('') || '<p class="muted">Your deeds will be recorded here.</p>'}</div></details>`;
+const logHTML = (open = false) => `<details class="rules" ${open ? 'open' : ''}><summary>Log</summary><div class="log">${s.log.slice(0, 5).map(l => `<p>${esc(l)}</p>`).join('') || '<p class="muted">Your deeds will be recorded here.</p>'}</div></details>`;
 // Past runs: newest first, each opening to its numbers and relics. Your best run sits on top.
 const HOW_ENDED = { won: 'Made it out', died: 'Slain', struck_out: 'License revoked', abandoned: 'Gave up' };
 function historyHTML(open = false) {
@@ -4339,8 +4388,8 @@ function coachHTML() {
   const low = s.phase === 'room' && s.hp <= Math.max(5, s.maxHp / 4); // the clerk worries when you're nearly dead
   // Tips are the dungeon's voice: no name, no face. Now and then Azazel answers back, and only then does he appear.
   if (h) return h.goat
-    ? `<aside class="coach hint">${clerk(low ? 'worried' : 'neutral')}<p>${h.text}</p><p class="retort"><span class="label">Azazel</span> “${h.goat}”</p>${g ? `<p class="sub"><b>Goal:</b> ${g.text}</p>` : ''}</aside>`
-    : `<aside class="coach hint nar"><p>${h.text}</p>${g ? `<p class="sub"><b>Goal:</b> ${g.text}</p>` : ''}</aside>`;
+    ? `<aside class="coach hint">${clerk(low ? 'worried' : 'neutral')}<p>${h.text}</p><p class="retort"><span class="label">Azazel</span> “${h.goat}”</p></aside>`
+    : `<aside class="coach hint nar"><p>${h.text}</p></aside>`;
   return g ? `<aside class="coach goalonly ${g.done ? 'done' : ''}">${clerk(g.done ? 'impressed' : low ? 'worried' : 'neutral')}<span class="label">${g.done ? 'Contract met' : 'Goal'}</span><p>${g.text}</p>${lastTip ? '<button class="link tipback" data-lasttip>Last tip</button>' : ''}</aside>` : '';
 }
 // A tip stays up until your next move, then it's done. No "Got it" tap.
@@ -4352,19 +4401,17 @@ function retireHint(key) {
   [key, ...(hintCovers[key] || [])].forEach(k => { seenHints[k] = true; });
   store.set('hints', seenHints);
 }
-const rulesHTML = (open = false) => `<details class="rules" ${open ? 'open' : ''}><summary>How to play</summary><ol>
-  <li><b>Goal:</b> stay alive. If your health hits 0, the run is over.</li>
-  <li><b>Rooms:</b> each room shows 4 cards. Pick 3; the last one stays for the next room.</li>
-  <li><b>Monsters</b> hurt you by their number. <b>Weapons</b> block that much damage, but after a kill they only work on smaller monsters. <b>Potions</b> heal (one per room).</li>
-  <li><b>Running away:</b> before touching a room you can flee it, but not two rooms in a row.</li>
-  ${contractsOpen() ? `<li><b>Contracts:</b> before each floor, promise how many monster points you'll kill. Make it: gold. Miss it: a strike. Three strikes ends the run.</li>
-  <li><b>Gold</b> buys a relic and services in the shop: <b>Forge</b> makes one of your weapons or potions 2 stronger for good, and <b>Recruit</b> adds a new card. Every 3 floors the guild charges dues; if you can't pay, that's a strike.</li>` : ''}
-  ${relicsOpen() ? `<li><b>Relics:</b> after every floor, pick 1 of 3 for free (common, rare or epic; a boss, or a met Bold, Reckless or Wildcard contract, gives rarer ones, and a boss may even offer itself as a trophy). You can carry ${E.MAX_RELICS}.</li>` : ''}
-  <li><b>Bosses:</b> every third floor has a boss, and each run meets different ones. Some wait in the last room and must die before you leave, some hide in the pile and haunt you until you kill them, and some change the rules.</li>
-  <li><b>Endless:</b> win, and you can keep going. Every act after that makes the monsters a fifth stronger, compounding, and brings a boss you haven't met. Top scores rank how deep you got, then points.</li>
-  ${s.oneDeck ? `<li><b>One deck:</b> the dungeon isn't reshuffled between floors. Cards you've dealt stay gone until the next act starts (or the pile runs out). Tap the pile to see what's left.</li>` : ''}
-  ${!s.guided || s.floor >= E.UNLOCK.clauses ? `<li><b>Wildcard:</b> one offer per floor pays ${E.WILDCARD_MULT}× as much, but adds one extra rule for that floor.</li>` : ''}
-</ol><button class="link" data-tutorial>Replay the tutorial</button></details>`;
+// Two short pages: the fight, then the job.
+const rulesHTML = (open = false) => `<details class="rules how" ${open ? 'open' : ''}><summary>How to play</summary>
+  <input type="radio" name="how" id="how1" class="sr" checked><input type="radio" name="how" id="how2" class="sr">
+  <div class="howtabs"><label for="how1">The fight</label><label for="how2">The job</label></div>
+  <ul class="how1"><li>Take <b>3 of 4</b> cards. The last one stays.</li>
+    <li><i data-suit="spade"></i><i data-suit="club"></i><span><b>Monsters</b> hurt by their number.</span></li>
+    <li><i class="red" data-suit="diamond"></i><span><b>Weapons</b> block. Then they only hit lower.</span></li>
+    <li><i class="red" data-suit="heart"></i><span><b>Potions</b> heal. One a room.</span></li>
+    <li>Flee before you touch a card. Never twice running.</li></ul>
+  <ul class="how2"><li><b>Contracts:</b> kill enough points, get paid.</li><li>Miss one, take a <b>strike</b>. Three ends the run.</li>
+    <li>Pick a <b>relic</b> after every floor.</li><li>Every third floor: a <b>boss</b>, then guild dues.</li></ul></details><button class="link" data-tutorial>Replay tutorial</button>`;
 function syncNote() {
   if (webReports()) return `<p class="muted sync">Playtest build: run summaries are sent to the designer.</p>`;
   if (dbState === 'on') return `<p class="muted sync">This run is saved to the guild's playtest log.</p>`;
@@ -4445,10 +4492,10 @@ function endHTML() {
       <button data-fb>${rec.note ? 'Update note' : 'Save note'}</button><span id="fbstate" class="muted"></span>` : '';
   const key = 'end-' + (rec ? rec.id : s.floor);
   const medal = won || s.floor >= 9 ? 'gold' : s.floor >= 6 ? 'silver' : s.floor >= 3 ? 'bronze' : 'copper'; // how far you got: act 1, 2, 3 or the end
-  const tally = `<p class="muted tally">${img(`ui/medal-${medal}.webp`, 'medal', `${medal[0].toUpperCase() + medal.slice(1)} medal`)}Floor <span class="num">${s.floor + 1}</span> · <span class="num">${runPoints()}</span> points · <span class="num">${s.gold}</span> gold</p>${rec ? statsGrid(runStats(rec).filter(([k]) => END_STATS.includes(k))) : ''}`;
+  const tally = `<p class="muted tally">${img(`ui/medal-${medal}.webp`, 'medal', `${medal[0].toUpperCase() + medal.slice(1)} medal`)}Floor <span class="num">${s.floor + 1}</span> · <span class="num">${runPoints()}</span> points · <span class="num">${s.gold}</span> gold</p>`;
   const eng = engineHTML();
   let top;
-  if (won) top = `${stamp('paid', key)}<div class="endsum">${img('ui/end-victory.webp', 'endart', 'The ledger, closed')}<h2>You made it out. The goat is mildly impressed. Don't gloat.</h2><p style="margin:0">${esc(s.lastResult || '')}</p>${tally}${eng}</div>`;
+  if (won) top = `${stamp('paid', key)}<div class="endsum">${img('ui/end-victory.webp', 'endart', 'The ledger, closed')}<h2>You made it out. The goat is mildly impressed.</h2>${tally}${eng}</div>`;
   else {
     const ep = epitaph();
     const pic = ep.kind === 'dead'
@@ -4458,13 +4505,11 @@ function endHTML() {
       <p class="epitaph">${esc(ep.line)}</p>${tally}${eng}</div>`;
   }
   return `<section class="end ${won ? 'won' : s.hp > 0 ? 'revoked' : 'dead'}">${top}<div class="endform">${fb}${webReports() && rec ? webFormHTML() : ''}
-      ${dbState !== 'on' && rec && !webReports() ? `<p class="muted" style="margin:0">Playtesting? Copy this report and send it to whoever shared the game.</p>
-      <textarea id="report" rows="4" readonly>${esc(runReport())}</textarea><button data-copy>Copy run report</button><span id="copystate" class="muted"></span>` : ''}
-      ${won && !s.endless ? '<button class="primary" data-endless>Keep going: Endless</button><p class="muted" style="margin:0;font-size:13px">Go deeper until you fall. Every act gets harder, with a new boss each time.</p>' : ''}
+      ${dbState !== 'on' && rec && !webReports() ? `<textarea id="report" class="sr" rows="1" readonly tabindex="-1" aria-hidden="true">${esc(runReport())}</textarea><button data-copy class="link">Copy run report</button><span id="copystate" class="muted"></span>` : ''}
+      ${won && !s.endless ? '<button class="primary" data-endless>Keep going: Endless</button>' : ''}
       <div class="endbtns"><button class="${won && !s.endless ? '' : 'primary'}" data-new>New run</button><button data-title>Main menu</button></div></div></section>`;
 }
 // The run in numbers: four on the end screen, all of them in Past runs.
-const END_STATS = ['Slain', 'Biggest kill', 'Contracts met', 'Time'];
 const statsGrid = stats => `<dl class="runstats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>`;
 // The engine report: the relic that carried the run, your best floor, and how far your weapon and health grew.
 function engineHTML() {
@@ -4473,17 +4518,14 @@ function engineHTML() {
     const t = e.top, what = [t.pts && `+${t.pts} points`, t.block && `${t.block} blocked`, t.heal && `+${t.heal} health`, t.gold && `+${t.gold} gold`].filter(Boolean).join(', ');
     bits.push(`Best relic ${relicIcon(e.top.k, 'pico')}<b>${esc(E.RELICS[e.top.k].name)}</b> (${what})`);
   }
-  if (e.best) bits.push(`Best floor <b class="num">${e.best.floor + 1}</b>: <b class="num">${e.best.slain}</b> of ${e.best.target}`);
-  if (e.weapon) bits.push(`Best weapon <b class="num">${e.weapon}</b>`);
-  bits.push(`Max health <b class="num">${e.startHp}</b> → <b class="num">${e.maxHp}</b>`);
-  return `<p class="engine">${bits.join(' · ')}</p>`;
+  return bits.length ? `<p class="engine">${bits.join(' · ')}</p>` : '';
 }
 function webFormHTML() {
   return `<label class="fb sr" for="pname">Name for Top scores (optional)</label>
-      <input id="pname" maxlength="40" placeholder="Your name for Top scores (optional)" value="${esc(store.get('name', ''))}">
+      <input id="pname" maxlength="40" placeholder="Your name (optional)" value="${esc(store.get('name', ''))}">
       <label class="fb sr" for="wnote">Anything confusing, boring or great?</label>
       <textarea id="wnote" rows="2" maxlength="600" placeholder="Anything confusing or great?">${esc(rec.note || '')}</textarea>
-      <p class="muted" style="margin:0;font-size:13px">Your run report is sent when you tap New run or Main menu.</p>`;
+      <p class="muted" style="margin:0;font-size:13px">Leaving this page sends your run report.</p>`;
 }
 // Picks up the end screen's name and note, so the report sent on New run or Main menu carries them.
 function readReportForm() {
@@ -4594,13 +4636,6 @@ function statsHTML(open = false) {
 }
 
 // The clerk reads out how the floor was settled, and stamps it.
-function settleHTML() {
-  const r = s.lastResult || '';
-  const strike = /strike \d of 3/i.test(r), met = r.startsWith('Contract met');
-  const mood = strike ? 'stamping' : met || /pays you/.test(r) ? 'counting' : 'neutral';
-  const mark = strike ? stamp('strike', 'floor-' + s.floor) : met ? stamp('paid', 'floor-' + s.floor) : '';
-  return `<section class="settle ${mark ? 'stamped' : ''}">${mark}${clerk(mood)}<div class="say"><span class="label">Azazel's tally</span><p class="result">${esc(r)}</p></div></section>`;
-}
 
 // ---------- pause menu and act map ----------
 // Pause (the button in the header, or Esc) covers the table with a short menu. The act map shows the act's three
@@ -4626,18 +4661,17 @@ function floorHTML(f) {
   const r = done && rec && rec.floors.find(x => x.floor === f + 1);
   const mark = !r ? '' : r.survival ? '' : r.met ? 'paid' : r.met === false ? 'strike' : '';
   const state = done ? (r && r.survival ? 'Survived' : r && r.met ? 'Contract met' : r && r.met === false ? 'Contract missed' : 'Cleared')
-    : now ? `In progress · room ${s.roomsCleared + 1} of ${E.ROOMS_PER_FLOOR}` : f === here ? 'You are here' : 'Ahead';
+    : now ? `Room ${s.roomsCleared + 1} of ${E.ROOMS_PER_FLOOR}` : '';
   const token = p.boss ? bossImg(p.boss, done)
     : img(`ui/map-floor-${p.survival ? 'survival' : 'contract'}.webp`, '', p.survival ? 'Survival floor' : 'Contract floor');
-  const task = p.survival ? `<p class="task"><b>Survive</b> ${E.ROOMS_PER_FLOOR} rooms · pays <span class="num price">${E.SURVIVAL_PAY}</span> gold</p>`
-    : `<ul class="tiers"${tipAttr('Contract', 'Pick one before the floor: how many monster points you\'ll kill. Bigger targets pay more.')}>${p.tiers.map(t => `<li>${img(tierSeal(t))}${E.TIERS[t]} <b class="num">${E.targetRow(f)[t]}</b></li>`).join('')}</ul>
-      ${p.wild ? `<p class="task"${tipAttr('Wildcard', `Pays ${E.WILDCARD_MULT}× as much, with one extra rule for the floor.`)}>or a Wildcard</p>` : ''}`;
+  const task = p.survival ? `<p class="task"><b>Survive</b> · <span class="num price">${E.SURVIVAL_PAY}</span> gold</p>`
+    : `<ul class="tiers"${tipAttr('Contract', 'Pick one before the floor: how many monster points you\'ll kill. Bigger targets pay more.')}>${p.tiers.map(t => `<li aria-label="${E.TIERS[t]}">${img(tierSeal(t))}<b class="num">${E.targetRow(f)[t]}</b></li>`).join('')}</ul>`;
   return `<article class="floor ${p.boss ? 'bossfloor' : ''} ${done ? 'done' : f === here ? 'next' : 'later'}">
     ${mark ? `<span class="mark ${mark}">${img(`ui/stamp-${mark}.webp`)}<b>${mark.toUpperCase()}</b></span>` : ''}
     <div class="token ${p.boss ? '' : 'medal'}">${token}</div>
     <span class="label">${p.boss ? `${p.boss.kind} · floor ${f + 1}` : `Floor ${f + 1}`}</span>
     ${p.boss ? `<h3>${p.boss.name}</h3><p class="rule">${p.boss.rule}</p>` : ''}
-    ${task}<span class="state">${state}</span></article>`;
+    ${task}${state ? `<span class="state">${state}</span>` : ''}</article>`;
 }
 // The whole run at a glance: nine floors in three acts, the ones behind you inked in, yours lit, each boss a red diamond.
 function runTrack(here) {
@@ -4654,7 +4688,7 @@ function mapHTML() {
   const floors = [first, first + 1, first + 2].map(floorHTML).join('');
   return `<section class="actmap ${a > 2 ? '' : 'tracked'}" aria-label="Act map"><div class="acthead">${img(`ui/crest-${ACT_PLACES[place]}.webp`, 'crest')}<span class="label">${a > 2 ? `Endless · act ${a + 1}` : `Act ${a + 1} of 3`}</span><h2>${a > 2 ? `The Deep ${ACTS[place].name.replace('The ', '')}` : ACTS[place].name}</h2>${a > 2 ? '' : runTrack(here)}</div>
     <div class="floors">${floors}</div>
-    <div class="mapfoot">${dues ? `<p class="dues"${tipAttr('Guild dues', 'Collected after the boss floor. If you can\'t pay, it\'s a strike.')}>Dues <b class="num price">${E.duesFor(s, a)}</b> gold · you have <b class="num price">${s.gold}</b></p>` : ''}
+    <div class="mapfoot">${dues ? `<p class="dues"${tipAttr('Guild dues', 'Collected after the boss floor. If you can\'t pay, it\'s a strike.')}>Dues <b class="num price">${E.duesFor(s, a)}</b> gold</p>` : ''}
     ${go}</div></section>`;
 }
 // ---------- the deck view: what's left in the pile ----------
@@ -4668,27 +4702,24 @@ function deckHTML() {
     const rows = DECK_KINDS.slice(1).map(([k, label]) => `<div class="deckrow ${k}"><span class="label">${label}</span>
       <div class="chips">${v.cards.filter(c => c.kind === k).map(c => chip({ ...c, left: true }, 'button', ` data-forge="${c.id}" ${s.gold < price ? 'disabled' : ''} aria-label="Forge the ${c.v} ${k}"`)).join('')}</div></div>`).join('');
     return `<div class="overlay" role="dialog" aria-modal="true" aria-label="The forge"><section class="pausebox deckbox"><h2>The forge</h2>
-    <p class="muted">Tap a card to make it <b>2</b> stronger for the rest of the run, for <b class="num price">${price}</b> gold. You have <b class="num price">${s.gold}</b>. Each forge costs 3 more.</p>${rows}
+    <p class="muted">Tap a card: <b>+2</b> for <b class="num price">${price}</b> gold. You have <b class="num price">${s.gold}</b>.</p>${rows}
     <button class="primary" data-deckclose>Done</button></section></div>`;
   }
   if (deckOpen === 'recruit') { // Recruit: one of three cards joins the dungeon
     const offers = (s.shop.recruit || []).map((o, i) => { const c = E.recruitCost(o);
       return `<button data-recruit="${i}" ${s.gold < c ? 'disabled' : ''}><span class="rcard">${cardFace(o)}</span><span>${o.v} ${o.kind} · <b class="num price">${c}</b> gold</span></button>`; }).join('');
     return `<div class="overlay" role="dialog" aria-modal="true" aria-label="Recruit"><section class="pausebox deckbox"><h2>Recruit</h2>
-    <p class="muted">One of these joins the dungeon for the rest of the run. One per shop.</p><div class="recruits">${offers}</div>
+    <p class="muted">One joins the dungeon.</p><div class="recruits">${offers}</div>
     <button class="primary" data-deckclose>Not now</button></section></div>`;
   }
-  const act = E.act(s) + (shop && (s.floor + 1) % 3 === 0 ? 1 : 0);
-  const note = !s.oneDeck ? (shop ? 'The whole deck is shuffled for the next floor.' : 'Dimmed cards were dealt this floor. Everything is shuffled back for the next floor.')
-    : shop && (s.floor + 1) % 3 === 0 ? `Act ${act + 1} starts on a fresh shuffle of the whole deck.`
-    : `Dimmed cards are gone ${act < 2 ? `until act ${act + 2} starts, or ` : 'until '}the pile runs out.`;
+  const note = shop && v.left === v.total ? '' : s.oneDeck ? 'Faded cards are gone this act.' : 'Faded cards are gone this floor.';
   const rows = DECK_KINDS.map(([k, label]) => {
     const cs = v.cards.filter(c => c.kind === k), n = cs.filter(c => c.left).length;
     return `<div class="deckrow ${k}"><span class="label">${label} <b class="num">${n}</b><span class="muted">/${cs.length}</span></span>
       <div class="chips">${cs.map(c => chip(c)).join('')}</div></div>`;
   }).join('');
   return `<div class="overlay" role="dialog" aria-modal="true" aria-label="The dungeon deck"><section class="pausebox deckbox"><h2>${shop ? 'The deck' : 'The pile'}</h2>
-    <p class="muted"><b class="num">${v.left}</b> of ${v.total} cards ${shop && v.left === v.total ? 'in the deck' : 'left'}. ${note}</p>${rows}
+    <p class="muted"><b class="num">${v.left}</b> of ${v.total} cards. ${note}</p>${rows}
     <button class="primary" data-deckclose>Close</button></section></div>`;
 }
 // The pause menu also holds How to play, the run's log and Top scores, each on its own page with a Back button.
@@ -4709,7 +4740,7 @@ function pauseHTML() {
   <label class="volume"><span>Music</span><input type="range" min="0" max="100" step="5" value="${Math.round(SFX.musicVolume * 100)}" data-musicvol aria-label="Music volume"></label>
   <div class="textsize"><span>Text</span><div class="mode" role="group" aria-label="Text size">${Object.entries(TEXT_SIZES).map(([k, [name]]) => `<button data-textsize="${k}" aria-pressed="${k === textSize}" aria-label="${name}" title="${name}">${k.toUpperCase()}</button>`).join('')}</div></div>
   ${lookPick()}
-  <p class="muted">${rec ? runModeName(rec) + (rec.daily ? ' ' + dailyLabel(rec.daily) : '') : MODES[gameMode()]} · <span class="mutenote">${SFX.muted ? 'Muted · M to unmute' : 'M mutes'}</span> · v${VERSION}</p>${syncNote()}</section></div>`;
+  <p class="muted">${rec ? runModeName(rec) + (rec.daily ? ' ' + dailyLabel(rec.daily) : '') : MODES[gameMode()]} · ${SFX.muted ? '<span class="mutenote">Muted</span> · ' : ''}v${VERSION}</p>${syncNote()}</section></div>`;
 }
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !canPause() || busy) return;
@@ -4734,11 +4765,10 @@ function renderTitle() {
   const saved = runLive() || DEV ? (runLive() ? { s, rec } : null) : savedRun();
   app.innerHTML = `<section class="titlecard">
     <div class="logo"><h1>${img('ui/logo.webp', 'logoart', 'Scapegrace')}</h1></div>
-    <p class="tagline">The goat knows the way down. Sign contracts, clear the dungeon, get paid. Try to keep up.</p>
+    <p class="tagline">The goat knows the way down.</p>
     ${modes}
     <div class="playrow">${saved ? `<button class="primary play" data-continue${tipAttr('Continue', `Pick up your run where you left it: floor ${saved.s.floor + 1}, ${runModeName(saved.rec)}.`)}>Continue</button><button class="play newrun" data-play${tipAttr('New run', 'Start over. Your saved run ends.')}>New run</button>`
       : `<button class="primary play" data-play${tipAttr('Play', 'Your first Guided start run teaches you as you play.')}>Play</button>`}${dailyButton(saved)}</div>
-    ${lookPick()}
     <div class="tboards">${boardHTML()}${store.get('history', []).length ? historyHTML() : ''}</div>
     ${syncNote()}<p class="muted version"><button class="link soundtoggle" data-soundtoggle>${SFX.muted ? 'Sound off' : 'Sound on'}</button> · v${VERSION}</p>
   </section>`;
@@ -4786,13 +4816,13 @@ function drawScreen() {
     body = mapHTML();
   } else if (s.phase === 'bid') {
     body = cols(`${coachHTML()}${statusHTML()}`, `${bossHTML()}${duesWarning()}
-      <section class="contract board"><div class="contract-row"><h2${tipAttr('Contracts', s.offers.length > 1 ? `How many monster points can you kill across ${roomsOnFloor()} rooms? Higher targets pay more. Miss and it's a strike.` : `Kill this many monster points across ${roomsOnFloor()} rooms to get paid. Miss and it's a strike.`)}>${s.offers.length > 1 ? 'Choose this floor\'s contract' : 'Sign this floor\'s contract'}</h2></div>
+      <section class="contract board"><div class="contract-row"><h2${tipAttr('Contracts', s.offers.length > 1 ? `How many monster points can you kill across ${roomsOnFloor()} rooms? Higher targets pay more. Miss and it's a strike.` : `Kill this many monster points across ${roomsOnFloor()} rooms to get paid. Miss and it's a strike.`)}>${s.offers.length > 1 ? 'Pick a contract' : 'Sign the contract'}</h2></div>
         <div class="offers">${s.offers.map((o, i) => {
           const c = { target: E.target(s, o.tier), pay: E.payout(s, o.tier, o.clause) };
           const tip = o.clause ? tipAttr(`Wildcard: ${E.CLAUSES[o.clause].name}`, `${E.CLAUSES[o.clause].text} Pays ${E.WILDCARD_MULT}× as much.`) : '';
           return `<button class="offer ${o.clause ? 'clause' : ''}" data-bid="${i}"${tip}>
-          ${img(o.clause ? clauseSeal(o.clause) : tierSeal(o.tier), 'seal')}<span class="tier">${o.clause ? 'Wildcard' : E.TIERS[o.tier]}</span><span>Kill <span class="num">${c.target}</span> points</span><span class="muted">Pays <span class="num price">${c.pay}</span> gold</span>
-          ${o.clause ? `<span class="cl">${E.CLAUSES[o.clause].name}</span>` : ''}</button>`;
+          ${img(o.clause ? clauseSeal(o.clause) : tierSeal(o.tier), 'seal')}<span class="tier">${o.clause ? 'Wildcard' : E.TIERS[o.tier]}</span><span><span class="num">${c.target}</span> points</span><span class="muted"><span class="num price">${c.pay}</span> gold</span>
+          ${o.clause ? `<span class="cl">${E.CLAUSES[o.clause].text.replace(/^Only (.*) score points\.$/, 'Only $1 count').replace('You cannot flee this floor.', 'No fleeing').replace('Potions do not heal this floor.', 'Potions don\'t heal')}</span>` : ''}</button>`;
         }).join('')}</div>
       </section>
       ${relicsHTML(false)}`);
@@ -4824,18 +4854,18 @@ function drawScreen() {
       if (pick) return `<div class="ware ${sold ? 'sold' : ''}" tabindex="0"${tipAttr(item.name, item.text)}><div class="whead">${img(iconOf(k), 'ico')}<b>${item.name}</b></div><span class="sdesc">${esc(item.text)}</span><div class="buyrow"><span class="tag ${short && !sold ? 'short' : ''}">${img('icons/hud-gold.webp')}<span class="num">${price}</span></span>
       <button data-buy="${k}" ${sold || short ? 'disabled' : ''}>${sold ? 'Sold' : 'Choose'}</button></div></div>`;
       return r
-        ? `<div class="ware relicware ${r.rarity} ${sold ? 'sold' : ''}" tabindex="0"${tipAttr(item.name, relicTip(k))}>${relicIcon(k)}<div class="wtext"><span class="rtag">${E.RARITIES[r.rarity]} relic</span><b>${item.name}</b><span class="desc">${esc(r.text)}</span></div>${buyrow(k, price, sold, short)}</div>`
+        ? `<div class="ware relicware ${r.rarity} ${sold ? 'sold' : ''}" tabindex="0"${tipAttr(item.name, relicTip(k))}>${relicIcon(k)}<div class="wtext"><span class="rtag">${E.RARITIES[r.rarity]}</span><b>${item.name}</b><span class="desc">${esc(r.text)}</span></div>${buyrow(k, price, sold, short)}</div>`
         : `<div class="ware ${sold ? 'sold' : ''}" tabindex="0"${tipAttr(item.name, item.text)}><div class="whead">${img(iconOf(k), 'ico')}<b>${item.name}</b></div><span class="sdesc">${esc(item.text)}</span>${buyrow(k, price, sold, short)}</div>`;
     };
     const svc = Object.fromEntries(Object.entries(E.SERVICES).map(([k, v]) => [k, s.oneDeck && v.oneDeck ? { ...v, text: v.oneDeck } : v]));
     const relicShelf = relicsOpen() && s.shop.relics.length;
-    body = cols(`${coachHTML()}${statusHTML()}${settleHTML()}<div class="sidedues">${duesWarning()}</div>`, `
+    body = cols(`${coachHTML()}${statusHTML()}<div class="sidedues">${duesWarning()}</div>`, `
       <section class="shop"><div class="shopsign"><h2>Guild Shop</h2><span class="purse">${img('ui/shop-purse.webp')}<b class="num">${s.gold}</b> gold</span></div>
-        ${relicShelf ? `<div class="shelf rareshelf"><div class="label">${s.shop.relics.length > 1 ? 'Relics' : 'Relic'}${full ? ' · your slots are full' : ''}</div>
+        ${relicShelf ? `<div class="shelf rareshelf">${full ? '<div class="label">Your slots are full</div>' : ''}
         <div class="shopgrid relicgrid">${s.shop.relics.map(k => ware(k, E.RELICS[k])).join('')}</div></div>` : ''}
-        <div class="shelf"><div class="label">Services</div>
+        <div class="shelf">
         <div class="shopgrid services">${Object.entries(svc).map(([k, v]) => ware(k, v)).join('')}</div></div>
-        ${relicsOpen() ? `<div class="label yours">Your relics (${s.relics.length}/${E.MAX_RELICS})</div>` : ''}
+        
         <div class="shopexit">${relicsOpen() ? relicsHTML(true) : ''}<button class="deckbtn" data-deck${tipAttr('The deck', 'See every card in the dungeon. Cull, Forge and Recruit change it.')}>${img('icons/hud-draw-pile.webp', 'bi')}Deck</button><button class="primary" data-leave>Leave shop</button></div>
       </section>`);
   } else {
@@ -4903,7 +4933,7 @@ function payoutHTML() {
   const head = p.rout ? 'A rout' : { met: 'Contract met', missed: 'Contract missed', covered: 'Missed, but covered', survived: 'Floor survived' }[p.outcome] || 'Floor done';
   const mark = p.outcome === 'met' ? stamp('paid', key) : p.outcome === 'missed' ? stamp('strike', key) : '';
   const mood = p.outcome === 'missed' ? 'stamping' : p.outcome === 'met' ? 'counting' : 'neutral';
-  const kills = p.survival ? '<p class="pkills">No contract this floor. The guild pays you for getting through.</p>'
+  const kills = p.survival ? '<p class="pkills">You got through. The guild pays.</p>'
     : `<p class="pkills">Killed <b class="num">${p.slain}</b> of <b class="num">${p.target}</b> points${p.outcome === 'missed' ? ` · strike <b class="num">${p.strikesAfter}</b> of 3` : p.outcome === 'covered' ? (p.bribed ? ' · a bribe makes the strike go away' : ' · the Insurance Seal takes the strike') : ''}</p>`;
   const lines = p.lines.map(l => `<li class="pline ${l.gold < 0 ? 'neg' : l.gold > 0 ? 'pos' : ''}" data-key="${l.key}" data-gold="${l.gold}"${payTip(p, l)}>${img(payIcon[l.key] || 'icons/hud-gold.webp', 'pico')}<span>${esc(l.label)}</span><b class="num">${l.gold > 0 ? '+' : l.gold < 0 ? '−' : ''}${l.gold ? Math.abs(l.gold) : ''}</b></li>`).join('')
     || '<li class="pline none"><span>Nothing earned this floor.</span></li>';
@@ -4919,20 +4949,18 @@ function pickHTML() {
   const p = s.pick, full = E.relicsFull(s), h = currentHint();
   shownHint = h ? h.key : null;
   const rare = p.options.every(k => k === 'trophy' || E.RELICS[k].rarity !== 'common');
-  const line = h && h.key === 'relics' ? h.text : p.options.includes('trophy') ? 'The boss itself would fight for you. That almost never happens. Think hard.' : p.boss ? 'The boss dropped these. Rarer than the usual. Choose well, or don\'t. I\'m not your mother.'
-    : rare ? 'A clean contract. The guild hands over the good stuff for that.' : 'Something for the road. Pick one.';
   const opt = k => {
     if (k === 'trophy') { const t = p.trophy; // a rare find: the boss itself joins your deck
       return `<button class="pickopt epic trophy" data-choose="trophy">${img(cardArt(trophyCard(t)), 'pico')}<b>${esc(t.name)}</b>
-      <span class="rtag">Trophy</span><span class="ptext">${esc(t.name)} joins your deck as a ${t.v} weapon. Takes no relic slot.</span></button>`; }
+      <span class="rtag">Trophy</span><span class="ptext">${esc(t.name)} fights for you, as a ${t.v} weapon.</span></button>`; }
     const r = E.RELICS[k];
     return `<button class="pickopt ${r.rarity}" data-choose="${k}" ${full ? 'disabled' : ''}>${relicIcon(k, 'pico')}<b>${r.name}</b>
       <span class="rtag">${E.RARITIES[r.rarity]}</span><span class="ptext">${esc(r.text)}</span></button>`;
   };
-  return `<section class="pickview"><div class="phead">${clerk(p.boss || rare ? 'impressed' : 'pleased')}<div><span class="label">Floor <span class="num">${s.floor + 1}</span> reward</span><h2>${p.options.includes('trophy') ? 'A trophy, or a relic' : 'Choose a relic'}</h2><p class="pline2">${line}</p></div></div>
+  return `<section class="pickview"><div class="phead">${clerk(p.boss || rare ? 'impressed' : 'pleased')}<div><h2>${p.options.includes('trophy') ? 'A trophy, or a relic' : 'Pick a relic'}</h2></div></div>
     <div class="picks n${p.options.length}">${p.options.map(opt).join('')}</div>
-    <div class="pickbelt"><span class="label ${full ? 'warnfull' : ''}">Your relics (${s.relics.length}/${E.MAX_RELICS})${full ? ' · full: drop one to make room' : ''}</span>${relicsHTML(full, true)}
-      <button class="pickskip" data-skip${tipAttr('Skip', `Take no relic and get <b>${E.SKIP_GOLD}</b> gold instead.`)}>Skip · take ${img('icons/hud-gold.webp', 'gi')}<span class="num">${E.SKIP_GOLD}</span></button></div></section>`;
+    <div class="pickbelt"><span class="label ${full ? 'warnfull' : ''}">${full ? 'Full. Drop one first.' : ''}</span>${relicsHTML(full, true)}
+      <button class="pickskip" data-skip${tipAttr('Skip', `Take no relic and get <b>${E.SKIP_GOLD}</b> gold instead.`)}>Skip for ${img('icons/hud-gold.webp', 'gi')}<span class="num">${E.SKIP_GOLD}</span></button></div></section>`;
 }
 function playPayout() {
   const p = s.payout, box = app.querySelector('.payout'), total = box.querySelector('.ptotal .num'), rows = [...box.querySelectorAll('.pline:not(.carry)')];
@@ -5202,6 +5230,7 @@ document.addEventListener('pointermove', e => {
   if (z === d.over) return; d.over = z; app.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); clearPreview();
   if (z) { zones(z).forEach(x => { if (!x.classList.contains('hp')) x.classList.add('hot'); }); shortBuzz(5); const b = d.plays[z][0], b2 = b.cloneNode(); if (b.dataset.sact) b2.dataset.act = b.dataset.sact; if (b2.dataset.act) previewHP(b2); }
 });
+addEventListener('keydown', e => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) document.documentElement.classList.add('kbd'); });
 const shortBuzz = ms => { try { if (navigator.vibrate && !reduceMotion) navigator.vibrate(ms); } catch {} };
 function clearDrag() {
   app.classList.remove('dragging'); clearPreview();

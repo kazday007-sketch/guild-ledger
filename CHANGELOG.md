@@ -8,6 +8,14 @@ Scapegrace (called Guild Ledger before 1.20.0) uses a three-part version number,
 
 The version lives in `VERSION` near the top of the script in `src/ui.html`. It is shown at the bottom of every screen and sent with every run report, so feedback can be matched to the build that produced it.
 
+## 2.43.0
+
+- **The score is a moment.** Kill a monster and its number rises off the table; each relic that adds points lights up in turn and pushes it higher, then the total lands on your contract. Points come from the same sums as before.
+- **At most 50 words on a screen.** Every relic, boss, tip and menu is rewritten shorter. How to play is two short pages. The end screen drops its stats, and the shop its recap.
+- **No bubbles around the writing.** Outlines, pale boxes and the white number pills are gone. Only the main button is bright.
+- Relics are offered one per row on phones, with larger text. Wildcard offers say their rule, not just its name.
+- The choice of look moved from the title to the pause menu.
+
 ## 2.42.0
 
 The fight screen on phones, redrawn around one choice: which card your weapon hits. No rules changed.
