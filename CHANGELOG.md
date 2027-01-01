@@ -14,7 +14,7 @@ Three looks for the whole game.
 
 - **Table, Ledger or Lantern.** Pick a look on the title screen or in the pause menu; the game remembers it. Table (a cloth card table, in each act's colour) is the default. Ledger is ink on paper. Lantern is the dungeon by lamplight.
 - Every screen follows the look: title, map, contracts, room, menus, pile, payout, relics, shop, forge, tips, win and lose. Flat surfaces and one clear main button replace the metal plates and wooden shelves.
-- **Numbers are printed on the cards.** No more circle around them, in the room, in your hand, and on the card that killed you.
+- **Bigger, crisper numbers** in a round token on each card: in the room, in your hand, and on the card that killed you.
 - Sharper card art and icons.
 - The pause menu's pages are bigger buttons, two to a row, on phones.
 
