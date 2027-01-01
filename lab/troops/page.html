@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Scapegrace troops test</title>
+<meta name="claude:search" content="A playable test of a new idea for Scapegrace, a solo dungeon card game based on Scoundrel. You lead a line of three hearts and diamonds and drag them onto clubs and spades, which fight as enemy troops with leaders. Below the game are the card types, where they come from and how to improve them.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@700&family=Grenze+Gotisch:wght@600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{background:#1b0a0c}
+body{margin:0;background:#1b0a0c;color:#f6ecd8;font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:clamp(32px,5vw,46px)}h3{font-size:25px}p{margin:.5em 0;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ffd56b;outline-offset:2px}
+/* game */
+#g{background:radial-gradient(ellipse 90% 60% at 50% 40%,#8d2f34,#601c25 52%,#330e15);padding:10px max(12px,calc((100vw - 460px)/2)) 14px;user-select:none;-webkit-user-select:none;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top h1{flex:1}.top button{background:#0003;border:1px solid #fff3;border-radius:9px;padding:0 14px;min-height:44px}
+#say{min-height:54px;display:grid;place-items:center;text-align:center;font-size:18px;line-height:1.3;margin:4px 0;text-wrap:balance}
+.goal{display:flex;align-items:center;gap:10px;font-size:16px}.bar{flex:1;height:10px;border-radius:6px;background:#22070c;overflow:hidden}.bar i{display:block;height:100%;background:#f0c665;transition:width .4s}
+#room{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.c{position:relative;aspect-ratio:2/3;width:100%;border:0;padding:0;background:none;border-radius:7%/5%;touch-action:none;transition:transform .18s,opacity .2s,filter .2s;box-shadow:0 4px 9px #1b0408aa}
+.c img{width:100%;height:100%;display:block;border-radius:inherit;-webkit-user-drag:none;pointer-events:none}
+.c b.n{position:absolute;left:-5%;top:-4%;width:36%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#f0e4c4;color:#1c1712;font:700 17px/1 Cinzel,serif;box-shadow:0 2px 4px #0006}.c.red b.n{color:#b0261c}.c b.n.up{background:#ffd56b}
+.c .tag{position:absolute;left:50%;bottom:-9px;translate:-50% 0;background:#14100c;color:#ffb199;border-radius:12px;padding:1px 9px;font:700 16px/1.45 Alegreya,serif;white-space:nowrap;box-shadow:0 2px 4px #0007}.c .tag.g{color:#a5e8a8}.c .tag.j{color:#ffd56b}.c .tag.x{color:#cbb9a4}
+.c .role{position:absolute;right:3%;top:3%;background:#1c1712;color:#f6ecd8;border-radius:8px;font:700 13px/1.5 Alegreya,serif;padding:0 6px}.c.red .role{background:#a3261d}
+.c.turn::after{content:attr(data-s);position:absolute;right:4%;bottom:12%;width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#b0261c;color:#fff;font-size:17px;line-height:1}
+.hero{width:100%;height:100%;border-radius:inherit;background:linear-gradient(160deg,#f9eccb,#e7c98c);color:#a3261d;display:grid;place-items:center;align-content:center;box-shadow:inset 0 0 0 4px #f9eccb,inset 0 0 0 6px #b98a2c}.hero i{font-style:normal;font-size:46px;line-height:1}.hero span{font:600 18px/1 "Grenze Gotisch",serif;color:#3a2412}
+.c.sel{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd56b,0 12px 18px #1b0408}.c.can,.slot.can,#you.can{box-shadow:0 0 0 3px #ffd56b}.c.dim{filter:brightness(.55)}.c.hit{animation:hit .32s}.c.in{animation:deal .35s backwards}
+@keyframes hit{30%{transform:translate(-6px,3px) rotate(-3deg)}60%{transform:translate(6px,-2px) rotate(3deg)}}@keyframes deal{from{transform:translateY(-90px) rotate(8deg);opacity:0}}
+#line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:10px}.slot{border-radius:8px;box-shadow:inset 0 0 0 1.5px #ffffff40;aspect-ratio:2/3;display:grid;place-items:center;color:#ecc9be;font-size:14px;text-align:center;position:relative;border:0;background:#0002;padding:0}.slot .c{position:absolute;inset:0}
+#you{border:0;background:#0003;border-radius:12px;display:grid;place-items:center;align-content:center;gap:2px;font-size:15px;touch-action:none;padding:0}#you img{width:62%;pointer-events:none}#you b{font:700 25px/1 Cinzel,serif}#you.hurt{animation:hit .32s;background:#f0443566}#you.sel{box-shadow:0 0 0 3px #ffd56b}
+#ghost{position:fixed;z-index:20;pointer-events:none;left:0;top:0;margin:0;rotate:-3deg;box-shadow:0 16px 26px #0009}
+.fly{position:absolute;z-index:9;font:700 30px/1 Cinzel,serif;color:#ffb199;text-shadow:0 2px 5px #000;pointer-events:none;animation:fly 1s forwards}.fly.h{color:#a5e8a8}.fly.w{color:#ffd56b;font-size:20px}@keyframes fly{to{transform:translateY(-60px);opacity:0}}
+#end{position:absolute;inset:0;background:#22070cf0;display:grid;place-content:center;gap:12px;padding:20px;text-align:center;z-index:12}#end[hidden]{display:none}#end button{background:#ecc05c;color:#23180a;border:0;border-radius:10px;min-height:52px;padding:8px 18px;font-weight:700}#end .pr{display:grid;gap:10px;max-width:400px}#end .pr button{text-align:left;background:#fff1;color:#f6ecd8;border:1px solid #fff4;font-weight:400;line-height:1.3}#end .pr b{font-size:19px;color:#ffd56b}
+#room{margin-bottom:26px}@media(max-width:600px){h1{font-size:23px}#say{min-height:48px;font-size:17px}#room{--w:min(37vw,17svh,160px);grid-template-columns:var(--w) var(--w);grid-template-rows:repeat(2,calc(var(--w)*1.5));gap:14px 18px;justify-content:center}#line{--l:min(21vw,10.5svh);grid-template-columns:repeat(3,var(--l)) minmax(0,1fr);gap:12px}#room .n{font-size:21px}#you img{width:min(50%,7svh)}#line .role{display:none}.slot{font-size:13px;line-height:1.2}}
+/* design */
+.band{padding:clamp(34px,5vw,68px) max(18px,calc((100vw - 1080px)/2))}.r{background:#7c2129}.k{background:#14110f}.p{background:#f3e7cc;color:#231a12}.p .hi{color:#9d1f17}.hi{color:#ffd56b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:26px 20px;margin-top:22px}.cards>div{display:grid;gap:8px;align-content:start}.cards .c{width:min(100%,150px)}.cards p{margin:0;font-size:16px;line-height:1.4}
+.ways{display:grid;gap:0;margin-top:14px}.ways div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 22px;padding:13px 0;border-top:1px solid currentColor;border-color:#0003}.k .ways div,.r .ways div{border-color:#fff3}.ways b{font-size:19px}@media(max-width:600px){.ways div{grid-template-columns:1fr}}
+.sz{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style></head><body>
+<section id="g" aria-label="Playable test"><div class="top"><h1>Your suits, their suits</h1><button class="flee" id="flee">Flee</button><button id="new">Restart</button></div>
+<div id="say" aria-live="polite"></div><div class="goal"><span id="fl"></span><div class="bar"><i id="pb"></i></div><span id="pt"></span></div>
+<div id="room"></div><div id="line"></div><div id="end" hidden></div></section>
+
+<section class="band k"><h2>It's still Scoundrel. Now you have a side.</h2>
+<p>Rooms of four cards, take three, and a weapon that weakens after each kill all stay. The change: red cards you take <b>stand in front of you</b> instead of being used up. You drag them onto the enemy, decide who takes the hit, and carry the survivors into the next room.</p><p>The test above has the line of three, both suits' rules, the leaders, winning enemies over, freeing and veterans. Marks, merging, the shop, relics and bosses are only described below.</p></section>
+
+<section class="band r"><h2>Your side</h2><div class="cards" id="mine"></div></section>
+<section class="band k"><h2>Their side</h2><p>Number cards only follow their suit's rule. The four leaders have one power each. Jacks, Kings and Aces do the same job on both sides, so you learn them once.</p><div class="cards" id="theirs"></div></section>
+
+<section class="band p"><h2>Where red cards come from</h2><div class="ways">
+<div><b>Found in rooms</b><span>Your 18 starting hearts and diamonds, numbers 2 to 10, as today.</span></div>
+<div><b class="hi">Won over</b><span>Beat an enemy with a diamond that matches its strength <i>exactly</i> and it changes sides for good. Clubs become diamonds and spades become hearts. A small weapon finally has a reason to exist.</span></div>
+<div><b class="hi">Freed</b><span>Scoundrel throws the red Jacks, Queens, Kings and Aces away. In our story the guild blamed them and locked them up, like the goat. Meet the floor's contract and free one.</span></div>
+<div><b>Hired</b><span>The shop's Recruit, which you already have: three on offer, one per visit.</span></div>
+<div><b>Trophies</b><span>A beaten boss may join you as a diamond. Also in the game already.</span></div></div>
+<h2 style="margin-top:44px">Where black cards come from</h2><div class="ways">
+<div><b>The dungeon's pile</b><span>26 clubs and spades at the start. Win one over and the dungeon has one fewer.</span></div>
+<div><b>New acts</b><span>Three elites join at the start of each act, as today.</span></div>
+<div><b>Your contract</b><span>A Safe contract adds nobody. Bold would add one leader to the pile, Reckless two. The pay then matches a danger you can see.</span></div>
+<div><b>The boss</b><span>Brings its own troops. The dragon is not one card you hit once: kill its guards, then it, while it burns one of your line each room.</span></div></div></section>
+
+<section class="band r"><h2>Making hearts and diamonds better</h2><div class="ways">
+<div><b>Veterans</b><span>Every third kill by the same diamond makes it 1 stronger for the rest of the run. Hearts would earn it by surviving a hit. You start to care about <i>that</i> sword.</span></div>
+<div><b>The forge</b><span>Pay gold for +2 on one card, as today.</span></div>
+<div><b>Marks</b><span>A card can carry one. Diamonds: <b>Whetstone</b>, the first kill each room doesn't dull it. <b>Long</b>, leftover damage carries to the next fight. <b>Silver</b>, +3 against spades. Hearts: <b>Thorns</b>, clubs that hit it are 2 weaker. <b>Bandage</b>, heals you 1 each room. <b>Brave</b>, it blocks spades too.</span></div>
+<div><b>Merging</b><span>Two cards of the same number become one that is 3 stronger. Your deck gets smaller and better.</span></div>
+<div><b>Rest</b><span>Between floors your line heals and its blades are sharpened, so keeping someone alive pays.</span></div></div></section>
+
+<section class="band k"><h2>How far to take it</h2><div class="sz">
+<div><h3>Small</h3><p>A line of three instead of one weapon and instant potions. No leaders, nobody changes sides. Quick to add, but fights feel much the same.</p></div>
+<div><h3 class="hi">Medium: my pick</h3><p>What you can play above. Both sides have troops and leaders, yet a fight is still one drag and one sum. Contracts, relics, shop and bosses all stay.</p></div>
+<div><h3>Large</h3><p>Two lines facing each other, and enemies attack on their own turn. The biggest battle, but it stops being Scoundrel and every relic needs redoing.</p></div></div>
+<h2 style="margin-top:44px">What to watch for</h2><p>Three weapons make you stronger, so enemies and contract targets need raising together. Some relics overlap: Twin Blades becomes "a fourth place in your line". Veterans replace Living Steel. The freed leaders also need eight drawings; the test uses plain cards for them.</p></section>
+<script>/*RULES*/</script><script>{
+const IMG=/*IMG*/{};
+const $=q=>document.querySelector(q),N={'♠':{2:'Rats',3:'Bone Spider',4:'Zombie',5:'Ghost',6:'Skeleton Warrior',7:'Ghoul',8:'Wraith',9:'Mummy',10:'Grave Knight',11:'Headless Page',12:'Bone Bride',13:'Barrow King',14:'Death'},'♣':{2:'Goblin Scavenger',3:'Cave Bat',4:'Kobold Trapper',5:'Dire Wolf',6:'Hobgoblin',7:'Giant Centipede',8:'Bugbear',9:'Owlbear',10:'Minotaur',11:'Goblin Jester',12:'Harpy Queen',13:'Orc Warlord',14:'Manticore'},'♦':{2:'Kitchen Knife',3:'Club',4:'Dagger',5:'Hand Axe',6:'Mace',7:'Short Sword',8:'War Hammer',9:'Longsword',10:'Greatsword'}};
+const H={J:['Jack','Takes every hit for you, even from spades.'],Q:['Queen','Heals you 2 at the start of each room.'],K:['King','Your other diamonds are 2 stronger.'],A:['Ace','Kills anything, no damage taken. Then it falls.']},ROLE={11:'Guard',12:'Curse',13:'Rally',14:'Deadly'},HR={J:'Guard',Q:'Mend',K:'Rally',A:'Deadly'},S={'♠':'spades','♣':'clubs','♦':'diamonds','♥':'hearts'};
+const name=c=>c.hero?H[c.hero][0]+' of '+S[c.suit]:c.was?N[c.was][c.ov||c.v]:N[c.suit]?.[c.v-(c.up||0)]||(c.suit==='♥'?'Heart':'Card');
+const face=c=>c.hero?`<span class="hero"><i>${c.suit}</i><span>${H[c.hero][0]}</span></span>`:`<img alt="" src="${IMG[S[c.was||c.suit]+'-'+(c.was?c.ov:c.v-(c.up||0))]||IMG.back}">`;
+const cls=c=>'c'+(T.red(c)?' red':'')+(c.was?' turn':'');
+const inner=(c,num,tag='')=>face(c)+`<b class="n ${c.up?'up':''}">${num}</b>`+(c.hero||ROLE[c.v]&&!T.red(c)?`<span class="role">${c.hero?HR[c.hero]:ROLE[c.v]}</span>`:'')+tag;
+let s,sel=null,msg='',seen=new Set,flyers=[];
+const start=()=>{s=T.newRun();
+ // the first room always shows the idea: one guard for you, one blade, one enemy to win over
+ const want=[['♦',7],['♣',6],['♥',6],['♠',7]];s.pile.push(...s.room.splice(0));s.room=want.map(([u,v])=>s.pile.splice(s.pile.findIndex(c=>c.suit===u&&c.v===v),1)[0]);
+ sel=null;seen.clear();msg='Drag the <b>sword</b> and the <b>heart</b> down into your line.';$('#end').hidden=true;draw()};
+const ok=(a,b)=>{ // can a go on b? a,b: {t:'room'|'line'|'you',i}
+ const A=a.t==='room'?s.room[a.i]:a.t==='line'?s.line[a.i]:null,B=b.t==='room'?s.room[b.i]:b.t==='line'?s.line[b.i]:null;
+ if(a.t==='room'&&T.red(A)){if(b.t==='line')return()=>T.recruit(s,A,b.i);if(b.t==='you')return()=>A.suit==='♥'?T.drink(s,A):T.toss(s,A);return}
+ if(a.t==='line'&&!A)return;
+ if(a.t==='line'&&b.t==='you'&&A.suit==='♥'&&!A.hero)return()=>T.drink(s,A);
+ const foe=a.t==='room'?A:b.t==='room'?B:null,own=a.t==='room'?(b.t==='you'?null:B):a.t==='you'?null:A;
+ if(foe&&!T.red(foe)&&own!==undefined&&!(a.t==='room'&&b.t==='room')&&!(b.t==='line'&&!B))return()=>T.kill(s,foe,own)};
+function act(a,b){const f=ok(a,b);if(!f)return 0;const foe=[a,b].find(x=>x.t==='room'),fc=foe&&s.room[foe.i],own=[a,b].find(x=>x.t==='line'),oc=own&&s.line[own.i],was=fc&&{s:fc.suit,v:fc.v},room=s.n,y=foe?$(`[data-t=room][data-i="${foe.i}"]`):null,at=(y||$('#you')).getBoundingClientRect();
+ const r=f();if(r.no){msg=r.no;sel=null;draw();return 1}
+ const g=$('#g').getBoundingClientRect(),you=$('#you').getBoundingClientRect(),pop=(t,k,q)=>flyers.push([t,k,q.left-g.left+q.width/2-20,q.top-g.top+10]);
+ if(r.joined){r.joined.ov=was.v;msg=`An even fight. <b>${N[was.s][was.v]}</b> joins you as a ${was.s==='♣'?'diamond':'heart'}!`;pop('Joins you','w',at)}
+ else if(r.p!=null){const nm=N[was.s][was.v];msg=r.you?`${nm} falls. You lose <b>${r.you}</b>.`:r.dmg?`${nm} falls. Your heart takes the <b>${r.dmg}</b>.`:`${nm} falls. Not a scratch.`;if((r.hits||[]).some(h=>h[0].fell))msg+=' It falls with them.';if(was.v===14&&oc)msg+=' Your blade is destroyed.';if(r.vet)msg+=` <b>Veteran:</b> your blade is now ${r.vet.v}.`;if(oc&&oc.lim!=null&&s.line.includes(oc)&&s.floor===0&&s.n<3&&!r.joined)msg+=` It now hits ${oc.lim} or lower.`}
+ else if('heal'in r){msg=r.heal?`You drink and heal <b>${r.heal}</b>.`:'No effect: you\'re full, cursed, or already drank this room.';if(r.heal)pop('+'+r.heal,'h',you)}
+ else if(a.t==='room'&&b.t==='line'){const c=s.line[b.i];msg=c&&c.suit==='♥'?'It stands guard: clubs hit it before you. Or drag it onto you to heal.':'Ready to strike. Drag it onto an enemy.'}
+ if(r.you)pop('−'+r.you,'',you);
+ if(s.n===1&&s.phase==='room'&&s.floor===0&&s.taken===2&&s.line.some(c=>c&&c.suit==='♦'&&c.v===7&&c.lim==null)&&s.room.some(c=>c.suit==='♠'&&c.v===7))msg='Your 7 against their 7: an even fight. <b>Drag the sword onto it</b> and see.';
+ sel=null;draw(r.you);if(s.phase!=='room')setTimeout(end,700);return 1}
+function end(){const e=$('#end'),m={lost:['You fell',`${s.killer?N[s.killer.was||s.killer.suit][s.killer.ov||s.killer.v]:'The dungeon'} got you on floor ${s.floor+1}.`],missed:['Contract missed',`${s.points} of ${T.TARGET[s.floor]} points. In the real game that's a strike; here the test ends.`],won:['You cleared all three floors',`${s.kills} enemies beaten. ${s.line.filter(Boolean).length} of your troops walk out with you.`]}[s.phase];
+ if(s.phase==='prize'){const p=T.prizes(s);e.innerHTML=`<h2>Contract met</h2><p style="margin:0 auto">Your line rests. Choose one reward.</p><div class="pr">${p.map(k=>`<button data-f="${k}"><b>Free the ${H[k][0]} of ${S[T.HEROES[k].suit]}</b><br>${T.HEROES[k].v} strong. ${H[k][1]}</button>`).join('')}<button data-g><b>Train your line</b><br>Everyone standing in it is 2 stronger for good.</button></div>`}
+ else e.innerHTML=`<h2>${m[0]}</h2><p style="margin:0 auto">${m[1]}</p><button data-n>Play again</button>`;e.hidden=false}
+$('#end').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('n'in b.dataset)return start();if(b.dataset.f)T.free(s,b.dataset.f);else T.forge(s,s.line.filter(c=>c&&!c.hero).map(c=>c.id));$('#end').hidden=true;msg=`Floor ${s.floor+1}. Beat ${T.TARGET[s.floor]} points of enemies in ${T.ROOMS} rooms.`;draw()};
+function preview(c){if(T.red(c))return'';const use=sel&&(sel.t==='line'?s.line[sel.i]:sel.t==='you'?null:undefined);let best;
+ const o=(use!==undefined&&sel?[use]:[null,...s.line.filter(d=>d&&d.suit==='♦')]).map(d=>T.fight(s,c,d));best=o.filter(f=>!f.no).sort((a,b)=>(b.join||0)-(a.join||0)||a.you-b.you||a.dmg-b.dmg)[0];
+ if(!best)return`<span class="tag x">${T.mustFirst(s,c)?'Guarded':'Too big'}</span>`;return best.join?'<span class="tag j">Joins</span>':best.you>=s.hp?'<span class="tag">Kills you</span>':best.you?`<span class="tag">−${best.you}</span>`:best.dmg?`<span class="tag g">♥ −${best.dmg}</span>`:'<span class="tag g">0</span>'}
+function draw(hurt){const mark=(t,i)=>sel?(sel.t===t&&sel.i===i?' sel':ok(sel,{t,i})?' can':''):'';
+ $('#say').innerHTML='<span>'+msg+'</span>';$('#fl').textContent=`Floor ${s.floor+1} · room ${Math.min(s.n,T.ROOMS)}/${T.ROOMS}`;$('#pt').textContent=`${s.points}/${T.TARGET[s.floor]} pts`;$('#pb').style.width=Math.min(100,100*s.points/T.TARGET[s.floor])+'%';
+ $('#room').innerHTML=s.room.map((c,i)=>{const p=T.red(c)?c.v:T.power(s,c);if(c.at!==s.n*10+(c.slot??9)){const used=s.room.filter(o=>o!==c&&o.at>=s.n*10&&o.slot!=null).map(o=>o.slot);if(c.slot==null||used.includes(c.slot))c.slot=[0,1,2,3].find(k=>!used.includes(k));c.at=s.n*10+c.slot}const fresh=!seen.has(c.id);seen.add(c.id);return`<button class="${cls(c)}${mark('room',i)}${fresh?' in':''}" style="order:${c.slot};animation-delay:${c.slot*60}ms" data-t="room" data-i="${i}" data-s="${c.suit}" aria-label="${name(c)} ${p}">${inner(c,p,preview(c))}</button>`}).join('')+[0,1,2,3].filter(k=>!s.room.some(c=>c.slot===k)).map(k=>`<i style="order:${k}"></i>`).join('');
+ $('#line').innerHTML=s.line.map((c,i)=>c?`<div class="slot"><button class="${cls(c)}${mark('line',i)}" data-t="line" data-i="${i}" data-s="${c.suit}" aria-label="${name(c)}">${inner(c,c.suit==='♥'?c.left:T.edge(s,c),`<span class="tag ${c.suit==='♥'?'g':''}">${c.suit==='♥'?'Guards':c.hero==='A'?'One kill':c.lim==null?'Fresh':'Hits ≤'+c.lim}</span>`)}</button></div>`:`<button class="slot${mark('line',i)}" data-t="line" data-i="${i}">Empty<br>place</button>`).join('')+`<button id="you" class="${hurt?'hurt':''}${mark('you',0)}" data-t="you" data-i="0"><img alt="Fist" src="${IMG.fist}"><b>${s.hp}/20</b><span>You</span></button>`;
+ $('#flee').disabled=!T.canFlee(s);$('#flee').style.opacity=T.canFlee(s)?1:.4;
+ flyers.splice(0).forEach(([t,k,x,y])=>{const d=document.createElement('div');d.className='fly '+k;d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';$('#g').append(d);setTimeout(()=>d.remove(),1000)})}
+const ref=e=>{const q=e&&e.closest('#g [data-t]');return q?{t:q.dataset.t,i:+q.dataset.i}:null};let d=null;
+$('#g').addEventListener('pointerdown',e=>{const a=ref(e.target);if(!a||s.phase!=='room')return;d={a,x:e.clientX,y:e.clientY,el:e.target.closest('[data-t]'),on:0}});
+addEventListener('pointermove',e=>{if(!d)return;if(!d.on&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>9&&!(d.a.t==='line'&&!s.line[d.a.i])){d.on=1;const r=d.el.getBoundingClientRect();d.w=r.width;d.h=r.height;const was=d.el;d.g=was.cloneNode(true);d.g.id='ghost';d.g.style.width=r.width+'px';d.g.style.height=r.height+'px';d.g.querySelector('.tag')?.remove();if(d.a.t==='you'){d.g.style.background='none';d.g.querySelectorAll('b,span').forEach(x=>x.remove());d.g.querySelector('img').style.width='80%'}document.body.append(d.g);sel=d.a;draw();$(`[data-t="${d.a.t}"][data-i="${d.a.i}"]`).style.opacity=.3}
+ if(d.on)d.g.style.transform=`translate(${e.clientX-d.w/2}px,${e.clientY-d.h*.7}px)`});
+const up=e=>{if(!d)return;const q=d;d=null;if(q.on){q.g.remove();const b=e.type==='pointerup'?ref(document.elementFromPoint(e.clientX,e.clientY)):null;if(!b||(b.t===q.a.t&&b.i===q.a.i)||!act(q.a,b)){sel=null;draw()}return}
+ if(sel&&!(sel.t===q.a.t&&sel.i===q.a.i)&&act(sel,q.a))return;if(sel&&sel.t===q.a.t&&sel.i===q.a.i)sel=null;else if(q.a.t!=='line'||s.line[q.a.i])sel=q.a;if(sel)msg='Now tap where it goes.';draw()};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('#g').addEventListener('click',e=>{if(e.detail===0){const a=ref(e.target);if(a){if(sel&&act(sel,a))return;sel=a;draw()}}});
+$('#flee').onclick=()=>{if(!T.canFlee(s))return;T.flee(s);sel=null;msg='You slip past. That room goes back into the pile.';draw()};$('#new').onclick=start;
+const C=(suit,v,x={})=>({suit,v,...x}),show=(q,a)=>$(q).innerHTML=a.map(([c,t,p])=>`<div><div class="${cls(c)}" data-s="${c.suit}">${inner(c,c.v)}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+show('#mine',[[C('♦',8),'Diamonds strike','Drag onto an enemy. You lose the difference. After a kill it only hits that strength or lower.'],[C('♥',6),'Hearts guard','It takes hits from clubs until its number runs out. Or drink it to heal, once a room.'],[C('♦',9,{was:'♣',ov:9}),'Turncoats','An enemy you beat in an even fight. The red seal shows its new suit.'],[C('♥',11,{hero:'J'}),'Jack: Guard',H.J[1]],[C('♥',10,{hero:'Q'}),'Queen: Mend',H.Q[1]],[C('♦',10,{hero:'K'}),'King: Rally',H.K[1]],[C('♦',14,{hero:'A'}),'Ace: Deadly',H.A[1]]]);
+show('#theirs',[[C('♣',9),'Clubs gang up','Beasts and bandits. Each is 1 stronger while another club is in the room.'],[C('♠',5),'Spades slip past','The dead. Their damage goes through your hearts, straight to you.'],[C('♣',11),'Jack: Guard','Must be fought before the others.'],[C('♠',12),'Queen: Curse','Nobody can drink hearts while she stands.'],[C('♣',13),'King: Rally','Every other enemy is 1 stronger.'],[C('♠',14),'Ace: Deadly','Any blade that kills it is destroyed.']]);
+window.game={get s(){return s},act,T};start()}</script></body></html>
