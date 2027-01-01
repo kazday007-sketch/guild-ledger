@@ -18,10 +18,11 @@ const T = (() => {
     s.line.forEach(c => { if (c) { c.lim = null; if (red(c) && c.suit === '♥') c.left = c.v; } }); // rested between floors
     const held = new Set(s.line.filter(Boolean).map(c => c.id));
     s.pile = shuffle(s.deck.filter(c => !held.has(c.id)), s.r); s.pile.forEach(c => { c.lim = null; c.left = c.v; });
+    if (s.first) { const k = s.pile.findIndex(c => c.id === s.first); s.pile.unshift(s.pile.splice(k, 1)[0]); s.first = null; } // no room in the line: it waits in the first room
     deal(s);
   }
   function deal(s) {
-    while (s.room.length < 4) { const c = s.pile.shift(); c.slot = null; s.room.push(c); }
+    while (s.room.length < 4) { const c = s.pile.shift(); c.slot = [0, 1, 2, 3].find(k => !s.room.some(o => o.slot === k)); s.room.push(c); }
     s.n++; s.taken = 0; s.drunk = false;
     if (s.n > 1 && s.line.some(c => c && c.hero === 'Q')) heal(s, 2);
   }
@@ -54,7 +55,7 @@ const T = (() => {
     }
     if (f.join) { // an even fight: the loser changes sides
       c.was = c.suit; c.suit = c.was === '♣' ? '♦' : '♥'; c.v = Math.min(c.v, 10); c.lim = null; c.left = c.v; f.joined = c;
-      const i = s.line.indexOf(null); if (i >= 0) s.line[i] = c;
+      const i = s.line.indexOf(null); if (i >= 0) s.line[i] = c; else s.pile.push(c);
     }
     if (s.hp <= 0) { s.hp = 0; s.phase = 'lost'; f.dead = true; s.killer = c; return f; }
     took(s); return f;
@@ -68,9 +69,9 @@ const T = (() => {
   function toss(s, c) { s.room.splice(s.room.indexOf(c), 1); took(s); return {}; }
   function took(s) { s.taken++; if (s.room.length <= 1) { if (s.n >= ROOMS) s.phase = s.points >= TARGET[s.floor] ? (s.floor + 1 >= FLOORS ? 'won' : 'prize') : 'missed'; else { s.fled = false; deal(s); s.dealt = true; } } }
   const canFlee = s => !s.taken && !s.fled && s.phase === 'room' && s.n < ROOMS;
-  function flee(s) { s.pile.push(...shuffle(s.room.splice(0), s.r)); s.n--; deal(s); s.fled = true; s.n++; if (s.n > ROOMS) s.n = ROOMS; }
+  function flee(s) { s.pile.push(...shuffle(s.room.splice(0), s.r)); s.n--; deal(s); s.fled = true; }
   const prizes = s => shuffle(Object.keys(HEROES).filter(k => !s.freed.includes(k)), s.r).slice(0, 2);
-  function free(s, k) { s.freed.push(k); const c = card(HEROES[k].suit, HEROES[k].v, { hero: k }); s.deck.push(c); const i = s.line.indexOf(null); s.line[i >= 0 ? i : 2] = c; nextFloor(s); }
+  function free(s, k) { s.freed.push(k); const c = card(HEROES[k].suit, HEROES[k].v, { hero: k }); s.deck.push(c); const i = s.line.indexOf(null); if (i >= 0) s.line[i] = c; else s.first = c.id; nextFloor(s); }
   function forge(s, ids) { s.deck.forEach(c => { if (ids.includes(c.id)) { c.v += 2; c.up = (c.up || 0) + 2; } }); nextFloor(s); }
   return { ROOMS, FLOORS, TARGET, HP, HEROES, newRun, nextFloor, red, power, edge, fight, kill, recruit, drink, toss, canFlee, flee, prizes, free, forge, canDrink, has, mustFirst };
 })();
