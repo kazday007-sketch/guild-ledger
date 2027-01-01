@@ -1850,11 +1850,13 @@ body[data-look]::before { content: ''; position: fixed; inset: 0; z-index: 0; po
 body[data-look] { background: none !important; }
 html { background: #0d2a21; } html:has(body[data-look=ledger]) { background: #eee3c9; } html:has(body[data-look=lantern]) { background: #0b0a0c; } html:has([data-look=cloth] main:is([data-act=crypt], [data-act=training])) { background: #300d14; } html:has([data-look=cloth] main[data-act=vault]) { background: #0f1c38; }
 body[data-look] header h1 { color: var(--txt); text-shadow: none; } body[data-look] header .where { color: var(--dim); }
-/* the number sits in a round token on the card's corner */
+/* the corner is printed on the card: a big rank with its suit under it, in ink */
 .cface { position: relative; display: block; container-type: size; width: 100%; height: 100%; } .cface > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 body[data-look] .chamber .card.vint .art { container-type: size; }
-body[data-look] .card.vint .rank, .cface .cnum { --cd: min(100cqw, 66.667cqh); display: grid !important; place-items: center; position: absolute; z-index: 1; left: calc(50cqw - var(--cd) * .54); top: calc(50cqh - var(--cd) * .78); width: calc(var(--cd) * .29); height: calc(var(--cd) * .29); min-width: 0; margin: 0; padding: 0; background: var(--idxbg); box-shadow: var(--idxsh); filter: none; border-radius: 50%; rotate: 0deg; font: 700 calc(var(--cd) * .175)/1 var(--num, Cinzel); letter-spacing: 0; color: #1c1712; text-shadow: none; }
-body[data-look] .card.vint .rank .dg { display: none; } body[data-look] .card.vint .rank::before { content: attr(aria-label); } body[data-look] .card.vint:is(.weapon, .potion) .rank, .cface .cnum.red { color: #b0261c; } body[data-look] .card.hidden .rank { display: none !important; }
+body[data-look] .card.vint .rank, .cface .cnum { --cd: min(100cqw, 66.667cqh); display: grid !important; justify-items: center; align-content: start; gap: calc(var(--cd) * .012); position: absolute; z-index: 1; left: calc(50cqw - var(--cd) * .455); top: calc(50cqh - var(--cd) * .7); width: calc(var(--cd) * .25); height: auto; min-width: 0; margin: 0; padding: 0; background: none !important; box-shadow: none !important; border-radius: 0; filter: none; rotate: 0deg; color: #1b1612; text-shadow: none; }
+.ix b { font: 700 calc(var(--cd) * .29)/.84 Cinzel, Georgia, serif !important; letter-spacing: 0; color: inherit !important; text-shadow: none; } .ix.two b { letter-spacing: -.09em; margin-left: -.06em; scale: .86 1; } .ix i { display: block; width: calc(var(--cd) * .17); height: calc(var(--cd) * .17); background: currentColor; -webkit-mask: var(--su) center / contain no-repeat; mask: var(--su) center / contain no-repeat; }
+.ix i[data-suit=heart] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 94C20 68 4 50 4 30 4 14 16 5 28 5c10 0 18 6 22 15C54 11 62 5 72 5c12 0 24 9 24 25 0 20-16 38-46 64z'/%3E%3C/svg%3E"); } .ix i[data-suit=diamond] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 88 50 50 98 12 50z'/%3E%3C/svg%3E"); } .ix i[data-suit=spade] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3C66 28 95 42 95 63c0 13-10 21-21 21-8 0-14-4-18-10 1 10 5 18 12 23H32c7-5 11-13 12-23-4 6-10 10-18 10C15 84 5 76 5 63 5 42 34 28 50 3z'/%3E%3C/svg%3E"); } .ix i[data-suit=club] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3a22 22 0 0 1 18 35 22 22 0 1 1-12 34c1 11 5 20 12 25H32c7-5 11-14 12-25a22 22 0 1 1-12-34A22 22 0 0 1 50 3z'/%3E%3C/svg%3E"); } .ix i[data-suit=star] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3 62 37 98 38 69 60 79 95 50 74 21 95 31 60 2 38 38 37z'/%3E%3C/svg%3E"); } .ix i[data-suit=boss] { --su: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 84h84v11H8zM8 76 3 22l25 24L50 8l22 38 25-24-5 54z'/%3E%3C/svg%3E"); }
+body[data-look] .card.vint .rank.red, .cface .cnum.red { color: #a8281d; } .ix:has([data-suit=boss]) { color: #8e1512 !important; } body[data-look] .card.vint.up .rank { color: #8a5a06; } body[data-look] .card.vint.up .rank::after { display: none; } body[data-look] .card.hidden .rank { display: none !important; }
 body[data-look] .chamber button.pile > b { background: none; box-shadow: none; color: var(--txt); font: 700 19px/1 var(--num); right: auto; left: 50%; translate: -50% 0; bottom: -24px; padding: 0; z-index: 2; } body[data-look] .chamber button.pile { margin-bottom: 24px !important; }
 /* surfaces */
 body[data-look] :is(.shop, .stage .shop, .end, .end.dead, .payout, .pickview, .pausebox, .actmap .dues, details.rules, .settle, .pagebox) { background: var(--sheet); border: 1px solid var(--line2) !important; border-image: none !important; border-radius: 14px; box-shadow: 0 10px 34px var(--sh); }
@@ -1942,6 +1944,35 @@ body[data-look] .hand .dues, body[data-look] .hand .dues b { font-family: Alegre
 body[data-look] .hand .pip { border-radius: 50%; background: none; box-shadow: inset 0 0 0 1.5px var(--dim); border: 0; } body[data-look] .hand .pip.on { background: var(--blood2); box-shadow: none; }
 body[data-look] .handy .tut-focus:not(.card) { outline: 0; box-shadow: none; animation: none; } body[data-look] .handy .hz.tut-focus { box-shadow: inset 0 0 0 2px var(--gold2); } body[data-look] .handy [data-flee].tut-focus { box-shadow: 0 0 0 2px var(--gold2); border-radius: 8px; }
 body[data-look] .hcard.slain::after, body[data-look] .dragghost.slain::after { height: 4px; background: var(--blood2); }
+}
+/* ---------- 2.42.0: the fight, in order of what matters ----------
+   Cards, then the one weapon and what it can still hit, then your health, then the score. Gold, strikes, the pile and
+   Flee are there when you look for them. */
+@media (max-width: 899px) and (orientation: portrait) {
+body[data-look] main.play.handy header { gap: 12px; padding-block: 2px; } body[data-look] main.play.handy header h1 { display: none; } body[data-look] main.play.handy header .where { margin: 0 auto 0 4px !important; font-size: 16px; color: var(--dim); } body[data-look] main.play.handy header .where .num { font: inherit; color: inherit; }
+body[data-look] main.play.handy header .stat { display: flex; align-items: center; gap: 5px; padding: 0; margin: 0; background: none; border: 0; min-width: 0; width: auto; } body[data-look] main.play.handy header .stat .label img { width: 19px; height: 19px; display: block; } body[data-look] main.play.handy header .stat .num { font: 700 18px/1 var(--num); color: var(--gold2); }
+body[data-look] main.play.handy header .guild { gap: 8px; } body[data-look] main.play.handy header .pips { display: flex; gap: 3px; height: auto; } body[data-look] main.play.handy header .pip { width: 9px; height: 9px; } body[data-look] main.play.handy header .dues { font-size: 14px; color: var(--dim); white-space: nowrap; } body[data-look] main.play.handy header .dues .num { font: inherit; color: inherit; } body[data-look] main.play.handy header .dues.short { color: var(--bad); }
+/* the score */
+body[data-look] main.play.handy .side .contract.paper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 0 6px !important; } main.play.handy .side .contract.paper .contract-row { display: contents; } body[data-look] main.play.handy .side .contract.paper h2 { display: none; }
+body[data-look] main.play.handy .side .contract.paper .pts { grid-area: 1 / 1; white-space: nowrap; color: var(--dim); font-size: 17px; } body[data-look] main.play.handy .side .contract.paper .pts .num { font: 700 34px/1 var(--num); color: var(--txt); } body[data-look] main.play.handy .side .contract.paper .pts .muted { font-size: 17px; }
+body[data-look] main.play.handy .side .contract.paper .progress { grid-area: 1 / 2; margin: 0; } body[data-look] main.play.handy .side .contract.paper .pay { grid-area: 1 / 3; white-space: nowrap; font-size: 16px; color: var(--dim) !important; } body[data-look] main.play.handy .side .contract.paper .cline { grid-column: 1 / -1; }
+body[data-look] main.play.handy .side .boss { border: 0 !important; background: none !important; padding: 0 6px; } body[data-look] main.play.handy .side .boss .who > span:last-child { font-size: 15px; line-height: 1.2; }
+main.play.handy .side:has(.coach:not(.goalonly)) .boss:not(.tut-focus) { display: none; }
+/* relics: your jokers, above the cards */
+main.play.handy .stage > .belt { order: -1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 0; } main.play.handy .stage > .belt:not(:has(*)) { display: none; } body[data-look] main.play.handy .belt .relic { width: 46px; height: 46px; } body[data-look] main.play.handy .belt .relic > :is(img, .ico, svg) { width: 42px; height: 42px; max-width: none; max-height: none; } body[data-look] main.play.handy .belt .relics { gap: 6px; } main.play.handy .belt .peek .ico { display: none; }
+body[data-look] main.play.handy .belt .chamber-actions { display: flex; gap: 6px; } body[data-look] main.play.handy .belt .chamber-actions button { flex-direction: row; min-height: 40px; padding: 4px 11px; font-size: 15px; background: var(--btn); border: 1px solid var(--line2); border-radius: 9px; white-space: nowrap; } body[data-look] main.play.handy .belt .chamber-actions .bi { display: none !important; }
+/* the cards get the whole width */
+body[data-look] main.play.handy .stage section.chamber:not(.preview) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: 1 1 0; min-height: 0; padding: 4px 0 !important; } body[data-look] main.play.handy .stage .chamber:not(.preview) div.room { width: 100%; }
+body[data-look] .handy .card .cost.dead { padding: 3px 12px 4px; border-radius: 4px; background: #9c1a12; color: #fff6e6; font: 700 calc(16px * var(--ts))/1 Alegreya, serif; letter-spacing: .02em; }
+/* your weapon, you, and the pile */
+.hand { --hh: clamp(92px, 16.5dvh, 148px); } body[data-look] .hand .hrow { padding: 0 6px; } body[data-look] .hand .stat.hp { gap: 9px; } body[data-look] .hand .stat.hp .num { font-size: 30px; line-height: 1; } body[data-look] .hand .stat.hp .num .muted { font-size: 17px !important; color: var(--dim) !important; } body[data-look] .hand .stat .label img { width: 26px; height: 26px; }
+body[data-look] .hzones { gap: 8px; align-items: stretch; } body[data-look] .hand .hz.blade .hlab { font-size: calc(18px * var(--ts)); } body[data-look] .hand .hz .hlab.worn { color: var(--gold2); } body[data-look] .hand .hz.you { flex: 0 0 74px; } body[data-look] .hand .hz.you::before { display: none; } body[data-look] .hand .hz.off { flex: 0 0 auto; width: calc(var(--hw) + 14px); }
+.hempty { inset: 0 auto 0 0; width: var(--hw); border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--line2); } body[data-look] .hand .hempty img { height: 46%; }
+.deckside { flex: 0 0 62px; display: grid; align-content: space-between; justify-items: center; padding: 6px 0; } body[data-look] .deckside .pile { position: relative; width: 44px; height: 62px; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; } .deckside .pile img { position: absolute; left: 0; top: 0; width: 42px; height: 60px; object-fit: cover; border-radius: 4px; } .deckside .pile img:nth-of-type(2) { translate: 2px -2px; } .deckside .pile img:nth-of-type(3) { translate: 4px -4px; }
+body[data-look] .deckside .pile > b { position: absolute; inset: auto 0 4px 4px; font: 700 17px/1 var(--num); color: #fff; text-align: center; text-shadow: 0 0 4px #000, 0 1px 2px #000; background: none; box-shadow: none; } body[data-look] .deckside [data-flee] { min-width: 62px; min-height: 44px; padding: 4px 6px; font-size: 16px; } .deckside [data-flee] .bi { display: none; }
+body[data-look] main.play.handy .hzones .pouch { flex: 0 0 56px; max-height: none; align-self: stretch; margin: 24px 0 6px; }
+@media (max-width: 389px) { body[data-look] .hzones { gap: 5px; } body[data-look] .hand .hz.blade { padding-inline: 2px; } body[data-look] .hand .hz.blade .hlab { font-size: calc(16px * var(--ts)); padding-left: 2px; } body[data-look] .hand .hz.you { flex-basis: 62px; } body[data-look] main.play.handy .hzones .pouch { flex-basis: 46px; } }
+@media (max-height: 700px) { .hand { --hh: clamp(80px, 14dvh, 100px); } body[data-look] main.play.handy .side .contract.paper .pts .num { font-size: 27px; } body[data-look] .hand .stat.hp .num { font-size: 25px; } .deckside { padding: 0; } body[data-look] .deckside .pile { height: 50px; width: 36px; } .deckside .pile img { width: 34px; height: 48px; } body[data-look] main.play.handy .belt .relic { width: 38px; height: 38px; } body[data-look] main.play.handy .belt .relic > :is(img, .ico, svg) { width: 36px; height: 36px; } }
 }
 /* A. Card table: green cloth, one lamp, bone lettering */
 body[data-look=cloth] { --txt: #f4ecd8; --dim: #b9c4ae; --gold2: #f0c665; --blood2: #d63a2d; --track: #0b1f1899; --sh: #04140e99; --idxbg: #f0e4c4; --idxsh: 0 2px 4px #0006, inset 0 0 0 1.5px #1c171233; --num: Cinzel, Georgia, serif; }
@@ -2901,7 +2932,7 @@ body[data-look=ledger] #danger { opacity: 0 !important; }
 const E = window.Engine;
 // Semantic version: MAJOR = overhaul or redesign, MINOR = update, PATCH = bug fix. Bump it in every change and add a CHANGELOG.md entry.
 // Runs from before versioning carry the old tags 'v3' (first public playtest) and 'v4'.
-const VERSION = '2.41.0';
+const VERSION = '2.42.0';
 // Web build only: where run reports go (a Google Form). Empty in the Claude-hosted build.
 const REPORT = {"url": "https://docs.google.com/forms/d/e/1FAIpQLScAulcyNeUuIkKvoNN67TcOBPP4DqzCyN0W5lsdEM4vQ-SZ4w/formResponse", "entry": "entry.1553952563"};
 const BOARD_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUVN5ytJFkGg9NFstRvqxNMD3CIX85ApjWW1Hc8mw0DPSgz31VPmJhZ07FcwhStCdDALGtq5ZI2L8r/pub?gid=1200368070&single=true&output=csv"; // the Sheet's published Leaderboard tab; empty hides the board
@@ -3924,10 +3955,10 @@ function afterAction(prevPhase) {
 const PHONE_TIPS = {
   spared: 'That should have killed you. You have <b>1 health</b>. Next time, <b>flee</b>.',
   patched: 'You\'re patched up. From here on, <b>you can die</b>.',
-  room2: 'New room, and they\'re all too big for your sword. <b>Run! Tap Flee room.</b>',
+  room2: 'New room, and they\'re all too big for your sword. <b>Run! Tap Flee.</b>',
   tutdone: '<b>That\'s the game!</b> Get through 9 floors and beat 3 bosses.',
   fists: 'Fists block <b>nothing</b>. Save them for small monsters.',
-  flee: 'Too big for your weapon! Tap <b>Flee room</b> to run.',
+  flee: 'Too big for your weapon! Tap <b>Flee</b> to run.',
   limit: 'Your weapon only hits as high as its <b>last kill</b>. Hit the <b>biggest first</b>.',
   potion: '<b>Drag the potion</b> onto your health. Only 1 works per room.',
   survive: '<b>Stay alive</b> for 4 rooms.',
@@ -3966,7 +3997,7 @@ function currentHint() {
     ['tutdone', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 2 && s.handled === 0, '<b>You\'ve got the basics.</b> Use 3 cards a room, hit the biggest monsters first, drink potions when hurt, and flee rooms you can\'t win. <b>The whole run:</b> get through 9 floors and beat 3 bosses.', null, 'Took you long enough.'],
     ['lastpick', s.phase === 'room' && s.tutorial && s.floor === 0 && s.roomsCleared === 0 && s.handled === 2, 'Your sword blocked 7, so you only lost <b>2</b>. Now it only hits monsters up to <b>9</b>, which is why you always hit the <b>biggest first</b>. One more card ends the room.', '.stat.weapon'],
     ['fists', s.phase === 'room' && s.tutorial && s.floor === 0 && s.floorBare && !s.spared, 'Fists block nothing, so you took the <b>full hit</b>. Save them for small monsters.', '.stat.hp'],
-    ['flee', s.phase === 'room' && s.handled === 0 && E.canFlee(s) && s.room.filter(c => c.kind === 'monster' && c.v >= 10 && !E.canUseWeapon(s, c)).length >= 2, 'These are too big for your weapon. Tap <b>Flee room</b> to run. You can\'t flee 2 rooms in a row. The goat calls it a tactical retreat. He retreats a lot.', '[data-flee]'],
+    ['flee', s.phase === 'room' && s.handled === 0 && E.canFlee(s) && s.room.filter(c => c.kind === 'monster' && c.v >= 10 && !E.canUseWeapon(s, c)).length >= 2, 'These are too big for your weapon. Tap <b>Flee</b> to run. You can\'t flee 2 rooms in a row. The goat calls it a tactical retreat. He retreats a lot.', '[data-flee]'],
     ['limit', s.phase === 'room' && s.weapon && s.weapon.limit != null, 'Your weapon is dull now. <span class="offphone">It only hits monsters up to the number under <b>Weapon</b>, so hit the <b>biggest first</b>. Bigger ones need your <b>fist</b>.</span><span class="onphone">It only hits as high as its <b>last kill</b>, so hit the <b>biggest first</b>. Drag bigger ones to your <b>fists</b>.</span>', '.stat.weapon'],
     ['potion', s.phase === 'room' && !s.potionUsed && s.hp < s.maxHp && s.room.some(c => c.kind === 'potion'), 'That\'s a <b>potion</b>. <span class="offphone">Click it</span><span class="onphone">Drag it onto <b>your health</b></span> to heal. Only 1 potion works per room.', '.stat.hp'],
     ['survive', s.phase === 'room' && survival() && s.floor === 0, '<b>Stay alive</b> for 4 rooms. Use 3 of the 4 cards in each room.', null, 'I do this in my sleep.'],
@@ -3984,9 +4015,10 @@ function currentHint() {
     ['bossroom', s.phase === 'room' && survival() && s.boss, `<b>Boss floor!</b> ${s.boss ? `${esc(s.boss.name)}: ${esc(s.boss.rule)}` : ''}`, '.boss'],
     ['boss', s.phase === 'bid' && s.boss, '<b>Boss floor.</b> Every boss is different. Read this one before you sign. The goat never does.', '.boss', 'I don\'t need to.'],
     ['bossfight', s.phase === 'room' && s.room.some(c => c.boss && c.bossKey === (s.boss && s.boss.key) && c.name !== 'Spiderling'), '<b>The boss is here.</b> It has to die before you can leave this room, and you can\'t flee it.', '.card.bosscard'],
+    ['letters', s.phase === 'room' && !tut && s.room.some(c => !c.hidden && /[JQKA]/.test(faceOf(c))) && s.handled === 0 && (!s.tutorial || s.roomsCleared > 1), 'Picture cards hit hardest: <b>J 11, Q 12, K 13, A 14</b>.', null],
     ['endless', s.phase === 'shop' && s.endless && s.floor === E.FLOORS - 1, '<b>Endless.</b> Every act from here is harder. Go as deep as you can.', null, 'I\'ve been down there. It\'s fine.'],
     ['clause', s.phase === 'bid' && s.offers.some(o => o.clause), `<b>New! The Wildcard.</b> One offer now pays ${E.WILDCARD_MULT}× as much, more than the next contract up. The catch is that it adds one extra rule for this floor.`, '.offer.clause'],
-    ['onedeck', s.oneDeck && s.phase === 'room' && s.floor === 0, '<b>One deck.</b> The dungeon won\'t reshuffle between floors here. What you deal stays gone until the next act. Tap the <b>pile</b> to count what\'s left.', '.chamber .pile', 'I count it in my head. Show-offs use the pile.'],
+    ['onedeck', s.oneDeck && s.phase === 'room' && s.floor === 0, '<b>One deck.</b> The dungeon won\'t reshuffle between floors here. What you deal stays gone until the next act. Tap the <b>pile</b> to count what\'s left.', '.pile', 'I count it in my head. Show-offs use the pile.'],
   ];
   const h = list.find(([k, cond]) => cond && !seenHints[k]);
   return h ? { key: h[0], text: phoneUp() && PHONE_TIPS[h[0]] || h[2], focus: h[3], goat: h[4] } : null;
@@ -4012,6 +4044,7 @@ const contractsOpen = () => (!s.guided || s.floor >= E.UNLOCK.contracts);
 const relicsOpen = () => (!s.guided || s.floor > E.UNLOCK.relics || (s.floor === E.UNLOCK.relics && s.phase === 'shop') || s.relics.length > 0);
 // ---------- the room: a framed table of four slots, dealt from the pile ----------
 let roomSlots = [null, null, null, null]; // card ids by slot, so cards keep their place while you pick
+const pileHTML = () => `<button class="pile" data-deck aria-label="The pile: ${s.draw.length} cards left. Open the deck."${tipAttr('The pile', `<b>${s.draw.length}</b> cards left. Tap to see what's in it.`)}>${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}<b class="num">${s.draw.length}</b></button>`;
 function roomHTML(active, actions = '') {
   const ids = s.room.map(c => c.id);
   roomSlots = roomSlots.map(id => ids.includes(id) ? id : null);
@@ -4023,9 +4056,9 @@ function roomHTML(active, actions = '') {
     return c ? cardHTML(c, active) : '<div class="slot"><i class="spot"></i><small>Picked</small></div>';
   }).join('');
   return `<section class="chamber ${active ? '' : 'preview'}" aria-label="Room ${s.roomsCleared + 1}">
-    <div class="chamber-head"><button class="pile" data-deck aria-label="The pile: ${s.draw.length} cards left. Open the deck."${tipAttr('The pile', `<b>${s.draw.length}</b> cards left. Tap to see what's in it.`)}>${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}${img('cards/vintage/back.webp')}<b class="num">${s.draw.length}</b></button>
+    ${active && phoneUp() ? '' : `<div class="chamber-head">${pileHTML()}
       <div class="chamber-title"${tipAttr(`Room ${s.roomsCleared + 1} of ${roomsOnFloor()}`, say)}><h2>${img(crestOf(place()), 'crest')}Room ${s.roomsCleared + 1} <span class="muted">of ${roomsOnFloor()}</span></h2></div>
-      ${actions ? `<div class="chamber-actions">${actions}</div>` : ''}${active && phoneUp() ? pouchHTML() : ''}</div>
+      ${actions ? `<div class="chamber-actions">${actions}</div>` : ''}</div>`}
     <div class="room">${slots}</div></section>`;
 }
 // Cards on the table sit as if a hand put them there: a slight tilt, a nudge, the number stamped a little off
@@ -4069,7 +4102,7 @@ function flipCard(el, delay, frames, ms = DEAL_MS) {
 }
 function dealIn() {
   const els = [...app.querySelectorAll('.chamber .card[data-card]')];
-  const pile = app.querySelector('.chamber .pile');
+  const pile = app.querySelector('.pile');
   const now = performance.now();
   if (pile && !reduceMotion) {
     const p = pile.getBoundingClientRect();
@@ -4122,6 +4155,11 @@ function cardName(c) {
 const dual = (long, short) => `<span class="lg">${long}</span><span class="sm">${short}</span>`;
 // Card numbers are painted digits (black masks, tinted by the card's colour). Widths are each digit's aspect ratio.
 const DIGIT_W = [.91, .45, .8, .8, .89, .81, .84, .81, .81, .83];
+// Monsters read like the cards they are: J 11, Q 12, K 13, A 14. Everything else shows its number.
+const rankOf = v => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' })[v] || String(v);
+const faceOf = c => c.kind === 'monster' && !c.bossKey && c.base == null ? rankOf(c.v) : String(c.v);
+const suitOf = c => c.bossKey ? 'boss' : c.v >= 15 && c.kind === 'monster' ? 'star' : c.kind === 'weapon' ? 'diamond' : c.kind === 'potion' ? 'heart' : c.suit === '♠' ? 'spade' : 'club';
+const cornerHTML = (c, cls) => `<span class="${cls} ix ${c.kind === 'monster' ? '' : 'red'} ${faceOf(c).length > 1 ? 'two' : ''}" role="img" aria-label="${c.v}"><b>${faceOf(c)}</b><i data-suit="${suitOf(c)}"></i></span>`;
 const digits = v => String(v).split('').map(d => `<i class="dg" style="--g:url(${ART}ui/num-${d}.webp);width:${DIGIT_W[d]}em"></i>`).join('');
 const skull = '<i class="skull" aria-label="fatal"></i>';
 const iconLabel = (icon, alt, num) => `${img(`icons/hit-${icon}.webp`, 'hit', alt)}<span class="hitd">${num}</span>`;
@@ -4182,7 +4220,7 @@ const soleAct = acts => (acts.match(/data-s?act=/g) || []).length === 1 && !/ di
 function cardShell(c, active, acts, extras = '') {
   const lit = tut && TUTORIAL[tut.step] && TUTORIAL[tut.step].allow && TUTORIAL[tut.step].allow.v === c.v && s.phase === 'room';
   return `<article class="card ${c.kind} ${isVintage(c) ? 'vint' : ''} ${vintageBoss(c) ? 'vboss' : ''} ${c.v >= 15 || c.bossKey ? 'elite' : ''} ${c.boss ? 'bosscard' : ''} ${c.base != null ? 'up' : ''} ${c.trophy ? 'trophy' : ''} ${active ? '' : 'idle'} ${lit ? 'lit' : ''} ${active && soleAct(acts) ? 'tap' : ''}" data-card="${c.id}" style="${handPlaced(c.id)};--nl:${cardName(c).length}"${isBossCard(c) && !c.trophy ? ' data-boss="1"' : ''}${c.boss && AURA[c.bossKey] && c.name !== 'Spiderling' ? ` data-aura="${c.bossKey}"` : ''}${c.boss ? tipAttr(cardName(c), 'Must die before you can leave this room.') : c.trophy ? tipAttr(cardName(c), `A trophy: this boss fights for you now, as a <b>${c.v}</b> weapon.`) : c.base != null ? tipAttr(cardName(c), `Upgraded from <b>${c.base}</b> to <b>${c.v}</b> for the rest of the run.`) : ''}>
-    <div class="art">${hasRig(c) ? img(`cards/vintage/boss-${c.bossKey}-lair.webp`, 'lair') + rigHTML(c.bossKey) : img(cardArt(c))}<span class="rank" role="img" aria-label="${c.v}">${digits(c.v)}</span></div>
+    <div class="art">${hasRig(c) ? img(`cards/vintage/boss-${c.bossKey}-lair.webp`, 'lair') + rigHTML(c.bossKey) : img(cardArt(c))}${cornerHTML(c, 'rank')}</div>
     <div class="name ${extras ? 'withx' : ''}"><span class="face">${cardName(c)}</span>${active && phoneUp() ? costTag(c) : ''}${extras}</div>
     <div class="acts ${(acts.match(/data-act=/g) || []).length > 2 ? 'many' : ''}">${acts}</div></article>`;
 }
@@ -4209,26 +4247,27 @@ function statusHTML() {
 // off hand if you have one, and your fists. Each place is somewhere to drop a card: see "dragging" further down.
 const app0Handy = () => !!(s && s.phase === 'room' && !titleOn && introStep == null && !mapView && phoneUp());
 // A card's picture with its number printed on it, for everywhere a card isn't lying in the room.
-const cardFace = c => `<span class="cface">${img(cardArt(c))}<b class="cnum ${c.kind === 'monster' ? '' : 'red'}">${c.v}</b></span>`;
+const cardFace = c => `<span class="cface">${img(cardArt(c))}${cornerHTML(c, 'cnum')}</span>`;
 const heldCard = w => w.card || { kind: 'weapon', v: w.v, suit: '♦' };
 function handPile(w) {
   if (!w) return `<div class="hcards"><span class="hempty">${img('icons/hit-weapon.webp')}</span></div>`;
   const k = w.kills || [], one = (c, i, extra = '', cls = '') => `<div class="hcard ${cls}" style="--i:${i};--n:${k.length};--r:${((i * 37) % 5 - 2) * .7}deg">${cardFace(cls === 'held' ? { ...c, v: w.v } : c)}${extra}</div>`;
   return `<div class="hcards">${one(heldCard(w), 0, '', 'held')}${k.map((c, i) => one(c, i + 1, '', 'slain')).join('')}</div>`;
 }
-const reachText = (w, reach) => !w ? 'No weapon' : reach == null ? (w.kills && w.kills.length ? 'Never dulls' : 'Fresh: hits anything') : `Hits ${reach} or lower`;
-function handHTML() {
+const reachText = (w, reach) => !w ? 'Drop a weapon here' : reach == null ? (w.kills && w.kills.length ? 'Never dulls' : 'Fresh: hits anything') : `Hits ${rankOf(reach)} or lower`;
+function handHTML(flee) {
   const w = s.weapon, off = s.weapon2, reach = E.weaponReach(s), zone = (k, cls, lab, inner, worn, title, tip) => `<div class="hz ${cls}" data-zone="${k}" data-lab="${esc(lab)}"${tipAttr(title, tip)}><span class="label sr">${title}</span><span class="hlab ${worn ? 'worn' : ''}">${lab}</span>${inner}</div>`;
   return `<section class="hand" aria-label="Your hand"><div class="hrow">
       <div class="stat hp" data-zone="you"><span class="label">${img('icons/hud-hp.webp')}Health</span><span class="num">${s.hp}<span class="muted">/${s.maxHp}</span></span><div class="hpbar"><i style="width:${100 * s.hp / s.maxHp}%"></i></div></div>
-      ${goldOpen() ? `<div class="stat gold"><span class="label">${img('icons/hud-gold.webp')}Gold</span><span class="num price">${s.gold}</span></div>` : ''}
-      ${contractsOpen() ? `<div class="stat guild"><span class="label">Strikes</span><div class="pips" title="${s.strikes} of 3 strikes">${[0, 1, 2].map(i => `<span class="pip ${i < s.strikes ? 'on' : ''}"></span>`).join('')}</div>${duesCell()}</div>` : ''}
     </div><div class="hzones">
       ${zone('blade', 'blade stat weapon', reachText(w, reach), handPile(w), reach != null, 'Weapon', w ? `Blocks <b>${w.v}</b> damage. The monsters it killed lie on top: it only hits as high as the last one.` : 'Drag a weapon here to equip it.')}
-      ${off ? zone('off', 'off', off.limit == null ? 'Off hand' : `Hits ${off.limit}`, handPile(off), off.limit != null, 'Off hand', `Twin Blades: your other weapon blocks <b>${off.v}</b>.`) : ''}
+      ${off ? zone('off', 'off', off.limit == null ? 'Off hand' : `Hits ${rankOf(off.limit)}`, handPile(off), off.limit != null, 'Off hand', `Twin Blades: your other weapon blocks <b>${off.v}</b>.`) : ''}
       ${zone('you', 'you', 'Fists', `<div class="hcards">${img('icons/hit-fist.webp', 'fistpic')}${img('icons/hit-heal.webp', 'drinkpic')}</div>`, false, 'Fists', 'Drag a monster here to fight bare-handed. Fists block nothing. Potions go here too.')}
+      ${pouchHTML()}<div class="deckside">${pileHTML()}${flee}</div>
     </div></section>`;
 }
+// Gold and strikes: small, in the top line, where they stay out of the fight.
+const purseHTML = () => `${goldOpen() ? `<div class="stat gold"><span class="label">${img('icons/hud-gold.webp')}</span><span class="num price">${s.gold}</span></div>` : ''}${contractsOpen() ? `<div class="stat guild"><div class="pips" title="${s.strikes} of 3 strikes">${[0, 1, 2].map(i => `<span class="pip ${i < s.strikes ? 'on' : ''}"></span>`).join('')}</div>${duesCell()}</div>` : ''}`;
 // The Stash Pouch, under the pile: drop a card in, drag it out in a later room.
 function pouchHTML() {
   if (!s.relics.includes('stash') && !s.stash) return '';
@@ -4236,17 +4275,10 @@ function pouchHTML() {
   return `<div class="stashbox pouch" data-zone="pouch" data-stashed="${c.id}" role="button" aria-label="Stashed: ${cardName(c)} ${c.v}">${cardFace(c)}<span class="sacts">${cardActs(c, 'sact')}</span></div>`;
 }
 // What a card would cost you, on the card itself: the cheapest way to fight it, or what a potion gives.
-const COST_ICONS = {
-  weapon: '<path d="M20 3l1 4-11 11-4-4L17 3zM4 13l7 7M7 17l-4 4" />',
-  bare: '<path d="M6 11V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v2a2 2 0 0 1 3 2v3c0 5-3 7-8 7s-7-3-8-6l-1-3c0-2 2-2 3-1l3 3" />',
-  heal: '<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z" class="f" />',
-};
-const costIcon = k => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">${COST_ICONS[k]}</svg>`;
 function costTag(c) {
-  if (c.kind === 'potion') { const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return `<span class="cost ${h ? 'good' : 'none'}" aria-label="Heals ${h}">${costIcon('heal')}<b>+${h}</b></span>`; }
   if (c.kind !== 'monster') return '';
   const b = E.modes(s, c).filter(m => m !== 'drink').map(m => ({ m, d: fightCost(c, m) })).sort((x, y) => x.d - y.d)[0], dead = b.d >= s.hp && !E.safeFloor(s);
-  return `<span class="cost ${dead ? 'dead' : b.d ? '' : 'free'}" aria-label="${b.m === 'bare' ? 'Fists' : 'Weapon'}: lose ${b.d}">${costIcon(b.m === 'bare' ? 'bare' : 'weapon')}<b>${dead ? 'Dead' : b.d ? '−' + b.d : '0'}</b></span>`;
+  return dead ? '<span class="cost dead">Deadly</span>' : '';
 }
 const fightCost = (c, mode) => E.monsterDamage(mode === 'weapon2' ? { ...s, weapon: s.weapon2 } : s, c, mode === 'weapon' || mode === 'weapon2');
 const bossCard = (b, label) => `<div class="boss"${tipAttr(b.name, b.rule)}>${bossImg(b)}<div class="who"><span class="label">${label}</span><b>${b.name}</b><span>${b.rule}</span></div></div>`;
@@ -4265,7 +4297,7 @@ function contractHTML() {
       <span class="pips"${tipAttr('Rooms', `${s.roomsCleared} of ${roomsOnFloor()} cleared.`)}>${Array.from({ length: roomsOnFloor() }, (_, i) => `<span class="pip room ${i < s.roomsCleared ? 'on' : ''}"></span>`).join('')}</span></div></section>`;
   const pct = Math.min(100, 100 * s.slain / c.target);
   return `<section class="contract paper">${s.raises ? stamp('raised', `raise-${s.floor}-${s.raises}`) : ''}
-    <div class="contract-row"><h2><span class="seals">${img(c.clause ? clauseSeal(c.clause) : tierSeal(c.tier))}</span>${c.clause ? 'Wildcard' : E.TIERS[c.tier]} contract</h2>${`<span${tipAttr('Pay', `<b>${c.pay}</b> gold if you make it, plus 1 gold for every ${s.relics.includes('taxman') ? 2 : 5} points over.`)}>Pays <span class="num price">${c.pay}</span> gold</span>`}</div>
+    <div class="contract-row"><h2><span class="seals">${img(c.clause ? clauseSeal(c.clause) : tierSeal(c.tier))}</span>${c.clause ? 'Wildcard' : E.TIERS[c.tier]} contract</h2>${`<span class="pay"${tipAttr('Pay', `<b>${c.pay}</b> gold if you make it, plus 1 gold for every ${s.relics.includes('taxman') ? 2 : 5} points over.`)}>Pays <span class="num price">${c.pay}</span> gold</span>`}</div>
     ${c.clause ? `<div class="cline"${tipAttr(E.CLAUSES[c.clause].name, E.CLAUSES[c.clause].text)}><b>${E.CLAUSES[c.clause].name}</b></div>` : ''}
     <div class="contract-row"><span class="pts"><span class="num">${s.slain}</span> <span class="muted">/ ${c.target} points</span></span></div>
     <div class="progress ${s.slain >= c.target ? 'met' : ''}"><i style="width:${pct}%"></i></div>
@@ -4630,7 +4662,7 @@ let deckOpen = false;
 const DECK_KINDS = [['monster', 'Monsters'], ['weapon', 'Weapons'], ['potion', 'Potions']];
 function deckHTML() {
   const v = E.deckView(s), shop = s.phase === 'shop';
-  const chip = (c, tag = 'span', extra = '') => `<${tag} class="chip num ${c.left ? '' : 'gone'} ${c.elite ? 'elite' : ''} ${c.base != null ? 'up' : ''} ${c.trophy ? 'trophy' : ''}"${extra}>${c.v}</${tag}>`;
+  const chip = (c, tag = 'span', extra = '') => `<${tag} class="chip num ${c.left ? '' : 'gone'} ${c.elite ? 'elite' : ''} ${c.base != null ? 'up' : ''} ${c.trophy ? 'trophy' : ''}"${extra}>${faceOf(c)}</${tag}>`;
   if (deckOpen === 'forge') { // the Forge: tap a weapon or potion card to raise it by 2 for good
     const price = E.forgeCost(s);
     const rows = DECK_KINDS.slice(1).map(([k, label]) => `<div class="deckrow ${k}"><span class="label">${label}</span>
@@ -4746,7 +4778,7 @@ function drawScreen() {
   if (where) app.dataset.place = where; else delete app.dataset.place;
   if (s) app.dataset.act = ACT_PLACES[E.act(s) % 3]; else delete app.dataset.act;
   const pauseBtn = canPause() && !mapView ? `<button class="pause" data-pause aria-label="Pause" title="Pause (Esc)">${img('icons/hud-pause.webp')}</button>` : '';
-  const head = `<header><h1>${img('icons/emblem-goat.webp', 'emblem')}Scapegrace</h1><span class="muted where">${img(crestOf(where), 'crest')}${s.endless ? `Floor <span class="num">${s.floor + 1}</span> · Endless · Act ${E.act(s) + 1}` : `Floor <span class="num">${s.floor + 1}</span>/${E.FLOORS} · Act ${E.act(s) + 1}`}</span>${pauseBtn}</header>`;
+  const head = `<header><h1>${img('icons/emblem-goat.webp', 'emblem')}Scapegrace</h1><span class="muted where">${img(crestOf(where), 'crest')}${s.phase === 'room' && phoneUp() && !mapView ? `Floor <span class="num">${s.floor + 1}</span> · Room <span class="num">${s.roomsCleared + 1}</span>/${roomsOnFloor()}` : s.endless ? `Floor <span class="num">${s.floor + 1}</span> · Endless · Act ${E.act(s) + 1}` : `Floor <span class="num">${s.floor + 1}</span>/${E.FLOORS} · Act ${E.act(s) + 1}`}</span>${s.phase === 'room' && phoneUp() && !mapView ? purseHTML() : ''}${pauseBtn}</header>`;
   // How to play, the log, Top scores and the version live in the pause menu
   const cols = (side, stage) => `<div class="cols"><div class="side">${side}</div><div class="stage">${stage}</div></div>`;
   let body = '';
@@ -4768,9 +4800,10 @@ function drawScreen() {
     const up = E.canRaise(s) && { tier: s.contract.tier + 1, target: E.target(s, s.contract.tier + 1), pay: E.payout(s, s.contract.tier + 1, s.contract.clause) };
     const fleeOk = E.canFlee(s) && !tut; // the tutorial's guided moves come first
     const handy = phoneUp(); // upright phones: your health, gold, weapon and fists sit in a hand at the bottom
+    const extras = `${up ? `<button data-raise${tipAttr('Raise your contract', `Kill <b>${up.target}</b> points instead, for <b>${up.pay}</b> gold. Between rooms, once per floor (your War Drum). Meet it and it pays half again.`)}>${img('icons/hud-raise.webp', 'bi')}${s.contract.clause ? 'Raise' : `Raise<span class="rto"> to ${E.TIERS[up.tier]}</span>`}</button>` : ''}
+        ${E.canRedraw(s) ? `<button data-redraw${tipAttr('Fortune Teller', 'Redraw this room. Once per floor, before you pick a card.')}>Redraw room</button>` : ''}${E.canUndo(s) ? `<button data-undo${tipAttr('Hourglass', 'Take back the last card you played. Twice per floor.')}>Undo</button>` : ''}`, flee = `<button data-flee ${fleeOk ? '' : 'disabled'}>${img(fleeOk ? 'icons/hud-flee.webp' : 'icons/hud-locked.webp', 'bi')}Flee<span class="offphone"> room</span></button>`;
     body = cols(`${coachHTML()}${handy ? '' : statusHTML()}${bossHTML()}${survival() ? '' : contractHTML()}${duesWarning()}`, `
-      ${roomHTML(true, `${up ? `<button data-raise${tipAttr('Raise your contract', `Kill <b>${up.target}</b> points instead, for <b>${up.pay}</b> gold. Between rooms, once per floor (your War Drum). Meet it and it pays half again.`)}>${img('icons/hud-raise.webp', 'bi')}${s.contract.clause ? 'Raise' : `Raise<span class="rto"> to ${E.TIERS[up.tier]}</span>`}</button>` : ''}
-        ${E.canRedraw(s) ? `<button data-redraw${tipAttr('Fortune Teller', 'Redraw this room. Once per floor, before you pick a card.')}>Redraw room</button>` : ''}${E.canUndo(s) ? `<button data-undo${tipAttr('Hourglass', 'Take back the last card you played. Twice per floor.')}>Undo</button>` : ''}<button data-flee ${fleeOk ? '' : 'disabled'}>${img(fleeOk ? 'icons/hud-flee.webp' : 'icons/hud-locked.webp', 'bi')}Flee room</button>`)}<div class="belt">${relicsHTML(false)}${handy ? '' : stashHTML()}${peekHTML()}</div>${handy ? handHTML() : ''}`);
+      ${roomHTML(true, extras + flee)}<div class="belt">${relicsHTML(false)}${handy ? '' : stashHTML()}${peekHTML()}${handy && extras.trim() ? `<div class="chamber-actions">${extras}</div>` : ''}</div>${handy ? handHTML(flee) : ''}`);
   } else if (s.phase === 'shop' && payoutView && s.payout) {
     body = payoutHTML();
   } else if (s.phase === 'shop' && s.pick) {
@@ -5129,7 +5162,7 @@ function playSays(b, c) { // what a drop would do, in a few words
   const h = Math.min(E.potionHeal(s, c), s.maxHp - s.hp); return h ? `+${h} health` : 'No healing';
 }
 let drag = null, dropped = null;
-const zones = k => app.querySelectorAll(k === 'pile' ? '.chamber .pile' : `[data-zone="${k}"]`);
+const zones = k => app.querySelectorAll(k === 'pile' ? '.pile' : `[data-zone="${k}"]`);
 app.addEventListener('pointerdown', e => {
   if (!app0Handy() || busy || drag || paused || deckOpen || !e.isPrimary || e.button || e.target.closest('.picker')) return;
   const el = e.target.closest('.chamber .room > .card:not(.idle):not(.hidden), [data-stashed]'), c = el && heldBy(el); if (!c) return;
@@ -5144,7 +5177,7 @@ function liftCard() {
   d.el.classList.add('lifted'); app.classList.add('dragging'); SFX.play('flip', { gain: .3, rate: 1.3 }); shortBuzz(8);
   for (const k in d.plays) zones(k).forEach(z => { z.classList.add('can'); const say = d.plays[k].map(b => playSays(b, d.c)), lab = z.querySelector('.hlab'), t = say[0] + (say.length > 1 ? ` / ${say[1].replace(' health', '')}` : ''); if (lab) lab.textContent = t; else if (k === 'pile') z.dataset.say = t; });
   if (d.plays.you && d.plays.you.some(b => !['bare'].includes(b.dataset.act || b.dataset.sact))) app.querySelectorAll('.hz.you').forEach(z => z.classList.add('drinks'));
-  if (d.c.kind === 'monster' && !d.plays.blade) zones('blade').forEach(z => { z.classList.add('no'); z.querySelector('.hlab').textContent = s.weapon ? `Too big: hits ${E.weaponReach(s)} or lower` : 'No weapon'; });
+  if (d.c.kind === 'monster' && !d.plays.blade) zones('blade').forEach(z => { z.classList.add('no'); z.querySelector('.hlab').textContent = s.weapon ? `Too big: hits ${rankOf(E.weaponReach(s))} or lower` : 'No weapon'; });
   place1(); d.raf = requestAnimationFrame(dragTick);
 }
 const ghostAt = (d, x, y, rot, k) => `translate(${x - d.w / 2}px, ${y - d.h / 2}px) rotate(${rot}deg) scale(${k})`;
@@ -5317,7 +5350,7 @@ app.addEventListener('click', async e => {
     if (!E.undo(s)) return;
     lastHit = null;
   } else if ('flee' in d) {
-    const at = rectOf('.room'), p = rectOf('.chamber .pile');
+    const at = rectOf('.room'), p = rectOf('.pile');
     if (p && !reduceMotion) {
       busy = true;
       app.querySelectorAll('.chamber .card').forEach((el, i) => {

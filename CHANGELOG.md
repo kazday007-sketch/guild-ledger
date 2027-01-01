@@ -8,6 +8,16 @@ Scapegrace (called Guild Ledger before 1.20.0) uses a three-part version number,
 
 The version lives in `VERSION` near the top of the script in `src/ui.html`. It is shown at the bottom of every screen and sent with every run report, so feedback can be matched to the build that produced it.
 
+## 2.42.0
+
+The fight screen on phones, redrawn around one choice: which card your weapon hits. No rules changed.
+
+- **Real playing cards.** The number tokens are gone. Every card has a large printed rank with its suit under it, and monsters read J, Q, K and A (11 to 14), with a one-time tip that says so.
+- **Only what matters is big**: the four cards, your one weapon with its kills fanned over it and what it can still hit, your health, and your points.
+- Gold, strikes and dues moved to the top line; relics sit in a row above the cards; the pile and Flee are beside your weapon. The side column is gone, so the cards are centred.
+- The cost labels on every card are gone. Lift a card to see what it will cost; a card that would kill you is still marked **Deadly**.
+- While a tip is showing, the boss's rule steps aside so the cards keep their size.
+
 ## 2.41.0
 
 Three looks for the whole game.
